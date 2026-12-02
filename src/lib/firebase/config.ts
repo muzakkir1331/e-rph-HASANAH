@@ -24,7 +24,7 @@ export const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfi
 export const auth = getAuth(app);
 
 export const googleProvider = new GoogleAuthProvider();
-googleProvider.addScope('https://www.googleapis.com/auth/drive.file');
+googleProvider.addScope('https://www.googleapis.com/auth/drive');
 googleProvider.setCustomParameters({
   // Galakkan pengguna memilih akaun Google domain moe-dl.edu.my
   hd: 'moe-dl.edu.my',

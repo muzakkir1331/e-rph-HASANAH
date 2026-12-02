@@ -60,6 +60,9 @@ import ShareReviewModal from '@/components/review/ShareReviewModal';
 import {
   uploadWeeklyRPHToMyDrive,
   formatRPHFileName,
+  formatDriveRPHFileName,
+  formatDriveUserFolderName,
+  ERPH_2027_FOLDER_URL,
   generateWeeklyRPHHtml,
   generateSingleRPHCardHtml
 } from '@/lib/google-drive';
@@ -78,7 +81,7 @@ export default function RPHFormDynamic() {
     teacherName,
     teacherEmail,
     googleAccessToken,
-    signInWithGoogle,
+    connectGoogleDrive,
     userProfile,
     planType,
     setIsUpgradeModalOpen
@@ -247,6 +250,9 @@ export default function RPHFormDynamic() {
     success: boolean;
     fileName: string;
     folderName: string;
+    folderWebViewLink?: string;
+    isFirstTimeFolder?: boolean;
+    needsReconnect?: boolean;
     webViewLink?: string;
     isPDF?: boolean;
     slotsCount?: number;
@@ -1110,37 +1116,51 @@ export default function RPHFormDynamic() {
     setTimeout(() => setClipboardToast(null), 5000);
   };
 
-  const handleUploadToGoogleDrive = async () => {
+  const handleUploadToGoogleDrive = async (overrideToken?: string) => {
     setIsDriveModalOpen(true);
     setIsUploadingDrive(true);
     setDriveResult(null);
 
     const weeklyList = getWeeklyRPHList();
+    const activeToken = overrideToken || googleAccessToken;
+    const expectedFileName = `${formatDriveRPHFileName(currentWeek)}.pdf`;
+    const expectedFolderName = `ERPH 2027 / ${formatDriveUserFolderName(teacherName, teacherEmail)}`;
 
-    if (!googleAccessToken) {
+    if (!activeToken) {
       setIsUploadingDrive(false);
       setDriveResult({
         success: false,
-        fileName: `${formatRPHFileName(teacherName, currentWeek)}.pdf`,
-        folderName: `e-RPH DeLIMA / Minggu ${String(currentWeek).padStart(2, '0')}`,
+        fileName: expectedFileName,
+        folderName: expectedFolderName,
+        needsReconnect: true,
         isPDF: true,
         slotsCount: weeklyList.length,
-        error: 'Sesi capaian Google Drive belum diaktifkan dalam sesi ini. Sila klik "Sambungkan Google Drive" di bawah untuk membenarkan akses My Drive, atau muat turun fail seminggu secara terus.'
+        error: 'Sesi capaian Google Drive belum diaktifkan dalam sesi ini. Sila klik "Sambungkan Google Drive" di bawah untuk memuat naik ke folder ERPH 2027.'
       });
       return;
     }
 
     const res = await uploadWeeklyRPHToMyDrive({
       rphList: weeklyList,
-      teacherName: teacherName || 'GURU',
+      teacherName: teacherName || userProfile?.full_name || 'GURU',
       teacherEmail: teacherEmail || '',
       weekNo: currentWeek,
-      accessToken: googleAccessToken,
-      schoolName: userProfile?.school_name || 'SEKOLAH SAYA'
+      accessToken: activeToken,
+      schoolName: userProfile?.school_name || 'SEKOLAH SAYA',
+      schoolLogo: userProfile?.school_logo,
+      planType,
+      teacherSignature: userProfile?.teacher_signature
     });
 
     setDriveResult(res);
     setIsUploadingDrive(false);
+  };
+
+  const handleReconnectDriveAndUpload = async () => {
+    const freshToken = await connectGoogleDrive();
+    if (freshToken) {
+      await handleUploadToGoogleDrive(freshToken);
+    }
   };
 
   const handleDownloadHtmlFile = () => {
@@ -1803,6 +1823,17 @@ export default function RPHFormDynamic() {
             <FileDown className="w-4 h-4" />
             <span>SIMPAN PDF</span>
           </button>
+
+          {/* 3. Butang MUAT NAIK GOOGLE DRIVE (ERPH 2027) */}
+          <button
+            type="button"
+            onClick={() => handleUploadToGoogleDrive()}
+            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-extrabold flex items-center space-x-1.5 shadow-md shadow-blue-600/20 transition-all hover:scale-105 active:scale-95"
+            title="Muat naik RPH Minggu semasa ke folder ERPH 2027 di Google Drive"
+          >
+            <CloudUpload className="w-4 h-4" />
+            <span>MUAT NAIK DRIVE</span>
+          </button>
         </div>
       </div>
 
@@ -2186,6 +2217,10 @@ export default function RPHFormDynamic() {
         onPrint={handlePrint}
         onDownloadHtml={handleDownloadHtmlFile}
         onSavePdf={handleSavePdf}
+        onUploadDrive={() => {
+          setIsPreviewA4ModalOpen(false);
+          handleUploadToGoogleDrive();
+        }}
       />
 
       {/* Modal Co-Pilot AI */}
@@ -2249,56 +2284,82 @@ export default function RPHFormDynamic() {
             </div>
 
             {isUploadingDrive ? (
-              <div className="py-8 flex flex-col items-center justify-center space-y-3">
+              <div className="py-8 flex flex-col items-center justify-center space-y-3 text-center">
                 <Loader2 className="w-10 h-10 text-emerald-600 animate-spin" />
                 <p className="text-xs font-semibold text-slate-700">
-                  Mencipta folder &amp; memuat naik fail e-RPH ke Google Drive...
+                  Mencipta folder pengguna &amp; memuat naik {formatDriveRPHFileName(currentWeek)}.pdf ke Google Drive...
                 </p>
-                <p className="text-[11px] text-slate-400">
-                  Folder: &ldquo;e-RPH DeLIMA&rdquo; / Minggu {currentWeek}
+                <p className="text-[11px] text-slate-500">
+                  Folder: ERPH 2027 / {formatDriveUserFolderName(teacherName, teacherEmail)}
                 </p>
               </div>
             ) : driveResult ? (
               <div className="space-y-4">
                 {driveResult.success ? (
-                  <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs text-emerald-900 space-y-2">
+                  <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs text-emerald-900 space-y-2.5">
                     <div className="flex items-center space-x-2">
                       <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
-                      <span className="font-bold text-sm">Berjaya Dihantar ke Google Drive!</span>
+                      <span className="font-bold text-sm">Berjaya Dimuat Naik ke Google Drive!</span>
                     </div>
-                    <p className="text-slate-600">
-                      Fail <strong>{driveResult.fileName}</strong> telah dimuat naik ke folder rasmi e-RPH di akaun DeLIMA anda.
+                    <p className="text-slate-700 leading-relaxed">
+                      Fail <strong>{driveResult.fileName}</strong> telah disimpan ke folder{' '}
+                      <strong>{driveResult.folderName}</strong>.
                     </p>
-                    {driveResult.webViewLink && (
+                    {driveResult.isFirstTimeFolder && (
+                      <p className="text-[11px] font-semibold text-emerald-800 bg-emerald-100/80 px-2.5 py-1.5 rounded-lg">
+                        Pengguna pertama kali: Folder baharu mengikut nama anda telah dicipta dalam ERPH 2027.
+                      </p>
+                    )}
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      {driveResult.webViewLink && (
+                        <a
+                          href={driveResult.webViewLink}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center space-x-1.5 font-bold text-emerald-700 hover:text-emerald-800 underline"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Buka fail {driveResult.fileName}</span>
+                        </a>
+                      )}
                       <a
-                        href={driveResult.webViewLink}
+                        href={driveResult.folderWebViewLink || ERPH_2027_FOLDER_URL}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center space-x-1.5 font-bold text-emerald-700 hover:text-emerald-800 underline mt-1"
+                        className="inline-flex items-center space-x-1.5 font-bold text-blue-700 hover:text-blue-800 underline"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
-                        <span>Buka fail dalam Google Drive &rarr;</span>
+                        <span>Buka folder dalam ERPH 2027</span>
                       </a>
-                    )}
+                    </div>
                   </div>
                 ) : (
-                  <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-2">
+                  <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-2.5">
                     <div className="flex items-center space-x-2">
                       <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0" />
-                      <span className="font-bold text-sm">Sambungan Google Drive Diperlukan</span>
+                      <span className="font-bold text-sm">Sambungan / Kebenaran Google Drive Diperlukan</span>
                     </div>
-                    <p className="text-slate-600 leading-relaxed">
+                    <p className="text-slate-700 leading-relaxed">
                       {driveResult.error}
                     </p>
-                    <div className="pt-2 flex flex-col sm:flex-row gap-2">
+                    <div className="pt-1 flex flex-wrap gap-2">
                       <button
                         type="button"
-                        onClick={signInWithGoogle}
+                        onClick={handleReconnectDriveAndUpload}
                         className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold flex items-center justify-center space-x-1.5 shadow-sm"
                       >
                         <CloudUpload className="w-4 h-4" />
                         <span>Sambungkan Google Drive</span>
                       </button>
+                      <a
+                        href={ERPH_2027_FOLDER_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="px-3.5 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl font-bold flex items-center justify-center space-x-1.5 shadow-sm"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        <span>Folder ERPH 2027</span>
+                      </a>
                       <button
                         type="button"
                         onClick={handleDownloadHtmlFile}

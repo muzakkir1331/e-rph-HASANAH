@@ -24,6 +24,7 @@ interface AuthContextType {
   loading: boolean;
   error: string | null;
   signInWithGoogle: () => Promise<void>;
+  connectGoogleDrive: () => Promise<string | null>;
   signOutUser: () => Promise<void>;
   clearError: () => void;
   
@@ -266,6 +267,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  // Sambung atau segarkan token Google Drive tanpa mengubah laluan halaman semasa
+  const connectGoogleDrive = async (): Promise<string | null> => {
+    if (!isFirebaseConfigured) return null;
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const credential = GoogleAuthProvider.credentialFromResult(result);
+      const token = credential?.accessToken || null;
+      if (token && typeof window !== 'undefined') {
+        setGoogleAccessToken(token);
+        sessionStorage.setItem('erph_google_access_token', token);
+      }
+      if (result.user) {
+        const email = result.user.email || '';
+        setUser(result.user);
+        setIsDeLIMA(isDeLIMAEmail(email));
+        setTeacherEmail(email);
+        if (!teacherName && result.user.displayName) {
+          setTeacherName(result.user.displayName);
+        }
+      }
+      return token;
+    } catch (err) {
+      console.error('Ralat sambungan Google Drive:', err);
+      return null;
+    }
+  };
+
   // Log Keluar
   const signOutUser = async () => {
     try {
@@ -417,6 +445,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         loading,
         error,
         signInWithGoogle,
+        connectGoogleDrive,
         signOutUser,
         clearError: () => setError(null),
 

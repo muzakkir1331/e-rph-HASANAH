@@ -1,8 +1,11 @@
 import { RPHRecord, JadualSlot } from '@/types/erph';
 import { LOGO_AL_HASANAH_BASE64 } from '@/data/logo_base64';
 
+export const ERPH_2027_FOLDER_ID = '1FN0yYNupaseJc7cW92HGAE_9crwHcdDB';
+export const ERPH_2027_FOLDER_URL = 'https://drive.google.com/drive/folders/1FN0yYNupaseJc7cW92HGAE_9crwHcdDB';
+
 /**
- * Format nama fail mengikut ketetapan rasmi:
+ * Format nama fail tempatan mengikut ketetapan rasmi:
  * 'RPH CG XXXX MINGGU XXX'
  * Contoh: 'RPH CG MUZAKKIR MOHTAR MINGGU 01'
  */
@@ -14,6 +17,25 @@ export function formatRPHFileName(teacherName: string, mingguNo: number | string
 
   const formattedWeek = String(mingguNo || '1').padStart(2, '0');
   return `RPH CG ${cleanedName} MINGGU ${formattedWeek}`;
+}
+
+/**
+ * Format nama fail RPH untuk Google Drive: "RPH MINGGU XX"
+ */
+export function formatDriveRPHFileName(mingguNo: number | string): string {
+  const formattedWeek = String(mingguNo || '1').padStart(2, '0');
+  return `RPH MINGGU ${formattedWeek}`;
+}
+
+/**
+ * Format nama folder pengguna dalam folder ERPH 2027
+ */
+export function formatDriveUserFolderName(teacherName: string, teacherEmail?: string): string {
+  const raw = (teacherName || teacherEmail?.split('@')[0] || 'GURU')
+    .trim()
+    .replace(/[\\/:*?"<>|]/g, ' ')
+    .replace(/\s+/g, ' ');
+  return raw || 'GURU';
 }
 
 /**
@@ -588,12 +610,213 @@ async function getOrCreateERPHFolder(accessToken: string): Promise<string> {
   return newFolder.id || 'root';
 }
 
+function escapeDriveQuery(value: string): string {
+  return value.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+class DriveUploadError extends Error {
+  needsReconnect: boolean;
+  constructor(message: string, needsReconnect: boolean = false) {
+    super(message);
+    this.needsReconnect = needsReconnect;
+  }
+}
+
 /**
- * Hantar e-RPH Seminggu Penuh (Isnin - Jumaat) ke Google Drive pengguna DALAM FORMAT PDF!
- * Mematuhi:
- * 1. Format Fail PDF (.pdf, mimeType: application/pdf)
- * 2. Bersifat RPH Seminggu (Isnin - Jumaat)
- * 3. Layout A4 Potrait Satu Muka Surat Setiap Subjek
+ * Mencari atau mencipta folder pengguna di dalam folder induk ERPH 2027
+ * (https://drive.google.com/drive/folders/1FN0yYNupaseJc7cW92HGAE_9crwHcdDB)
+ */
+async function getOrCreateTeacherFolderInERPH2027(
+  accessToken: string,
+  userFolderName: string,
+  rootFolderId: string = ERPH_2027_FOLDER_ID
+): Promise<{ folderId: string; folderWebViewLink: string; created: boolean }> {
+  const escapedName = escapeDriveQuery(userFolderName);
+  const query = encodeURIComponent(
+    `mimeType = 'application/vnd.google-apps.folder' and name = '${escapedName}' and '${rootFolderId}' in parents and trashed = false`
+  );
+
+  const searchRes = await fetch(
+    `https://www.googleapis.com/drive/v3/files?q=${query}&fields=files(id,name,webViewLink)&spaces=drive&supportsAllDrives=true&includeItemsFromAllDrives=true`,
+    {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    }
+  );
+
+  if (!searchRes.ok) {
+    if (searchRes.status === 401) {
+      throw new DriveUploadError(
+        'Sesi Google Drive telah tamat tempoh. Sila klik "Sambungkan Google Drive" untuk log masuk semula.',
+        true
+      );
+    }
+    if (searchRes.status === 403) {
+      throw new DriveUploadError(
+        'Kebenaran akses ke folder Google Drive ERPH 2027 diperlukan. Sila klik "Sambungkan Google Drive" dan benarkan akses Google Drive, serta pastikan akaun anda mempunyai akses Editor pada folder ERPH 2027.',
+        true
+      );
+    }
+    if (searchRes.status === 404) {
+      throw new DriveUploadError(
+        'Folder sasaran ERPH 2027 tidak ditemui. Pastikan akaun Google anda telah diberi akses ke folder ERPH 2027.',
+        false
+      );
+    }
+    const errText = await searchRes.text().catch(() => '');
+    throw new DriveUploadError(`Gagal menyemak folder pengguna di Google Drive (${searchRes.status}). ${errText}`);
+  }
+
+  const data = await searchRes.json();
+  if (data.files && data.files.length > 0) {
+    const existing = data.files[0];
+    return {
+      folderId: existing.id,
+      folderWebViewLink: existing.webViewLink || `https://drive.google.com/drive/folders/${existing.id}`,
+      created: false,
+    };
+  }
+
+  // Pengguna pertama kali: cipta folder baharu mengikut nama pengguna dalam ERPH 2027
+  const createRes = await fetch(
+    'https://www.googleapis.com/drive/v3/files?supportsAllDrives=true&fields=id,name,webViewLink',
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name: userFolderName,
+        mimeType: 'application/vnd.google-apps.folder',
+        parents: [rootFolderId],
+      }),
+    }
+  );
+
+  if (!createRes.ok) {
+    if (createRes.status === 401 || createRes.status === 403) {
+      throw new DriveUploadError(
+        'Tidak dapat mencipta folder pengguna di dalam ERPH 2027. Pastikan anda telah menyambungkan Google Drive dengan kebenaran penuh dan akaun anda mempunyai akses Editor pada folder ERPH 2027.',
+        true
+      );
+    }
+    const errData = await createRes.json().catch(() => ({}));
+    throw new DriveUploadError(
+      errData?.error?.message || `Gagal mencipta folder "${userFolderName}" dalam ERPH 2027.`
+    );
+  }
+
+  const newFolder = await createRes.json();
+  return {
+    folderId: newFolder.id,
+    folderWebViewLink: newFolder.webViewLink || `https://drive.google.com/drive/folders/${newFolder.id}`,
+    created: true,
+  };
+}
+
+/**
+ * Mencari fail sedia ada di dalam folder pengguna bagi mengelakkan duplikasi
+ */
+async function findExistingFileInFolder(
+  accessToken: string,
+  folderId: string,
+  fileName: string
+): Promise<{ id: string; webViewLink?: string } | null> {
+  const escaped = escapeDriveQuery(fileName);
+  const query = encodeURIComponent(
+    `name = '${escaped}' and '${folderId}' in parents and trashed = false`
+  );
+  const res = await fetch(
+    `https://www.googleapis.com/drive/v3/files?q=${query}&fields=files(id,name,webViewLink)&spaces=drive&supportsAllDrives=true&includeItemsFromAllDrives=true`,
+    {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    }
+  );
+  if (!res.ok) return null;
+  const data = await res.json();
+  if (data.files && data.files.length > 0) {
+    return data.files[0];
+  }
+  return null;
+}
+
+/**
+ * Memuat naik atau mengemas kini fail binari PDF terus ke folder pengguna di Google Drive
+ */
+async function uploadPdfBinaryToFolder({
+  accessToken,
+  folderId,
+  fileName,
+  pdfBuffer,
+}: {
+  accessToken: string;
+  folderId: string;
+  fileName: string;
+  pdfBuffer: ArrayBuffer;
+}): Promise<{ id: string; webViewLink?: string }> {
+  const existing = await findExistingFileInFolder(accessToken, folderId, fileName);
+
+  if (existing?.id) {
+    const patchRes = await fetch(
+      `https://www.googleapis.com/upload/drive/v3/files/${existing.id}?uploadType=media&supportsAllDrives=true&fields=id,name,webViewLink`,
+      {
+        method: 'PATCH',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/pdf',
+        },
+        body: pdfBuffer,
+      }
+    );
+    if (patchRes.ok) {
+      return await patchRes.json();
+    }
+  }
+
+  const boundary = '-------314159265358979323846';
+  const metadataPart =
+    `--${boundary}\r\n` +
+    'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
+    JSON.stringify({
+      name: fileName,
+      mimeType: 'application/pdf',
+      parents: [folderId],
+    }) +
+    `\r\n--${boundary}\r\n` +
+    'Content-Type: application/pdf\r\n\r\n';
+  const endPart = `\r\n--${boundary}--`;
+  const multipartBlob = new Blob([metadataPart, pdfBuffer, endPart]);
+
+  const uploadRes = await fetch(
+    'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id,name,webViewLink',
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': `multipart/related; boundary=${boundary}`,
+      },
+      body: multipartBlob,
+    }
+  );
+
+  if (!uploadRes.ok) {
+    const errData = await uploadRes.json().catch(() => ({}));
+    throw new DriveUploadError(
+      errData?.error?.message || `Gagal memuat naik fail "${fileName}" ke Google Drive.`,
+      uploadRes.status === 401 || uploadRes.status === 403
+    );
+  }
+
+  return await uploadRes.json();
+}
+
+/**
+ * Hantar e-RPH Seminggu Penuh (Isnin - Jumaat) ke folder Google Drive ERPH 2027
+ * (https://drive.google.com/drive/folders/1FN0yYNupaseJc7cW92HGAE_9crwHcdDB).
+ * - Pengguna pertama kali: folder dicipta mengikut nama pengguna di bawah ERPH 2027.
+ * - Fail disimpan sebagai "RPH MINGGU XX.pdf".
  */
 export async function uploadWeeklyRPHToMyDrive({
   rphList,
@@ -601,7 +824,11 @@ export async function uploadWeeklyRPHToMyDrive({
   teacherEmail,
   weekNo,
   accessToken,
-  schoolName = 'Sekolah Kebangsaan / Menengah'
+  schoolName = 'Sekolah Kebangsaan / Menengah',
+  schoolLogo,
+  planType = 'free',
+  teacherSignature,
+  targetRootFolderId = ERPH_2027_FOLDER_ID,
 }: {
   rphList: Partial<RPHRecord>[];
   teacherName: string;
@@ -609,217 +836,166 @@ export async function uploadWeeklyRPHToMyDrive({
   weekNo: number | string;
   accessToken: string;
   schoolName?: string;
+  schoolLogo?: string;
+  planType?: 'free' | 'pro';
+  teacherSignature?: string;
+  targetRootFolderId?: string;
 }): Promise<{
   success: boolean;
   fileName: string;
   fileId?: string;
   webViewLink?: string;
   folderName: string;
+  folderWebViewLink?: string;
+  isFirstTimeFolder?: boolean;
+  needsReconnect?: boolean;
   isPDF: boolean;
   slotsCount: number;
   error?: string;
 }> {
-  const formattedWeek = String(weekNo || '1').padStart(2, '0');
-  const fileName = formatRPHFileName(teacherName, weekNo);
-  const folderName = `e-RPH DeLIMA / Minggu ${formattedWeek}`;
+  const baseFileName = formatDriveRPHFileName(weekNo);
+  const pdfFileName = `${baseFileName}.pdf`;
+  const userFolderName = formatDriveUserFolderName(teacherName, teacherEmail);
+  const folderName = `ERPH 2027 / ${userFolderName}`;
 
   if (!accessToken) {
     return {
       success: false,
-      fileName: `${fileName}.pdf`,
+      fileName: pdfFileName,
       folderName,
+      needsReconnect: true,
       isPDF: true,
       slotsCount: rphList.length,
-      error: 'Token akses Google Drive tidak ditemui. Sila log masuk dengan ID DeLIMA rasmi.',
+      error: 'Sesi capaian Google Drive belum diaktifkan. Sila klik "Sambungkan Google Drive" untuk membenarkan muat naik ke folder ERPH 2027.',
     };
   }
 
   try {
-    // 1. Dapatkan folder induk 'e-RPH DeLIMA'
-    const parentFolderId = await getOrCreateERPHFolder(accessToken);
+    // 1. Dapatkan atau cipta folder nama pengguna di bawah folder ERPH 2027
+    const { folderId: targetFolderId, folderWebViewLink, created } =
+      await getOrCreateTeacherFolderInERPH2027(accessToken, userFolderName, targetRootFolderId);
 
-    // 2. Cipta atau dapatkan subfolder khusus 'Minggu XX' di bawah e-RPH DeLIMA
-    let targetFolderId = parentFolderId;
-    const subQuery = encodeURIComponent(
-      `mimeType = 'application/vnd.google-apps.folder' and name = 'Minggu ${formattedWeek}' and '${parentFolderId}' in parents and trashed = false`
-    );
-    const subSearchRes = await fetch(
-      `https://www.googleapis.com/drive/v3/files?q=${subQuery}&fields=files(id,name)&spaces=drive`,
-      { headers: { Authorization: `Bearer ${accessToken}` } }
-    );
-    if (subSearchRes.ok) {
-      const subData = await subSearchRes.json();
-      if (subData.files && subData.files.length > 0) {
-        targetFolderId = subData.files[0].id;
-      } else {
-        const createSubRes = await fetch('https://www.googleapis.com/drive/v3/files', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            name: `Minggu ${formattedWeek}`,
-            mimeType: 'application/vnd.google-apps.folder',
-            parents: [parentFolderId]
-          }),
-        });
-        if (createSubRes.ok) {
-          const subFolder = await createSubRes.json();
-          targetFolderId = subFolder.id;
-        }
-      }
-    }
-
-    // 3. Jana kandungan HTML Seminggu Penuh (Setiap Subjek 1 Halaman A4 Potrait)
+    // 2. Jana kandungan HTML Seminggu Penuh
     const weeklyHtml = generateWeeklyRPHHtml({
       rphList,
       teacherName,
       teacherEmail,
       weekNo,
-      schoolName
+      schoolName,
+      schoolLogo,
+      planType,
+      teacherSignature,
     });
 
-    // 4. Muat naik dokumen ke Google Drive sebagai Google Docs sementara untuk penukaran PDF berkualiti tinggi
-    const boundary = '-------314159265358979323846';
-    const delimiter = `\r\n--${boundary}\r\n`;
-    const closeDelimiter = `\r\n--${boundary}--`;
-
-    const tempDocMetadata = {
-      name: `TEMP_${fileName}`,
-      mimeType: 'application/vnd.google-apps.document',
-      parents: [targetFolderId],
-    };
-
-    const multipartRequestBody =
-      delimiter +
-      'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
-      JSON.stringify(tempDocMetadata) +
-      delimiter +
-      'Content-Type: text/html; charset=UTF-8\r\n\r\n' +
-      weeklyHtml +
-      closeDelimiter;
-
-    const tempUploadRes = await fetch(
-      'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': `multipart/related; boundary=${boundary}`,
-        },
-        body: multipartRequestBody,
-      }
-    );
-
-    let finalFileId: string | undefined;
-    let finalWebViewLink: string | undefined;
-
-    if (tempUploadRes.ok) {
-      const tempDocData = await tempUploadRes.json();
-      const tempDocId = tempDocData.id;
-
-      // 5. Eksport terus daripada Google Docs ke fail PDF Rasmi (application/pdf)
-      const exportPdfRes = await fetch(
-        `https://www.googleapis.com/drive/v3/files/${tempDocId}/export?mimeType=application/pdf`,
-        {
-          headers: { Authorization: `Bearer ${accessToken}` }
+    // 3. Cuba jana PDF berkualiti tinggi melalui enjin Chromium (/api/pdf/download)
+    let pdfBuffer: ArrayBuffer | null = null;
+    try {
+      if (typeof window !== 'undefined') {
+        const pdfGenRes = await fetch('/api/pdf/download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ html: weeklyHtml, fileName: pdfFileName }),
+        });
+        const contentType = pdfGenRes.headers.get('content-type') || '';
+        if (pdfGenRes.ok && contentType.includes('application/pdf')) {
+          pdfBuffer = await pdfGenRes.arrayBuffer();
         }
-      );
-
-      if (exportPdfRes.ok) {
-        const pdfArrayBuffer = await exportPdfRes.arrayBuffer();
-
-        // Muat naik fail PDF kekal ke Google Drive folder sasaran
-        const pdfMetadata = {
-          name: `${fileName}.pdf`,
-          mimeType: 'application/pdf',
-          parents: [targetFolderId],
-        };
-
-        const pdfUploadRes = await fetch(
-          'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink',
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${accessToken}`,
-              'Content-Type': `multipart/related; boundary=${boundary}`,
-            },
-            body:
-              delimiter +
-              'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
-              JSON.stringify(pdfMetadata) +
-              delimiter +
-              'Content-Type: application/pdf\r\n\r\n' +
-              new Uint8Array(pdfArrayBuffer) +
-              closeDelimiter,
-          }
-        );
-
-        if (pdfUploadRes.ok) {
-          const pdfData = await pdfUploadRes.json();
-          finalFileId = pdfData.id;
-          finalWebViewLink = pdfData.webViewLink;
-
-          // Padam fail sementara Google Doc
-          await fetch(`https://www.googleapis.com/drive/v3/files/${tempDocId}`, {
-            method: 'DELETE',
-            headers: { Authorization: `Bearer ${accessToken}` }
-          }).catch(() => {});
-        } else {
-          // Jika muat naik semula gagal, gunakan pautan tempDoc yang telah dieksport
-          finalFileId = tempDocId;
-        }
-      } else {
-        finalFileId = tempDocId;
       }
-    } else {
-      // Fallback: Jika akaun tidak membenarkan Docs conversion, muat naik fail HTML dengan rujukan PDF
-      const directMetadata = {
-        name: `${fileName}.pdf.html`,
-        mimeType: 'text/html',
+    } catch {
+      // Teruskan ke kaedah eksport Google Docs jika Chromium tidak tersedia
+    }
+
+    // 4. Sandaran: Muat naik HTML sebagai Google Docs sementara -> eksport ke PDF
+    if (!pdfBuffer) {
+      const boundary = '-------314159265358979323846';
+      const delimiter = `\r\n--${boundary}\r\n`;
+      const closeDelimiter = `\r\n--${boundary}--`;
+
+      const tempDocMetadata = {
+        name: `TEMP_${baseFileName}_${Date.now()}`,
+        mimeType: 'application/vnd.google-apps.document',
         parents: [targetFolderId],
       };
-      const directRes = await fetch(
-        'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink',
+
+      const multipartRequestBody =
+        delimiter +
+        'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
+        JSON.stringify(tempDocMetadata) +
+        delimiter +
+        'Content-Type: text/html; charset=UTF-8\r\n\r\n' +
+        weeklyHtml +
+        closeDelimiter;
+
+      const tempUploadRes = await fetch(
+        'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id,name',
         {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${accessToken}`,
             'Content-Type': `multipart/related; boundary=${boundary}`,
           },
-          body:
-            delimiter +
-            'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
-            JSON.stringify(directMetadata) +
-            delimiter +
-            'Content-Type: text/html; charset=UTF-8\r\n\r\n' +
-            weeklyHtml +
-            closeDelimiter,
+          body: multipartRequestBody,
         }
       );
-      if (directRes.ok) {
-        const dData = await directRes.json();
-        finalFileId = dData.id;
-        finalWebViewLink = dData.webViewLink;
+
+      if (!tempUploadRes.ok) {
+        const errData = await tempUploadRes.json().catch(() => ({}));
+        throw new DriveUploadError(
+          errData?.error?.message || 'Gagal menjana dokumen PDF sementara di Google Drive.',
+          tempUploadRes.status === 401 || tempUploadRes.status === 403
+        );
+      }
+
+      const tempDocData = await tempUploadRes.json();
+      const tempDocId = tempDocData.id;
+
+      try {
+        const exportPdfRes = await fetch(
+          `https://www.googleapis.com/drive/v3/files/${tempDocId}/export?mimeType=application/pdf`,
+          {
+            headers: { Authorization: `Bearer ${accessToken}` },
+          }
+        );
+        if (!exportPdfRes.ok) {
+          throw new DriveUploadError('Gagal menukar dokumen RPH kepada format PDF di Google Drive.');
+        }
+        pdfBuffer = await exportPdfRes.arrayBuffer();
+      } finally {
+        await fetch(`https://www.googleapis.com/drive/v3/files/${tempDocId}?supportsAllDrives=true`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${accessToken}` },
+        }).catch(() => {});
       }
     }
 
+    // 5. Muat naik (atau kemas kini jika sudah wujud) fail "RPH MINGGU XX.pdf" ke folder pengguna
+    const uploadedFile = await uploadPdfBinaryToFolder({
+      accessToken,
+      folderId: targetFolderId,
+      fileName: pdfFileName,
+      pdfBuffer,
+    });
+
     return {
       success: true,
-      fileName: `${fileName}.pdf`,
+      fileName: pdfFileName,
       folderName,
-      fileId: finalFileId,
-      webViewLink: finalWebViewLink || (finalFileId ? `https://drive.google.com/file/d/${finalFileId}/view` : undefined),
+      folderWebViewLink,
+      isFirstTimeFolder: created,
+      fileId: uploadedFile.id,
+      webViewLink:
+        uploadedFile.webViewLink ||
+        (uploadedFile.id ? `https://drive.google.com/file/d/${uploadedFile.id}/view` : undefined),
       isPDF: true,
-      slotsCount: rphList.length
+      slotsCount: rphList.length,
     };
   } catch (err: any) {
     console.error('Ralat uploadWeeklyRPHToMyDrive:', err);
     return {
       success: false,
-      fileName: `${fileName}.pdf`,
+      fileName: pdfFileName,
       folderName,
+      needsReconnect: Boolean(err?.needsReconnect),
       isPDF: true,
       slotsCount: rphList.length,
       error: err?.message || 'Gagal menghantar e-RPH Seminggu ke Google Drive.',

@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, Printer, Download, Eye, FileText, CheckCircle2, ChevronLeft, ChevronRight, FileDown } from 'lucide-react';
+import { X, Printer, Download, FileText, ChevronLeft, ChevronRight, FileDown, CloudUpload } from 'lucide-react';
 import { RPHRecord } from '@/types/erph';
-import { generateSingleRPHCardHtml, formatRPHFileName } from '@/lib/google-drive';
+import { generateSingleRPHCardHtml } from '@/lib/google-drive';
 import { printOrSaveRPH, downloadRPHPdf } from '@/lib/print-rph';
 
 interface A4PortraitPreviewModalProps {
@@ -16,6 +16,7 @@ interface A4PortraitPreviewModalProps {
   onPrint?: () => void;
   onDownloadHtml: () => void;
   onSavePdf?: () => void;
+  onUploadDrive?: () => void;
 }
 
 export default function A4PortraitPreviewModal({
@@ -27,7 +28,8 @@ export default function A4PortraitPreviewModal({
   weekNo,
   onPrint,
   onDownloadHtml,
-  onSavePdf
+  onSavePdf,
+  onUploadDrive
 }: A4PortraitPreviewModalProps) {
   const [currentPageIndex, setCurrentPageIndex] = useState<number>(0);
   const [viewMode, setViewMode] = useState<'single' | 'weekly'>('single');
@@ -116,6 +118,18 @@ export default function A4PortraitPreviewModal({
               <FileDown className="w-4 h-4" />
               <span>Simpan PDF</span>
             </button>
+
+            {onUploadDrive && (
+              <button
+                type="button"
+                onClick={onUploadDrive}
+                className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-sm transition-all hover:scale-105"
+                title="Muat naik ke folder ERPH 2027 di Google Drive"
+              >
+                <CloudUpload className="w-4 h-4" />
+                <span>Muat Naik Drive</span>
+              </button>
+            )}
 
             <button
               type="button"
