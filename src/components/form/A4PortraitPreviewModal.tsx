@@ -13,6 +13,10 @@ interface A4PortraitPreviewModalProps {
   teacherName: string;
   teacherEmail: string;
   weekNo: number | string;
+  schoolName?: string;
+  schoolLogo?: string;
+  planType?: 'free' | 'pro';
+  teacherSignature?: string;
   onPrint?: () => void;
   onDownloadHtml: () => void;
   onSavePdf?: () => void;
@@ -26,6 +30,10 @@ export default function A4PortraitPreviewModal({
   teacherName,
   teacherEmail,
   weekNo,
+  schoolName = 'SEKOLAH SAYA',
+  schoolLogo,
+  planType = 'free',
+  teacherSignature,
   onPrint,
   onDownloadHtml,
   onSavePdf,
@@ -39,28 +47,36 @@ export default function A4PortraitPreviewModal({
   const currentRPH = weeklyRphList[currentPageIndex] || weeklyRphList[0] || {};
   const totalPages = weeklyRphList.length;
 
-  const handleSavePdf = async () => {
-    if (onSavePdf) {
+  const handleSavePdf = async (targetRph: Partial<RPHRecord> = currentRPH) => {
+    if (onSavePdf && targetRph === currentRPH && viewMode === 'single') {
       onSavePdf();
     } else {
       await downloadRPHPdf({
-        rphList: viewMode === 'single' ? [currentRPH] : weeklyRphList,
+        rphList: [targetRph],
         teacherName,
         teacherEmail,
-        weekNo
+        weekNo,
+        schoolName,
+        schoolLogo,
+        planType,
+        teacherSignature
       });
     }
   };
 
   const handlePrint = () => {
-    if (onPrint) {
+    if (onPrint && viewMode === 'weekly') {
       onPrint();
     } else {
       printOrSaveRPH({
         rphList: viewMode === 'single' ? [currentRPH] : weeklyRphList,
         teacherName,
         teacherEmail,
-        weekNo
+        weekNo,
+        schoolName,
+        schoolLogo,
+        planType,
+        teacherSignature
       });
     }
   };
@@ -108,12 +124,12 @@ export default function A4PortraitPreviewModal({
               </button>
             </div>
 
-            {/* Butang Simpan PDF */}
+            {/* Butang Simpan PDF (1 RPH = 1 PDF) */}
             <button
               type="button"
-              onClick={handleSavePdf}
+              onClick={() => handleSavePdf(currentRPH)}
               className="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-sm transition-all hover:scale-105"
-              title="Simpan e-RPH sebagai fail PDF"
+              title="Simpan RPH semasa sebagai 1 fail PDF"
             >
               <FileDown className="w-4 h-4" />
               <span>Simpan PDF</span>
@@ -203,7 +219,11 @@ export default function A4PortraitPreviewModal({
                   teacherName,
                   teacherEmail,
                   currentPageIndex + 1,
-                  totalPages
+                  totalPages,
+                  schoolName,
+                  schoolLogo,
+                  planType,
+                  teacherSignature
                 )
               }}
             />
@@ -213,8 +233,18 @@ export default function A4PortraitPreviewModal({
                 key={idx}
                 className="w-full max-w-[285mm] bg-white shadow-xl rounded-md p-4 sm:p-6 border border-slate-300 relative overflow-x-auto"
               >
-                <div className="absolute top-2 right-4 text-[10px] font-bold text-slate-400 uppercase">
-                  MUKA SURAT {idx + 1} DARI {totalPages} (A4 LANDSCAPE)
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase">
+                    MUKA SURAT {idx + 1} DARI {totalPages} (A4 LANDSCAPE)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSavePdf(rph)}
+                    className="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[10px] font-bold flex items-center space-x-1 shadow-xs"
+                  >
+                    <FileDown className="w-3 h-3" />
+                    <span>Simpan PDF RPH Ini</span>
+                  </button>
                 </div>
                 <div
                   dangerouslySetInnerHTML={{
@@ -223,7 +253,11 @@ export default function A4PortraitPreviewModal({
                       teacherName,
                       teacherEmail,
                       idx + 1,
-                      totalPages
+                      totalPages,
+                      schoolName,
+                      schoolLogo,
+                      planType,
+                      teacherSignature
                     )
                   }}
                 />

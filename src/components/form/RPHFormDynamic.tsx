@@ -60,7 +60,7 @@ import ShareReviewModal from '@/components/review/ShareReviewModal';
 import {
   uploadWeeklyRPHToMyDrive,
   formatRPHFileName,
-  formatDriveRPHFileName,
+  formatSingleRPHFileName,
   formatDriveUserFolderName,
   ERPH_2027_FOLDER_URL,
   generateWeeklyRPHHtml,
@@ -930,8 +930,9 @@ export default function RPHFormDynamic() {
   };
 
   const handleSavePdf = async () => {
+    const currentSnapshot = getCurrentSnapshot();
     await downloadRPHPdf({
-      rphList: getWeeklyRPHList(),
+      rphList: [currentSnapshot],
       teacherName: teacherName || userProfile?.full_name || 'GURU',
       teacherEmail: teacherEmail || '',
       weekNo: currentWeek,
@@ -1121,9 +1122,10 @@ export default function RPHFormDynamic() {
     setIsUploadingDrive(true);
     setDriveResult(null);
 
-    const weeklyList = getWeeklyRPHList();
+    const currentSnapshot = getCurrentSnapshot();
+    const singleRphList = [currentSnapshot];
     const activeToken = overrideToken || googleAccessToken;
-    const expectedFileName = `${formatDriveRPHFileName(currentWeek)}.pdf`;
+    const expectedFileName = `${formatSingleRPHFileName(currentSnapshot, currentWeek)}.pdf`;
     const expectedFolderName = `ERPH 2027 / ${formatDriveUserFolderName(teacherName, teacherEmail)}`;
 
     if (!activeToken) {
@@ -1134,14 +1136,14 @@ export default function RPHFormDynamic() {
         folderName: expectedFolderName,
         needsReconnect: true,
         isPDF: true,
-        slotsCount: weeklyList.length,
+        slotsCount: 1,
         error: 'Sesi capaian Google Drive belum diaktifkan dalam sesi ini. Sila klik "Sambungkan Google Drive" di bawah untuk memuat naik ke folder ERPH 2027.'
       });
       return;
     }
 
     const res = await uploadWeeklyRPHToMyDrive({
-      rphList: weeklyList,
+      rphList: singleRphList,
       teacherName: teacherName || userProfile?.full_name || 'GURU',
       teacherEmail: teacherEmail || '',
       weekNo: currentWeek,
@@ -2214,9 +2216,12 @@ export default function RPHFormDynamic() {
         teacherName={teacherName || 'GURU'}
         teacherEmail={teacherEmail || ''}
         weekNo={currentWeek}
+        schoolName={userProfile?.school_name || 'SEKOLAH SAYA'}
+        schoolLogo={userProfile?.school_logo}
+        planType={planType}
+        teacherSignature={userProfile?.teacher_signature}
         onPrint={handlePrint}
         onDownloadHtml={handleDownloadHtmlFile}
-        onSavePdf={handleSavePdf}
         onUploadDrive={() => {
           setIsPreviewA4ModalOpen(false);
           handleUploadToGoogleDrive();
@@ -2287,7 +2292,7 @@ export default function RPHFormDynamic() {
               <div className="py-8 flex flex-col items-center justify-center space-y-3 text-center">
                 <Loader2 className="w-10 h-10 text-emerald-600 animate-spin" />
                 <p className="text-xs font-semibold text-slate-700">
-                  Mencipta folder pengguna &amp; memuat naik {formatDriveRPHFileName(currentWeek)}.pdf ke Google Drive...
+                  Mencipta folder pengguna &amp; memuat naik RPH (1 RPH = 1 PDF) ke Google Drive...
                 </p>
                 <p className="text-[11px] text-slate-500">
                   Folder: ERPH 2027 / {formatDriveUserFolderName(teacherName, teacherEmail)}

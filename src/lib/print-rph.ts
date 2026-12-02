@@ -1,5 +1,9 @@
 import { RPHRecord } from '@/types/erph';
-import { generateWeeklyRPHHtml, formatRPHFileName } from '@/lib/google-drive';
+import {
+  generateWeeklyRPHHtml,
+  formatRPHFileName,
+  formatSingleRPHFileName
+} from '@/lib/google-drive';
 
 /**
  * Mengira tarikh bagi setiap hari persekolahan (Isnin hingga Jumaat)
@@ -80,7 +84,11 @@ export async function downloadRPHPdf({
 }): Promise<boolean> {
   if (typeof window === 'undefined') return false;
 
-  const fileName = `${formatRPHFileName(teacherName, weekNo)}.pdf`;
+  const baseName =
+    rphList.length === 1
+      ? formatSingleRPHFileName(rphList[0], weekNo)
+      : formatRPHFileName(teacherName, weekNo);
+  const fileName = `${baseName}.pdf`;
 
   const fullHtml = generateWeeklyRPHHtml({
     rphList,
@@ -105,7 +113,8 @@ export async function downloadRPHPdf({
       })
     });
 
-    if (res.ok) {
+    const contentType = res.headers.get('content-type') || '';
+    if (res.ok && contentType.includes('application/pdf')) {
       const blob = await res.blob();
       const blobUrl = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -175,7 +184,10 @@ export function printOrSaveRPH({
     teacherSignature
   });
 
-  const formattedTitle = formatRPHFileName(teacherName, weekNo);
+  const formattedTitle =
+    rphList.length === 1
+      ? formatSingleRPHFileName(rphList[0], weekNo)
+      : formatRPHFileName(teacherName, weekNo);
 
   // Gunakan elemen iframe cetakan khas yang terasing daripada DOM borang utama
   let printIframe = document.getElementById('erph-print-isolated-iframe') as HTMLIFrameElement;

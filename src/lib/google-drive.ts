@@ -28,6 +28,46 @@ export function formatDriveRPHFileName(mingguNo: number | string): string {
 }
 
 /**
+ * Memastikan logo sekolah sentiasa menggunakan Base64 atau URL penuh yang sah
+ * supaya logo tetap dipaparkan dalam PDF headless Chromium & Google Drive.
+ */
+export function resolveSchoolLogoSrc(schoolLogo?: string): string {
+  if (
+    schoolLogo &&
+    (schoolLogo.startsWith('data:image/') ||
+      schoolLogo.startsWith('http://') ||
+      schoolLogo.startsWith('https://'))
+  ) {
+    return schoolLogo;
+  }
+  return LOGO_AL_HASANAH_BASE64;
+}
+
+/**
+ * Format nama fail bagi satu RPH individu (1 RPH = 1 PDF)
+ */
+export function formatSingleRPHFileName(
+  rph: Partial<RPHRecord>,
+  mingguNo?: number | string
+): string {
+  const week = String(mingguNo || rph.minggu_ke || '1').padStart(2, '0');
+  const cleanPart = (val?: string) =>
+    (val || '')
+      .trim()
+      .replace(/[\\/:*?"<>|]/g, ' ')
+      .replace(/\s+/g, ' ');
+
+  const hari = cleanPart(rph.hari).toUpperCase();
+  const kelas = cleanPart(rph.kelas).toUpperCase();
+  const subjek = cleanPart(rph.subjek);
+  const parts = [`RPH MINGGU ${week}`];
+  if (hari) parts.push(hari);
+  if (kelas) parts.push(kelas);
+  if (subjek) parts.push(subjek);
+  return parts.join(' - ');
+}
+
+/**
  * Format nama folder pengguna dalam folder ERPH 2027
  */
 export function formatDriveUserFolderName(teacherName: string, teacherEmail?: string): string {
@@ -39,34 +79,36 @@ export function formatDriveUserFolderName(teacherName: string, teacherEmail?: st
 }
 
 /**
- * Menjana 1 Muka Surat A4 Portrait Lengkap bagi Setiap Subjek/Slot
- * Mematuhi Standard KPM, TS25, SPI Bil. 3/1999 dan Format SABK Pahang
+ * Menjana 1 Muka Surat A4 Landscape Lengkap bagi Program Pembentukan Karakter (15 Minit)
  */
 export function generateKarakterCardHtml(
   rph: Partial<RPHRecord>,
   teacherName: string,
   slotIndex: number = 1,
   totalSlots: number = 1,
-  schoolName: string = 'SEKOLAH KEBANGSAAN / MENENGAH'
+  schoolName: string = 'SEKOLAH KEBANGSAAN / MENENGAH',
+  schoolLogo?: string
 ): string {
   const elemenList = ['Penyayang', 'Berdaya Tahan', 'Berupaya Memimpin', 'Warganegara Aktif'];
   const selectedElemen = rph.karakter_data?.elemen || (rph.sp ? rph.sp.split(',').map(s => s.trim()) : ['Penyayang']);
   const catatan = rph.karakter_data?.catatan_aktiviti || rph.kriteria_kejayaan || rph.sk || '';
+  const logoSrc = resolveSchoolLogoSrc(schoolLogo);
 
   return `
-  <div class="a4-page-card" style="font-family: Arial, Helvetica, sans-serif; background: #ffffff; padding: 10mm 15mm; border: 2px solid #cbd5e1; border-radius: 12px; min-height: 185mm; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box;">
+  <div class="a4-page-card" dir="ltr" style="font-family: Arial, Helvetica, sans-serif; background: #ffffff; padding: 6mm 10mm; border: 1.5px solid #cbd5e1; border-radius: 8px; box-sizing: border-box;">
     
     <!-- Header Rasmi Slide: Logo Kiri & Tajuk Kanan -->
-    <table style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 6mm;">
+    <table style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 4mm;">
       <tr>
         <td style="width: 70px; vertical-align: top; border: none;">
-          <div style="width: 55px; height: 55px; background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-            <img src="${LOGO_AL_HASANAH_BASE64}" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;" />
+          <div style="width: 52px; height: 52px; background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 4px;">
+            <img src="${logoSrc}" alt="Logo Sekolah" style="width: 100%; height: 100%; object-fit: contain;" />
           </div>
         </td>
         <td style="text-align: right; vertical-align: top; border: none;">
           <div style="font-size: 11px; font-weight: 800; color: #1e40af; letter-spacing: 1.5px; text-transform: uppercase;">PENATARAN</div>
           <div style="font-size: 13px; font-weight: 900; color: #1d4ed8; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 1px;">KURIKULUM PERSEKOLAHAN 2027</div>
+          <div style="font-size: 10px; font-weight: 700; color: #475569; margin-top: 2px;">${schoolName}</div>
         </td>
       </tr>
     </table>
@@ -176,22 +218,26 @@ export function generateSingleRPHCardHtml(
 ): string {
   // Jika ini adalah RPH Pembentukan Karakter, jana templat slaid khas 15 minit
   if (rph.jenis_rph === 'karakter' || rph.subjek?.toLowerCase().includes('karakter')) {
-    return generateKarakterCardHtml(rph, teacherName, slotIndex, totalSlots, schoolName);
+    return generateKarakterCardHtml(rph, teacherName, slotIndex, totalSlots, schoolName, schoolLogo);
   }
 
   const isRTL = rph.arah_teks === 'rtl' || rph.kod_bahasa === 'ar' || /[\u0600-\u06FF]/.test(rph.subjek || '');
   const isPdPExecuted = rph.refleksi?.pdp_dijalankan !== false;
-  const logoSrc = schoolLogo || LOGO_AL_HASANAH_BASE64;
+  const logoSrc = resolveSchoolLogoSrc(schoolLogo);
+
+  const rtlCellStyle = isRTL
+    ? "direction: rtl; text-align: right; font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Tahoma', Arial, sans-serif; font-size: 11px; line-height: 1.45;"
+    : 'direction: ltr; text-align: left;';
 
   return `
-  <div class="a4-page-card" dir="${isRTL ? 'rtl' : 'ltr'}" style="${isRTL ? 'font-family: Amiri, \"Scheherazade New\", Arial, sans-serif;' : 'font-family: Arial, sans-serif;'}">
+  <div class="a4-page-card" dir="ltr" style="font-family: Arial, 'Segoe UI', sans-serif;">
     
-    <!-- Header Rasmi Kementerian & Sekolah (Kekal Simetri LTR: Logo Kiri, Tajuk Tengah, Slot Kanan) -->
+    <!-- Header Rasmi Kementerian & Sekolah (Simetri LTR: Logo Kiri, Tajuk Tengah, Slot Kanan) -->
     <div class="header-box" dir="ltr">
-      <table style="width: 100%; border: none; border-collapse: collapse; margin: 0 auto; background: transparent;">
+      <table style="width: 100%; table-layout: fixed; border: none; border-collapse: collapse; margin: 0 auto; background: transparent;">
         <tr>
-          <td style="width: 55px; text-align: center; vertical-align: middle; border: none; background: transparent; padding: 0;">
-            <img src="${logoSrc}" alt="Logo Sekolah" style="width: 46px; height: 46px; object-fit: contain; display: block; margin: 0 auto;" />
+          <td style="width: 90px; text-align: left; vertical-align: middle; border: none; background: transparent; padding: 0;">
+            <img src="${logoSrc}" alt="Logo Sekolah" style="width: 48px; height: 48px; object-fit: contain; display: block;" />
           </td>
           <td style="text-align: center; vertical-align: middle; border: none; background: transparent; padding: 0 8px;">
             <div style="font-size: 9.5px; font-weight: bold; color: #475569; letter-spacing: 0.5px; text-transform: uppercase;">
@@ -204,8 +250,8 @@ export function generateSingleRPHCardHtml(
               RANCANGAN PENGAJARAN HARIAN (e-RPH SESI 2026/2027)
             </div>
           </td>
-          <td style="width: 65px; text-align: right; vertical-align: middle; border: none; background: transparent; padding: 0; font-size: 9px; color: #475569; font-weight: bold;">
-            <span style="display: inline-block; padding: 2px 6px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px;">
+          <td style="width: 90px; text-align: right; vertical-align: middle; border: none; background: transparent; padding: 0; font-size: 9px; color: #475569; font-weight: bold;">
+            <span style="display: inline-block; padding: 2px 7px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; white-space: nowrap;">
               SLOT ${slotIndex}/${totalSlots}
             </span>
           </td>
@@ -214,16 +260,24 @@ export function generateSingleRPHCardHtml(
     </div>
 
     <!-- Master Table e-RPH Siap Dijana Mengikut Format Table Rasmi KPM (A4 Landscape) -->
-    <table class="rph-master-table">
+    <table class="rph-master-table" dir="ltr">
+      <colgroup>
+        <col style="width: 13%;" />
+        <col style="width: 20%;" />
+        <col style="width: 13%;" />
+        <col style="width: 21%;" />
+        <col style="width: 12%;" />
+        <col style="width: 21%;" />
+      </colgroup>
       <tbody>
         <!-- Baris 1: Minggu Persekolahan, Hari & Tarikh, Masa PdPc -->
         <tr>
-          <th class="rph-header-label" style="width: 13%;">Minggu / Sesi</th>
-          <td style="width: 20%;">Minggu ${rph.minggu_ke || 1} &bull; Sesi 2026/2027</td>
-          <th class="rph-header-label" style="width: 13%;">Hari &amp; Tarikh</th>
-          <td style="width: 21%;"><strong>${rph.hari || '-'}</strong> (${rph.tarikh || '-'})</td>
-          <th class="rph-header-label" style="width: 12%;">Masa PdPc</th>
-          <td style="width: 21%; color: #065f46; font-weight: bold;">${rph.masa_mula || '-'} &ndash; ${rph.masa_tamat || '-'}</td>
+          <th class="rph-header-label">Minggu / Sesi</th>
+          <td>Minggu ${rph.minggu_ke || 1} &bull; Sesi 2026/2027</td>
+          <th class="rph-header-label">Hari &amp; Tarikh</th>
+          <td><strong>${rph.hari || '-'}</strong> (${rph.tarikh || '-'})</td>
+          <th class="rph-header-label">Masa PdPc</th>
+          <td style="color: #065f46; font-weight: bold;">${rph.masa_mula || '-'} &ndash; ${rph.masa_tamat || '-'}</td>
         </tr>
 
         <!-- Baris 2: Tingkatan & Kelas, Mata Pelajaran, Guru Pengajar -->
@@ -231,7 +285,7 @@ export function generateSingleRPHCardHtml(
           <th class="rph-header-label">Tingkatan / Kelas</th>
           <td>Tingkatan ${rph.tingkatan || '-'} &bull; <strong>${rph.kelas || '-'}</strong></td>
           <th class="rph-header-label">Mata Pelajaran</th>
-          <td style="font-weight: 800; color: #065f46; font-size: ${isRTL ? '12px' : '10px'}; font-family: ${isRTL ? 'Amiri, serif' : 'inherit'};">
+          <td dir="${isRTL ? 'rtl' : 'ltr'}" style="font-weight: 800; color: #065f46; ${isRTL ? "text-align: right; font-size: 12px; font-family: 'Amiri', 'Traditional Arabic', serif;" : 'text-align: left; font-size: 10px;'}">
             ${rph.subjek || '-'}
           </td>
           <th class="rph-header-label">Guru Pengajar</th>
@@ -241,7 +295,7 @@ export function generateSingleRPHCardHtml(
         <!-- Baris 3: Tema / Tajuk -->
         <tr>
           <th class="rph-header-label">Tema / Tajuk</th>
-          <td colspan="5" dir="${isRTL ? 'rtl' : 'ltr'}" style="${isRTL ? 'direction: rtl; text-align: right; font-family: Amiri, serif; font-size: 11px;' : ''}">
+          <td colspan="5" dir="${isRTL ? 'rtl' : 'ltr'}" style="${rtlCellStyle}">
             ${rph.tema || '-'} ${rph.tajuk ? '&bull; ' + rph.tajuk : ''}
           </td>
         </tr>
@@ -249,7 +303,7 @@ export function generateSingleRPHCardHtml(
         <!-- Baris 4: Standard Kandungan (SK) -->
         <tr>
           <th class="rph-header-label">Standard Kandungan (SK)</th>
-          <td colspan="5" dir="${isRTL ? 'rtl' : 'ltr'}" style="${isRTL ? 'direction: rtl; text-align: right; font-family: Amiri, serif; font-size: 11px;' : ''}">
+          <td colspan="5" dir="${isRTL ? 'rtl' : 'ltr'}" style="${rtlCellStyle}">
             ${rph.sk || '-'}
           </td>
         </tr>
@@ -257,7 +311,7 @@ export function generateSingleRPHCardHtml(
         <!-- Baris 5: Standard Pembelajaran (SP) -->
         <tr>
           <th class="rph-header-label">Standard Pembelajaran (SP)</th>
-          <td colspan="5" dir="${isRTL ? 'rtl' : 'ltr'}" style="${isRTL ? 'direction: rtl; text-align: right; font-family: Amiri, serif; font-size: 11px;' : ''}">
+          <td colspan="5" dir="${isRTL ? 'rtl' : 'ltr'}" style="${rtlCellStyle}">
             ${rph.sp || '-'}
           </td>
         </tr>
@@ -265,7 +319,7 @@ export function generateSingleRPHCardHtml(
         <!-- Baris 6: Objektif Pembelajaran -->
         <tr>
           <th class="rph-header-label">Objektif Pembelajaran</th>
-          <td colspan="5" dir="${isRTL ? 'rtl' : 'ltr'}" style="background-color: #f8fafc; font-weight: 500; ${isRTL ? 'direction: rtl; text-align: right; font-family: Amiri, serif; font-size: 11px; line-height: 1.5;' : ''}">
+          <td colspan="5" dir="${isRTL ? 'rtl' : 'ltr'}" style="background-color: #f8fafc; font-weight: 500; ${rtlCellStyle}">
             ${rph.objektif_pembelajaran || '-'}
           </td>
         </tr>
@@ -273,7 +327,7 @@ export function generateSingleRPHCardHtml(
         <!-- Baris 7: Kriteria Kejayaan -->
         <tr>
           <th class="rph-header-label">Kriteria Kejayaan</th>
-          <td colspan="5" dir="${isRTL ? 'rtl' : 'ltr'}" style="${isRTL ? 'direction: rtl; text-align: right; font-family: Amiri, serif; font-size: 11px; line-height: 1.5;' : ''}">
+          <td colspan="5" dir="${isRTL ? 'rtl' : 'ltr'}" style="${rtlCellStyle}">
             ${rph.kriteria_kejayaan || '-'}
           </td>
         </tr>
@@ -281,14 +335,14 @@ export function generateSingleRPHCardHtml(
         <!-- Baris 8: Rangka Aktiviti Pengajaran & Pembelajaran (PdPc) -->
         <tr>
           <th class="rph-header-label" style="vertical-align: top;">Aktiviti PdPc</th>
-          <td colspan="5" style="padding: 2.5px 6px;" dir="${isRTL ? 'rtl' : 'ltr'}">
+          <td colspan="5" style="padding: 3px 6px; ${rtlCellStyle}" dir="${isRTL ? 'rtl' : 'ltr'}">
             <div style="margin-bottom: 2px;">
               <strong style="color: #047857;">Set Induksi (5 min):</strong> 
-              <span style="${isRTL ? 'font-family: Amiri, serif;' : ''}">${rph.aktiviti?.set_induksi || '-'}</span>
+              <span>${rph.aktiviti?.set_induksi || '-'}</span>
             </div>
             <div style="margin-bottom: 2px;">
               <strong style="color: #047857;">Aktiviti Utama:</strong>
-              <div style="padding-left: ${isRTL ? '0' : '6px'}; padding-right: ${isRTL ? '6px' : '0'}; ${isRTL ? 'font-family: Amiri, serif;' : ''}">
+              <div style="padding-left: ${isRTL ? '0' : '8px'}; padding-right: ${isRTL ? '8px' : '0'};">
                 ${rph.aktiviti?.langkah_1 ? `<div>&bull; <strong>Langkah 1:</strong> ${rph.aktiviti.langkah_1}</div>` : ''}
                 ${rph.aktiviti?.langkah_2 ? `<div style="margin-top: 1px;">&bull; <strong>Langkah 2:</strong> ${rph.aktiviti.langkah_2}</div>` : ''}
                 ${rph.aktiviti?.langkah_3 ? `<div style="margin-top: 1px;">&bull; <strong>Langkah 3:</strong> ${rph.aktiviti.langkah_3}</div>` : ''}
@@ -296,7 +350,7 @@ export function generateSingleRPHCardHtml(
             </div>
             <div>
               <strong style="color: #047857;">Penutup &amp; Refleksi (5 min):</strong> 
-              <span style="${isRTL ? 'font-family: Amiri, serif;' : ''}">${rph.aktiviti?.penutup || '-'}</span>
+              <span>${rph.aktiviti?.penutup || '-'}</span>
             </div>
           </td>
         </tr>
@@ -304,19 +358,19 @@ export function generateSingleRPHCardHtml(
         <!-- Baris 9: Pengisian Kurikulum, Pedagogi & BBM (Susunan Penuh 4 Kolum Landscape) -->
         <tr>
           <th class="rph-header-label" style="vertical-align: top;">Pengisian Kurikulum</th>
-          <td colspan="5" style="padding: 2.5px 6px; font-size: 9px;">
-            <table style="width: 100%; border: none; border-collapse: collapse; font-size: 9px;">
+          <td colspan="5" style="padding: 3px 6px; font-size: 9px;">
+            <table style="width: 100%; table-layout: fixed; border: none; border-collapse: collapse; font-size: 9px;" dir="ltr">
               <tr>
-                <td style="width: 25%; border: none; padding: 1px 4px 1px 0; vertical-align: top;">
+                <td style="width: 25%; border: none; padding: 1px 4px 1px 0; vertical-align: top; text-align: left;">
                   <strong style="color: #1e293b;">BBM:</strong> ${(rph.pedagogi?.bbm || []).join(', ') || '-'}
                 </td>
-                <td style="width: 25%; border: none; padding: 1px 4px; vertical-align: top;">
+                <td style="width: 25%; border: none; padding: 1px 4px; vertical-align: top; text-align: left;">
                   <strong style="color: #1e293b;">EMK &amp; Nilai:</strong> ${(rph.pedagogi?.emk || []).join(', ')} ${(rph.pedagogi?.nilai_murni || []).length ? '&bull; ' + rph.pedagogi?.nilai_murni?.join(', ') : ''}
                 </td>
-                <td style="width: 25%; border: none; padding: 1px 4px; vertical-align: top;">
+                <td style="width: 25%; border: none; padding: 1px 4px; vertical-align: top; text-align: left;">
                   <strong style="color: #1e293b;">Strategi / PAK-21:</strong> ${(rph.pedagogi?.alat_pemikiran_pak21 || []).join(', ')} &bull; ${(rph.pedagogi?.strategi || []).join(', ')}
                 </td>
-                <td style="width: 25%; border: none; padding: 1px 0 1px 4px; vertical-align: top;">
+                <td style="width: 25%; border: none; padding: 1px 0 1px 4px; vertical-align: top; text-align: left;">
                   <strong style="color: #1e293b;">Pentaksiran (PBD):</strong> ${(rph.pedagogi?.pentaksiran || []).join(', ') || '-'}
                 </td>
               </tr>
@@ -327,7 +381,7 @@ export function generateSingleRPHCardHtml(
         <!-- Baris 10: Refleksi & Penilaian Impak -->
         <tr>
           <th class="rph-header-label" style="vertical-align: top;">Refleksi &amp; Impak</th>
-          <td colspan="5" style="${!isPdPExecuted ? 'background-color: #fff1f2; color: #9f1239;' : 'background-color: #f0fdf4; color: #166534;'} padding: 2.5px 6px;">
+          <td colspan="5" style="${!isPdPExecuted ? 'background-color: #fff1f2; color: #9f1239;' : 'background-color: #f0fdf4; color: #166534;'} padding: 3px 6px; text-align: left;">
             ${!isPdPExecuted ? `
               <div style="font-weight: bold; font-size: 9.5px;">
                 &#9888; PdP TIDAK DIJALANKAN ATAS SEBAB: ${rph.refleksi?.sebab_tidak_dijalankan || 'Program Rasmi Sekolah / Peperiksaan'}
@@ -338,10 +392,10 @@ export function generateSingleRPHCardHtml(
                 </div>
               ` : ''}
             ` : `
-              <div style="font-weight: 600; font-size: 9.5px; line-height: 1.3;">
+              <div dir="${isRTL ? 'rtl' : 'ltr'}" style="font-weight: 600; font-size: 9.5px; line-height: 1.35; ${isRTL ? "text-align: right; font-family: 'Amiri', 'Traditional Arabic', serif;" : 'text-align: left;'}">
                 ${rph.refleksi?.objektif_disalin || rph.objektif_pembelajaran || 'Murid berjaya menguasai standard pembelajaran yang ditetapkan.'}
               </div>
-              <div style="font-size: 8.5px; color: #334155; margin-top: 1.5px; padding-top: 1.5px; border-top: 1px solid #bbf7d0;">
+              <div dir="ltr" style="font-size: 8.5px; color: #334155; margin-top: 2px; padding-top: 2px; border-top: 1px solid #bbf7d0; text-align: left;">
                 Kehadiran: <strong>${rph.refleksi?.bilangan_murid_hadir ?? 0} orang</strong> |
                 Mencapai Objektif: <strong>${rph.refleksi?.bilangan_murid_mencapai ?? 0}/${rph.refleksi?.bilangan_murid_hadir ?? 0} murid</strong> (${rph.refleksi?.peratus_mencapai ?? 0}%)
                 ${rph.refleksi?.intervensi_diperlukan ? `<span style="color: #b91c1c; font-weight: bold; margin-left: 4px;">[Intervensi: ${rph.refleksi?.pilihan_intervensi}]</span>` : ''}
@@ -353,7 +407,7 @@ export function generateSingleRPHCardHtml(
 
         <!-- Baris 11: Pengesahan & Semakan Pentadbir -->
         <tr>
-          <td colspan="3" style="background-color: #f8fafc; font-size: 8.5px; padding: 2.5px 6px;">
+          <td colspan="3" style="background-color: #f8fafc; font-size: 8.5px; padding: 3px 6px; text-align: left;">
             <div style="color: #64748b; font-weight: bold; font-size: 8px; text-transform: uppercase;">Disediakan Oleh:</div>
             <div style="font-weight: 800; color: #0f172a;">${teacherName}</div>
             <div style="color: #64748b; font-size: 8px;">Guru Mata Pelajaran &bull; Tarikh: ${rph.tarikh || new Date().toISOString().split('T')[0]}</div>
@@ -363,7 +417,7 @@ export function generateSingleRPHCardHtml(
               </div>
             ` : ''}
           </td>
-          <td colspan="3" style="background-color: #f8fafc; font-size: 8.5px; padding: 2.5px 6px; text-align: right;">
+          <td colspan="3" style="background-color: #f8fafc; font-size: 8.5px; padding: 3px 6px; text-align: right;">
             <div style="color: #64748b; font-weight: bold; font-size: 8px; text-transform: uppercase;">Disemak &amp; Disahkan Oleh:</div>
             ${rph.penyemak_nama ? `
               <div style="font-weight: 800; color: #0f172a;">${rph.penyemak_nama}</div>
@@ -418,7 +472,10 @@ export function generateWeeklyRPHHtml({
   teacherSignature?: string;
 }): string {
   const formattedWeek = String(weekNo || '1').padStart(2, '0');
-  const title = `RPH CG ${teacherName.toUpperCase()} MINGGU ${formattedWeek} (ISNIN-JUMAAT)`;
+  const title =
+    rphList.length === 1
+      ? formatSingleRPHFileName(rphList[0], weekNo)
+      : `RPH CG ${teacherName.toUpperCase()} MINGGU ${formattedWeek} (ISNIN-JUMAAT)`;
 
   const cardsHtml = rphList
     .map((rph, idx) =>
@@ -457,7 +514,8 @@ export function generateWeeklyRPHHtml({
     html, body {
       margin: 0;
       padding: 0;
-      background: #f8fafc;
+      width: 100%;
+      background: #ffffff;
       color: #0f172a;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -465,30 +523,38 @@ export function generateWeeklyRPHHtml({
     [dir="rtl"], .rtl-text {
       direction: rtl !important;
       unicode-bidi: isolate !important;
-      font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif !important;
+      font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Tahoma', serif !important;
     }
     .a4-page-card {
       width: 100%;
       max-width: 285mm;
-      margin: 0 auto 16px auto;
+      margin: 0 auto 12px auto;
       background: #ffffff;
-      padding: 5mm 7mm;
+      padding: 4mm 5mm;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
       page-break-after: always;
+      break-after: page;
       page-break-inside: avoid;
+      break-inside: avoid;
       box-sizing: border-box;
       display: block;
+    }
+    .a4-page-card:last-child {
+      page-break-after: auto !important;
+      break-after: auto !important;
+      margin-bottom: 0;
     }
     @media print {
       @page {
         size: A4 landscape;
         margin: 5mm 6mm;
       }
-      body {
+      html, body {
         background: white !important;
         margin: 0 !important;
         padding: 0 !important;
+        width: 100% !important;
       }
       .a4-page-card {
         margin: 0 !important;
@@ -496,21 +562,28 @@ export function generateWeeklyRPHHtml({
         border-radius: 0 !important;
         box-shadow: none !important;
         page-break-after: always !important;
+        break-after: page !important;
         page-break-inside: avoid !important;
+        break-inside: avoid !important;
         width: 100% !important;
-        max-width: 285mm !important;
-        padding: 3mm 5mm !important;
+        max-width: 100% !important;
+        padding: 2mm 3mm !important;
         box-sizing: border-box !important;
         display: block !important;
+      }
+      .a4-page-card:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
       }
     }
     .header-box {
       border-bottom: 2px solid #059669;
       padding-bottom: 4px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .rph-master-table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
       border: 1.5px solid #1e293b;
       margin-top: 0;
@@ -521,6 +594,8 @@ export function generateWeeklyRPHHtml({
       border: 1px solid #475569;
       padding: 3px 6px;
       vertical-align: top;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
     .rph-header-label {
       background-color: #f1f5f9;
@@ -528,10 +603,8 @@ export function generateWeeklyRPHHtml({
       font-weight: bold;
       text-transform: uppercase;
       font-size: 9px;
-      text-align: left;
-    }
-    [dir="rtl"] .rph-header-label {
-      text-align: right;
+      text-align: left !important;
+      direction: ltr !important;
     }
   </style>
 </head>
@@ -853,7 +926,10 @@ export async function uploadWeeklyRPHToMyDrive({
   slotsCount: number;
   error?: string;
 }> {
-  const baseFileName = formatDriveRPHFileName(weekNo);
+  const baseFileName =
+    rphList.length === 1
+      ? formatSingleRPHFileName(rphList[0], weekNo)
+      : formatDriveRPHFileName(weekNo);
   const pdfFileName = `${baseFileName}.pdf`;
   const userFolderName = formatDriveUserFolderName(teacherName, teacherEmail);
   const folderName = `ERPH 2027 / ${userFolderName}`;
