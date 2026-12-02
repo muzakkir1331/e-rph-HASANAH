@@ -47,12 +47,17 @@ export default function A4PortraitPreviewModal({
   const currentRPH = weeklyRphList[currentPageIndex] || weeklyRphList[0] || {};
   const totalPages = weeklyRphList.length;
 
-  const handleSavePdf = async (targetRph: Partial<RPHRecord> = currentRPH) => {
-    if (onSavePdf && targetRph === currentRPH && viewMode === 'single') {
+  const handleSavePdf = async (targetRph?: Partial<RPHRecord>) => {
+    if (onSavePdf && !targetRph && viewMode === 'weekly') {
       onSavePdf();
     } else {
+      const targetList = targetRph
+        ? [targetRph]
+        : viewMode === 'single'
+          ? [currentRPH]
+          : weeklyRphList;
       await downloadRPHPdf({
-        rphList: [targetRph],
+        rphList: targetList,
         teacherName,
         teacherEmail,
         weekNo,
@@ -124,15 +129,15 @@ export default function A4PortraitPreviewModal({
               </button>
             </div>
 
-            {/* Butang Simpan PDF (1 RPH = 1 PDF) */}
+            {/* Butang Simpan PDF */}
             <button
               type="button"
-              onClick={() => handleSavePdf(currentRPH)}
+              onClick={() => handleSavePdf()}
               className="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-sm transition-all hover:scale-105"
-              title="Simpan RPH semasa sebagai 1 fail PDF"
+              title="Simpan e-RPH sebagai fail PDF (1 RPH = 1 muka surat)"
             >
               <FileDown className="w-4 h-4" />
-              <span>Simpan PDF</span>
+              <span>{viewMode === 'weekly' ? 'Simpan PDF Seminggu' : 'Simpan PDF'}</span>
             </button>
 
             {onUploadDrive && (

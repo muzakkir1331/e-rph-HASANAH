@@ -4,7 +4,7 @@ import React from 'react';
 import { RPHRecord } from '@/types/erph';
 import { LOGO_AL_HASANAH_BASE64 } from '@/data/logo_base64';
 import { Printer, Download, CheckCircle2, AlertTriangle, FileText, Share2, Copy, Edit3, FileDown } from 'lucide-react';
-import { formatRPHFileName } from '@/lib/google-drive';
+import { formatRPHFileName, resolveSchoolLogoSrc } from '@/lib/google-drive';
 import { printOrSaveRPH, downloadRPHPdf } from '@/lib/print-rph';
 
 interface RPHGeneratedTableViewProps {
@@ -328,7 +328,7 @@ export default function RPHGeneratedTableView({
               <tr>
                 <td className="w-16 text-center align-middle border-none p-0">
                   <img
-                    src={schoolLogo || LOGO_AL_HASANAH_BASE64}
+                    src={resolveSchoolLogoSrc(schoolLogo)}
                     alt="Logo Sekolah"
                     className="w-14 h-14 object-contain mx-auto"
                   />
@@ -489,27 +489,47 @@ export default function RPHGeneratedTableView({
               <th className="bg-slate-100 border border-slate-400 p-2 text-left font-bold text-slate-800 uppercase align-top">
                 Pengisian Kurikulum &amp; Pedagogi
               </th>
-              <td colSpan={5} className="border border-slate-400 p-2">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-[9.5px]">
-                  <div>
-                    <span className="font-bold text-slate-800 block mb-0.5">Bahan Bantu Mengajar (BBM):</span>
-                    <p className="text-slate-600">{(rph.pedagogi?.bbm || []).join(', ') || '-'}</p>
-                  </div>
-                  <div>
-                    <span className="font-bold text-slate-800 block mb-0.5">Elemen Merentas Kurikulum &amp; Nilai:</span>
-                    <p className="text-slate-600">
-                      {(rph.pedagogi?.emk || []).join(', ')} {(rph.pedagogi?.nilai_murni || []).length ? `• ${rph.pedagogi?.nilai_murni?.join(', ')}` : ''}
+              <td colSpan={5} className="border border-slate-400 p-0">
+                <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-300 text-[9.5px]">
+                  <div className="p-2">
+                    <span className="font-bold text-slate-800 block mb-0.5 pb-0.5 border-b border-slate-200 uppercase text-[9px]">
+                      BBM
+                    </span>
+                    <p className="text-slate-700">
+                      {(rph.pedagogi?.bbm || []).filter(Boolean).join(', ') || '-'}
                     </p>
                   </div>
-                  <div>
-                    <span className="font-bold text-slate-800 block mb-0.5">Strategi &amp; PAK-21:</span>
-                    <p className="text-slate-600">
-                      {(rph.pedagogi?.alat_pemikiran_pak21 || []).join(', ')} • {(rph.pedagogi?.strategi || []).join(', ')}
+                  <div className="p-2">
+                    <span className="font-bold text-slate-800 block mb-0.5 pb-0.5 border-b border-slate-200 uppercase text-[9px]">
+                      EMK &amp; Nilai Murni
+                    </span>
+                    <p className="text-slate-700">
+                      {[...(rph.pedagogi?.emk || []), ...(rph.pedagogi?.nilai_murni || [])]
+                        .filter(Boolean)
+                        .join(', ') || '-'}
                     </p>
                   </div>
-                  <div>
-                    <span className="font-bold text-slate-800 block mb-0.5">Pentaksiran Bilik Darjah (PBD):</span>
-                    <p className="text-slate-600">{(rph.pedagogi?.pentaksiran || []).join(', ') || '-'}</p>
+                  <div className="p-2">
+                    <span className="font-bold text-slate-800 block mb-0.5 pb-0.5 border-b border-slate-200 uppercase text-[9px]">
+                      Strategi / PAK-21
+                    </span>
+                    <p className="text-slate-700">
+                      {[
+                        ...(rph.pedagogi?.alat_pemikiran_pak21 || []),
+                        ...(rph.pedagogi?.peta_ithink || []),
+                        ...(rph.pedagogi?.strategi || [])
+                      ]
+                        .filter(Boolean)
+                        .join(', ') || '-'}
+                    </p>
+                  </div>
+                  <div className="p-2">
+                    <span className="font-bold text-slate-800 block mb-0.5 pb-0.5 border-b border-slate-200 uppercase text-[9px]">
+                      Pentaksiran (PBD)
+                    </span>
+                    <p className="text-slate-700">
+                      {(rph.pedagogi?.pentaksiran || []).filter(Boolean).join(', ') || '-'}
+                    </p>
                   </div>
                 </div>
               </td>

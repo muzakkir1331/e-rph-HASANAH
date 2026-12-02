@@ -229,8 +229,23 @@ export function generateSingleRPHCardHtml(
     ? "direction: rtl; text-align: right; font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Tahoma', Arial, sans-serif; font-size: 11px; line-height: 1.45;"
     : 'direction: ltr; text-align: left;';
 
+  const bbmText = (rph.pedagogi?.bbm || []).filter(Boolean).join(', ') || '-';
+  const emkNilaiParts = [
+    ...(rph.pedagogi?.emk || []),
+    ...(rph.pedagogi?.nilai_murni || [])
+  ].filter(Boolean);
+  const emkNilaiText = emkNilaiParts.join(', ') || '-';
+  const strategiPak21Parts = [
+    ...(rph.pedagogi?.alat_pemikiran_pak21 || []),
+    ...(rph.pedagogi?.peta_ithink || []),
+    ...(rph.pedagogi?.strategi || [])
+  ].filter(Boolean);
+  const strategiPak21Text = strategiPak21Parts.join(', ') || '-';
+  const pbdText = (rph.pedagogi?.pentaksiran || []).filter(Boolean).join(', ') || '-';
+
   return `
   <div class="a4-page-card" dir="ltr" style="font-family: Arial, 'Segoe UI', sans-serif;">
+    <div class="a4-card-inner">
     
     <!-- Header Rasmi Kementerian & Sekolah (Simetri LTR: Logo Kiri, Tajuk Tengah, Slot Kanan) -->
     <div class="header-box" dir="ltr">
@@ -355,23 +370,33 @@ export function generateSingleRPHCardHtml(
           </td>
         </tr>
 
-        <!-- Baris 9: Pengisian Kurikulum, Pedagogi & BBM (Susunan Penuh 4 Kolum Landscape) -->
+        <!-- Baris 9: Pengisian Kurikulum, Pedagogi & BBM (4 Kolum Kemas & Seimbang) -->
         <tr>
           <th class="rph-header-label" style="vertical-align: top;">Pengisian Kurikulum</th>
-          <td colspan="5" style="padding: 3px 6px; font-size: 9px;">
-            <table style="width: 100%; table-layout: fixed; border: none; border-collapse: collapse; font-size: 9px;" dir="ltr">
+          <td colspan="5" style="padding: 0 !important; vertical-align: top;">
+            <table class="pengisian-subtable" dir="ltr">
+              <colgroup>
+                <col style="width: 25%;" />
+                <col style="width: 25%;" />
+                <col style="width: 25%;" />
+                <col style="width: 25%;" />
+              </colgroup>
               <tr>
-                <td style="width: 25%; border: none; padding: 1px 4px 1px 0; vertical-align: top; text-align: left;">
-                  <strong style="color: #1e293b;">BBM:</strong> ${(rph.pedagogi?.bbm || []).join(', ') || '-'}
+                <td>
+                  <div class="pengisian-title">BBM</div>
+                  <div class="pengisian-val">${bbmText}</div>
                 </td>
-                <td style="width: 25%; border: none; padding: 1px 4px; vertical-align: top; text-align: left;">
-                  <strong style="color: #1e293b;">EMK &amp; Nilai:</strong> ${(rph.pedagogi?.emk || []).join(', ')} ${(rph.pedagogi?.nilai_murni || []).length ? '&bull; ' + rph.pedagogi?.nilai_murni?.join(', ') : ''}
+                <td>
+                  <div class="pengisian-title">EMK &amp; Nilai Murni</div>
+                  <div class="pengisian-val">${emkNilaiText}</div>
                 </td>
-                <td style="width: 25%; border: none; padding: 1px 4px; vertical-align: top; text-align: left;">
-                  <strong style="color: #1e293b;">Strategi / PAK-21:</strong> ${(rph.pedagogi?.alat_pemikiran_pak21 || []).join(', ')} &bull; ${(rph.pedagogi?.strategi || []).join(', ')}
+                <td>
+                  <div class="pengisian-title">Strategi / PAK-21</div>
+                  <div class="pengisian-val">${strategiPak21Text}</div>
                 </td>
-                <td style="width: 25%; border: none; padding: 1px 0 1px 4px; vertical-align: top; text-align: left;">
-                  <strong style="color: #1e293b;">Pentaksiran (PBD):</strong> ${(rph.pedagogi?.pentaksiran || []).join(', ') || '-'}
+                <td style="border-right: none;">
+                  <div class="pengisian-title">Pentaksiran (PBD)</div>
+                  <div class="pengisian-val">${pbdText}</div>
                 </td>
               </tr>
             </table>
@@ -444,6 +469,7 @@ export function generateSingleRPHCardHtml(
       </div>
     ` : ''}
 
+    </div>
   </div>
   `;
 }
@@ -545,6 +571,9 @@ export function generateWeeklyRPHHtml({
       break-after: auto !important;
       margin-bottom: 0;
     }
+    .a4-card-inner {
+      width: 100%;
+    }
     @media print {
       @page {
         size: A4 landscape;
@@ -567,6 +596,9 @@ export function generateWeeklyRPHHtml({
         break-inside: avoid !important;
         width: 100% !important;
         max-width: 100% !important;
+        height: 197mm !important;
+        max-height: 197mm !important;
+        overflow: hidden !important;
         padding: 2mm 3mm !important;
         box-sizing: border-box !important;
         display: block !important;
@@ -578,8 +610,8 @@ export function generateWeeklyRPHHtml({
     }
     .header-box {
       border-bottom: 2px solid #059669;
-      padding-bottom: 4px;
-      margin-bottom: 5px;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
     }
     .rph-master-table {
       width: 100%;
@@ -587,12 +619,12 @@ export function generateWeeklyRPHHtml({
       border-collapse: collapse;
       border: 1.5px solid #1e293b;
       margin-top: 0;
-      font-size: 9.5px;
-      line-height: 1.3;
+      font-size: 9px;
+      line-height: 1.28;
     }
     .rph-master-table th, .rph-master-table td {
       border: 1px solid #475569;
-      padding: 3px 6px;
+      padding: 2.5px 5px;
       vertical-align: top;
       overflow-wrap: break-word;
       word-wrap: break-word;
@@ -602,14 +634,62 @@ export function generateWeeklyRPHHtml({
       color: #0f172a;
       font-weight: bold;
       text-transform: uppercase;
-      font-size: 9px;
+      font-size: 8.5px;
       text-align: left !important;
       direction: ltr !important;
+    }
+    .pengisian-subtable {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      border: none;
+      margin: 0;
+    }
+    .pengisian-subtable td {
+      border: none !important;
+      border-right: 1px solid #cbd5e1 !important;
+      padding: 3px 6px !important;
+      vertical-align: top;
+      text-align: left;
+      font-size: 8.5px;
+      line-height: 1.3;
+    }
+    .pengisian-title {
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 8px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      padding-bottom: 1.5px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .pengisian-val {
+      color: #334155;
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
   ${cardsHtml}
+  <script>
+    (function () {
+      // Pastikan setiap 1 RPH muat tepat 1 muka surat A4 Landscape (<= 193mm) tanpa terpotong atau melimpah ke halaman kedua
+      try {
+        var maxHeightPx = 720; // ~190.5mm pada 96dpi
+        var cards = document.querySelectorAll('.a4-page-card');
+        for (var i = 0; i < cards.length; i++) {
+          var inner = cards[i].querySelector('.a4-card-inner') || cards[i];
+          var h = inner.scrollHeight;
+          if (h > maxHeightPx) {
+            var scale = Math.max(0.68, maxHeightPx / h);
+            inner.style.transformOrigin = 'top left';
+            inner.style.transform = 'scale(' + scale.toFixed(4) + ')';
+            inner.style.width = (100 / scale).toFixed(4) + '%';
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>`;
 }
@@ -926,10 +1006,7 @@ export async function uploadWeeklyRPHToMyDrive({
   slotsCount: number;
   error?: string;
 }> {
-  const baseFileName =
-    rphList.length === 1
-      ? formatSingleRPHFileName(rphList[0], weekNo)
-      : formatDriveRPHFileName(weekNo);
+  const baseFileName = formatDriveRPHFileName(weekNo);
   const pdfFileName = `${baseFileName}.pdf`;
   const userFolderName = formatDriveUserFolderName(teacherName, teacherEmail);
   const folderName = `ERPH 2027 / ${userFolderName}`;
