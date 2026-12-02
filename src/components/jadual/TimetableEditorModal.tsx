@@ -1,41 +1,89 @@
 'use client';
 
-import React, { useState } from 'react';
-import { X, Plus, Trash2, Edit3, Check, RotateCcw, Clock, BookOpen, Users, AlertCircle, Cloud, CheckCircle2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, Plus, Trash2, Edit3, Check, RotateCcw, Clock, Cloud } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { JadualSlot } from '@/types/erph';
 import dskpCatalog from '@/data/dskp_catalog.json';
-import pedagogiOptions from '@/data/pedagogi_options.json';
 import { dropdownOptions } from '@/lib/rpt-helper';
+import { normalizeTimeToFormatted, parseTimeToMinutes } from '@/lib/timetable-utils';
 
 interface TimetableEditorModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialEditIndex?: number | null;
+  initialAddSlot?: { day: string; startTime: string; endTime?: string } | null;
 }
 
-export default function TimetableEditorModal({ isOpen, onClose }: TimetableEditorModalProps) {
-  const { timetable, addSlot, updateSlot, deleteSlot, resetTimetable, teacherName, teacherEmail, cloudSyncStatus } = useAuth();
+export default function TimetableEditorModal({
+  isOpen,
+  onClose,
+  initialEditIndex = null,
+  initialAddSlot = null
+}: TimetableEditorModalProps) {
+  const { timetable, addSlot, updateSlot, deleteSlot, resetTimetable, teacherName, teacherEmail } = useAuth();
   
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [isAddingNew, setIsAddingNew] = useState<boolean>(false);
   const [activeDayFilter, setActiveDayFilter] = useState<string>('SEMUA');
 
-  const timeList = dropdownOptions.waktu.map(w => w.formatted);
-
-  const normalizeTime = (t: string) => {
-    if (!t) return t;
-    return t.replace(/^(\d{1,2}):(\d{2})/, (_, h, m) => `${h.padStart(2, '0')}.${m}`);
-  };
+  const timeOptions = dropdownOptions.waktu;
+  const timeList = timeOptions.map(w => w.formatted);
+  const startTimeOptions = timeOptions.slice(0, -1);
 
   // Form State untuk Tambah / Edit Slot
   const [formDay, setFormDay] = useState<string>('ISNIN');
   const [formSlotNum, setFormSlotNum] = useState<number>(1);
-  const [formStartTime, setFormStartTime] = useState<string>('08.00 PAGI');
-  const [formEndTime, setFormEndTime] = useState<string>('09.00 PAGI');
+  const [formStartTime, setFormStartTime] = useState<string>('07.30 PAGI');
+  const [formEndTime, setFormEndTime] = useState<string>('08.00 PAGI');
   const [formSubject, setFormSubject] = useState<string>('اللغة العربية المعاصرة');
   const [formTingkatan, setFormTingkatan] = useState<string>('3');
   const [formKelas, setFormKelas] = useState<string>('3 MUSLIM');
   const [formMurid, setFormMurid] = useState<number>(30);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setEditingIndex(null);
+      setIsAddingNew(false);
+      return;
+    }
+
+    if (initialEditIndex !== null && initialEditIndex !== undefined && timetable[initialEditIndex]) {
+      const slot = timetable[initialEditIndex];
+      setEditingIndex(initialEditIndex);
+      setIsAddingNew(false);
+      setActiveDayFilter(slot.hari);
+      setFormDay(slot.hari);
+      setFormSlotNum(slot.slot_ke);
+      setFormStartTime(normalizeTimeToFormatted(slot.masa_mula));
+      setFormEndTime(normalizeTimeToFormatted(slot.masa_tamat));
+      setFormSubject(slot.subjek);
+      setFormTingkatan(slot.tingkatan);
+      setFormKelas(slot.kelas);
+      setFormMurid(slot.bilangan_murid || 30);
+    } else if (initialAddSlot) {
+      const normalizedStart = normalizeTimeToFormatted(initialAddSlot.startTime);
+      const startIdx = timeList.indexOf(normalizedStart);
+      const defaultEnd =
+        initialAddSlot.endTime
+          ? normalizeTimeToFormatted(initialAddSlot.endTime)
+          : startIdx !== -1 && startIdx + 1 < timeList.length
+            ? timeList[startIdx + 1]
+            : '08.00 PAGI';
+
+      setEditingIndex(null);
+      setIsAddingNew(true);
+      setActiveDayFilter(initialAddSlot.day);
+      setFormDay(initialAddSlot.day);
+      setFormSlotNum(timetable.filter(s => s.hari === initialAddSlot.day).length + 1);
+      setFormStartTime(normalizedStart);
+      setFormEndTime(defaultEnd);
+      setFormSubject('اللغة العربية المعاصرة');
+      setFormTingkatan('3');
+      setFormKelas('3 MUSLIM');
+      setFormMurid(30);
+    }
+  }, [isOpen, initialEditIndex, initialAddSlot]);
 
   if (!isOpen) return null;
 
@@ -66,15 +114,19 @@ export default function TimetableEditorModal({ isOpen, onClose }: TimetableEdito
   ];
   const subjectList = Array.from(new Set([...primarySubjects, ...Object.keys(dskpCatalog)])).sort();
 
+  const startMin = parseTimeToMinutes(formStartTime);
+  const endTimeOptions = startMin !== null
+    ? timeOptions.filter(w => {
+        const m = parseTimeToMinutes(w.value);
+        return m !== null && m > startMin;
+      })
+    : timeOptions.slice(1);
+
   const handleStartTimeChange = (newStart: string) => {
     setFormStartTime(newStart);
     const idx = timeList.indexOf(newStart);
-    if (idx !== -1) {
-      if (idx + 2 < timeList.length) {
-        setFormEndTime(timeList[idx + 2]);
-      } else if (idx + 1 < timeList.length) {
-        setFormEndTime(timeList[idx + 1]);
-      }
+    if (idx !== -1 && idx + 1 < timeList.length) {
+      setFormEndTime(timeList[idx + 1]);
     }
   };
 
@@ -85,8 +137,8 @@ export default function TimetableEditorModal({ isOpen, onClose }: TimetableEdito
     setIsAddingNew(false);
     setFormDay(slot.hari);
     setFormSlotNum(slot.slot_ke);
-    setFormStartTime(normalizeTime(slot.masa_mula));
-    setFormEndTime(normalizeTime(slot.masa_tamat));
+    setFormStartTime(normalizeTimeToFormatted(slot.masa_mula));
+    setFormEndTime(normalizeTimeToFormatted(slot.masa_tamat));
     setFormSubject(slot.subjek);
     setFormTingkatan(slot.tingkatan);
     setFormKelas(slot.kelas);
@@ -98,8 +150,8 @@ export default function TimetableEditorModal({ isOpen, onClose }: TimetableEdito
     setIsAddingNew(true);
     setFormDay(activeDayFilter === 'SEMUA' ? 'ISNIN' : activeDayFilter);
     setFormSlotNum(timetable.filter(s => s.hari === (activeDayFilter === 'SEMUA' ? 'ISNIN' : activeDayFilter)).length + 1);
-    setFormStartTime('08.00 PAGI');
-    setFormEndTime('09.00 PAGI');
+    setFormStartTime('07.30 PAGI');
+    setFormEndTime('08.00 PAGI');
     setFormSubject('اللغة العربية المعاصرة');
     setFormTingkatan('3');
     setFormKelas('3 MUSLIM');
@@ -260,7 +312,7 @@ export default function TimetableEditorModal({ isOpen, onClose }: TimetableEdito
 
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 uppercase mb-1">
-                    Masa Mula (Pilihan Dropdown)
+                    Masa Mula (0730–1400)
                   </label>
                   <select
                     value={formStartTime}
@@ -268,18 +320,18 @@ export default function TimetableEditorModal({ isOpen, onClose }: TimetableEdito
                     className="w-full p-2 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 font-semibold cursor-pointer"
                     required
                   >
-                    {!timeList.includes(formStartTime) && formStartTime && (
+                    {!startTimeOptions.some(w => w.formatted === formStartTime) && formStartTime && (
                       <option value={formStartTime}>{formStartTime}</option>
                     )}
-                    {timeList.map(t => (
-                      <option key={`start-${t}`} value={t}>{t}</option>
+                    {startTimeOptions.map(w => (
+                      <option key={`start-${w.raw}`} value={w.formatted}>{w.label}</option>
                     ))}
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-[11px] font-bold text-slate-700 uppercase mb-1">
-                    Masa Tamat (Pilihan Dropdown)
+                    Masa Tamat (30 Minit / Masa)
                   </label>
                   <select
                     value={formEndTime}
@@ -287,11 +339,11 @@ export default function TimetableEditorModal({ isOpen, onClose }: TimetableEdito
                     className="w-full p-2 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 font-semibold cursor-pointer"
                     required
                   >
-                    {!timeList.includes(formEndTime) && formEndTime && (
+                    {!endTimeOptions.some(w => w.formatted === formEndTime) && formEndTime && (
                       <option value={formEndTime}>{formEndTime}</option>
                     )}
-                    {timeList.map(t => (
-                      <option key={`end-${t}`} value={t}>{t}</option>
+                    {endTimeOptions.map(w => (
+                      <option key={`end-${w.raw}`} value={w.formatted}>{w.label}</option>
                     ))}
                   </select>
                 </div>
