@@ -229,20 +229,6 @@ export function generateSingleRPHCardHtml(
     ? "direction: rtl; text-align: right; font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Tahoma', Arial, sans-serif; font-size: 11px; line-height: 1.45;"
     : 'direction: ltr; text-align: left;';
 
-  const bbmText = (rph.pedagogi?.bbm || []).filter(Boolean).join(', ') || '-';
-  const emkNilaiParts = [
-    ...(rph.pedagogi?.emk || []),
-    ...(rph.pedagogi?.nilai_murni || [])
-  ].filter(Boolean);
-  const emkNilaiText = emkNilaiParts.join(', ') || '-';
-  const strategiPak21Parts = [
-    ...(rph.pedagogi?.alat_pemikiran_pak21 || []),
-    ...(rph.pedagogi?.peta_ithink || []),
-    ...(rph.pedagogi?.strategi || [])
-  ].filter(Boolean);
-  const strategiPak21Text = strategiPak21Parts.join(', ') || '-';
-  const pbdText = (rph.pedagogi?.pentaksiran || []).filter(Boolean).join(', ') || '-';
-
   return `
   <div class="a4-page-card" dir="ltr" style="font-family: Arial, 'Segoe UI', sans-serif;">
     <div class="a4-card-inner">
@@ -370,40 +356,7 @@ export function generateSingleRPHCardHtml(
           </td>
         </tr>
 
-        <!-- Baris 9: Pengisian Kurikulum, Pedagogi & BBM (4 Kolum Kemas & Seimbang) -->
-        <tr>
-          <th class="rph-header-label" style="vertical-align: top;">Pengisian Kurikulum</th>
-          <td colspan="5" style="padding: 0 !important; vertical-align: top;">
-            <table class="pengisian-subtable" dir="ltr">
-              <colgroup>
-                <col style="width: 25%;" />
-                <col style="width: 25%;" />
-                <col style="width: 25%;" />
-                <col style="width: 25%;" />
-              </colgroup>
-              <tr>
-                <td>
-                  <div class="pengisian-title">BBM</div>
-                  <div class="pengisian-val">${bbmText}</div>
-                </td>
-                <td>
-                  <div class="pengisian-title">EMK &amp; Nilai Murni</div>
-                  <div class="pengisian-val">${emkNilaiText}</div>
-                </td>
-                <td>
-                  <div class="pengisian-title">Strategi / PAK-21</div>
-                  <div class="pengisian-val">${strategiPak21Text}</div>
-                </td>
-                <td style="border-right: none;">
-                  <div class="pengisian-title">Pentaksiran (PBD)</div>
-                  <div class="pengisian-val">${pbdText}</div>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-
-        <!-- Baris 10: Refleksi & Penilaian Impak -->
+        <!-- Baris 9: Refleksi & Penilaian Impak -->
         <tr>
           <th class="rph-header-label" style="vertical-align: top;">Refleksi &amp; Impak</th>
           <td colspan="5" style="${!isPdPExecuted ? 'background-color: #fff1f2; color: #9f1239;' : 'background-color: #f0fdf4; color: #166534;'} padding: 3px 6px; text-align: left;">
@@ -637,35 +590,6 @@ export function generateWeeklyRPHHtml({
       font-size: 8.5px;
       text-align: left !important;
       direction: ltr !important;
-    }
-    .pengisian-subtable {
-      width: 100%;
-      table-layout: fixed;
-      border-collapse: collapse;
-      border: none;
-      margin: 0;
-    }
-    .pengisian-subtable td {
-      border: none !important;
-      border-right: 1px solid #cbd5e1 !important;
-      padding: 3px 6px !important;
-      vertical-align: top;
-      text-align: left;
-      font-size: 8.5px;
-      line-height: 1.3;
-    }
-    .pengisian-title {
-      font-weight: 800;
-      color: #0f172a;
-      font-size: 8px;
-      text-transform: uppercase;
-      margin-bottom: 2px;
-      padding-bottom: 1.5px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .pengisian-val {
-      color: #334155;
-      font-weight: 500;
     }
   </style>
 </head>
