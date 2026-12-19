@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Sparkles, Clock, Sheet, Calendar } from 'lucide-react';
+import { BookOpen, Sparkles, Clock, Sheet, Calendar, ClipboardCheck } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
 export default function MobileBottomNav() {
@@ -19,6 +19,7 @@ export default function MobileBottomNav() {
     { href: '/', label: 'Utama', icon: BookOpen },
     { href: '/jadual', label: 'Jadual', icon: Clock },
     { href: '/rph/baharu', label: 'e-RPH', icon: Sparkles, highlight: true },
+    { href: '/arkib', label: 'Rekod', icon: ClipboardCheck },
     { href: '/rpt', label: 'RPT', icon: Sheet },
     { href: '/takwim', label: 'Takwim', icon: Calendar },
   ];
@@ -28,7 +29,7 @@ export default function MobileBottomNav() {
       className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-slate-200/90 shadow-lg pb-[env(safe-area-inset-bottom)] no-print"
       aria-label="Navigasi Mudah Alih Bawah"
     >
-      <div className="grid grid-cols-5 h-16 max-w-lg mx-auto px-1">
+      <div className="grid grid-cols-6 h-16 max-w-lg mx-auto px-0.5">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = pathname === item.href;

@@ -17,7 +17,8 @@ import {
   Menu,
   X,
   School,
-  ChevronRight
+  ChevronRight,
+  ClipboardCheck
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { getCurrentWeekFromDate } from '@/lib/rpt-helper';
@@ -62,6 +63,7 @@ export default function Navbar() {
   const navLinks = [
     { href: '/', label: 'Papan Pemuka', icon: BookOpen, desc: 'Ringkasan jadual & aktiviti' },
     { href: '/rph/baharu', label: 'Borang e-RPH Pintar', icon: Sparkles, badge: 'AI', desc: 'Bina & jana e-RPH digital' },
+    { href: '/arkib', label: 'Rekod Mingguan', icon: ClipboardCheck, desc: 'RPH dijana & checklist minggu' },
     { href: '/jadual', label: 'Jadual Waktu Guru', icon: Clock, desc: 'Paparan & susunan kelas' },
     { href: '/rpt', label: 'Penyambung RPT', icon: Sheet, desc: 'Rancangan Pengajaran Tahunan' },
     { href: '/takwim', label: 'Takwim Persekolahan', icon: Calendar, desc: 'Minggu akademik 2026/2027' },
