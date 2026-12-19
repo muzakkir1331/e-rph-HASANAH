@@ -96,8 +96,27 @@
     ],
     "total_weeks": 0
   },
+  "Reka Bentuk dan Teknologi": {
+    "subjek": "Reka Bentuk dan Teknologi",
+    "tingkatan_list": [
+      "2",
+      "3"
+    ],
+    "total_weeks": 0
+  },
   "Sains": {
     "subjek": "Sains",
+    "tingkatan_list": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "total_weeks": 0
+  },
+  "Sejarah": {
+    "subjek": "Sejarah",
     "tingkatan_list": [
       "1",
       "2",
@@ -115,6 +134,13 @@
       "3",
       "4",
       "5"
+    ],
+    "total_weeks": 0
+  },
+  "Teknologi dan Digital": {
+    "subjek": "Teknologi dan Digital",
+    "tingkatan_list": [
+      "1"
     ],
     "total_weeks": 0
   },
@@ -236,35 +262,5 @@
       "5"
     ],
     "total_weeks": 48
-  },
-  "Bahasa Arab": {
-    "subjek": "Bahasa Arab",
-    "tingkatan_list": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "total_weeks": 44
-  },
-  "اللغة العربية": {
-    "subjek": "اللغة العربية",
-    "tingkatan_list": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "total_weeks": 44
-  },
-  "الأدب و البلاغة": {
-    "subjek": "الأدب و البلاغة",
-    "tingkatan_list": [
-      "4",
-      "5"
-    ],
-    "total_weeks": 44
   }
 }

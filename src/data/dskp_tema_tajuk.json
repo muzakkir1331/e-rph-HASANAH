@@ -6,454 +6,458 @@
       "TEMA/BIDANG/TERAS",
       "TAJUK/KEMAHIRAN/NILAITERAS"
     ],
-    "total_rows": 50812,
-    "total_subjects": 236,
+    "total_rows": 50042,
+    "total_subjects": 238,
     "generated_at": "2026-10-22"
   },
   "aliases": {
-    "sorf (stam)": "SORF (STAM)",
-    "SORF (STAM)": "SORF (STAM)",
-    "kvs asas jahitan pakaian cocu 5(maternity wear)": "KVS ASAS JAHITAN PAKAIAN COCU 5(MATERNITY WEAR)",
-    "KVS ASAS JAHITAN PAKAIAN COCU 5(MATERNITY WEAR)": "KVS ASAS JAHITAN PAKAIAN COCU 5(MATERNITY WEAR)",
-    "العروض والقافية للشهادة الدينية العالية الماليزية": "العروض والقافية للشهادة الدينية العالية الماليزية",
-    "مناهج العلوم الإسلامية": "مناهج العلوم الإسلامية",
-    "pengurusan diri ppki": "PENGURUSAN DIRI PPKI",
-    "PENGURUSAN DIRI PPKI": "PENGURUSAN DIRI PPKI",
-    "ladies garment fashion design illustration": "LADIES GARMENT FASHION DESIGN ILLUSTRATION",
-    "LADIES GARMENT FASHION DESIGN ILLUSTRATION": "LADIES GARMENT FASHION DESIGN ILLUSTRATION",
-    "pendidikan sahsiah ppki (low)": "PENDIDIKAN SAHSIAH PPKI (LOW)",
-    "PENDIDIKAN SAHSIAH PPKI (LOW)": "PENDIDIKAN SAHSIAH PPKI (LOW)",
-    "sejarah 940": "SEJARAH 940",
-    "SEJARAH 940": "SEJARAH 940",
-    "kvs pembuatan roti – cocu 4 (penyediaan bun)": "KVS PEMBUATAN ROTI – COCU 4 (PENYEDIAAN BUN)",
-    "KVS PEMBUATAN ROTI – COCU 4 (PENYEDIAAN BUN)": "KVS PEMBUATAN ROTI – COCU 4 (PENYEDIAAN BUN)",
-    "matematik teknikal": "MATEMATIK TEKNIKAL",
-    "MATEMATIK TEKNIKAL": "MATEMATIK TEKNIKAL",
-    "mpv pembuatan perabot": "MPV PEMBUATAN PERABOT",
-    "MPV PEMBUATAN PERABOT": "MPV PEMBUATAN PERABOT",
-    "asas jahitan ppki": "ASAS JAHITAN PPKI",
-    "ASAS JAHITAN PPKI": "ASAS JAHITAN PPKI",
-    "perakaunan 948": "PERAKAUNAN 948",
-    "PERAKAUNAN 948": "PERAKAUNAN 948",
-    "kesusasteraan melayu komunikatif 922": "KESUSASTERAAN MELAYU KOMUNIKATIF 922",
-    "KESUSASTERAAN MELAYU KOMUNIKATIF 922": "KESUSASTERAAN MELAYU KOMUNIKATIF 922",
-    "pendidikan seni visual": "PENDIDIKAN SENI VISUAL",
-    "PENDIDIKAN SENI VISUAL": "PENDIDIKAN SENI VISUAL",
-    "geografi 942": "GEOGRAFI 942",
-    "GEOGRAFI 942": "GEOGRAFI 942",
-    "mathematics m": "MATHEMATICS M",
-    "MATHEMATICS M": "MATHEMATICS M",
-    "seni kraf batik": "SENI KRAF BATIK",
-    "SENI KRAF BATIK": "SENI KRAF BATIK",
-    "تسميع": "تسميع",
-    "kvs asas jahitan pakaian cocu 4(children wear)": "KVS ASAS JAHITAN PAKAIAN COCU 4(CHILDREN WEAR)",
-    "KVS ASAS JAHITAN PAKAIAN COCU 4(CHILDREN WEAR)": "KVS ASAS JAHITAN PAKAIAN COCU 4(CHILDREN WEAR)",
-    "pengajian am 900": "PENGAJIAN AM 900",
-    "PENGAJIAN AM 900": "PENGAJIAN AM 900",
-    "أصول الدين": "أصول الدين",
-    "pendidikan islam pvma": "PENDIDIKAN ISLAM PVMA",
-    "PENDIDIKAN ISLAM PVMA": "PENDIDIKAN ISLAM PVMA",
-    "البلاغة (الشهادة الدينية العالية الماليزية)": "البلاغة (الشهادة الدينية العالية الماليزية)",
-    "pengemasan ppki (low)": "PENGEMASAN PPKI (LOW)",
-    "PENGEMASAN PPKI (LOW)": "PENGEMASAN PPKI (LOW)",
-    "الحديث": "الحديث",
-    "mpv pembinaan domestik": "MPV PEMBINAAN DOMESTIK",
-    "MPV PEMBINAAN DOMESTIK": "MPV PEMBINAAN DOMESTIK",
-    "pertanian & asas tani": "PERTANIAN & ASAS TANI",
-    "PERTANIAN & ASAS TANI": "PERTANIAN & ASAS TANI",
-    "bahasa melayu": "BAHASA MELAYU",
-    "BAHASA MELAYU": "BAHASA MELAYU",
-    "الأدب والنصوص (للشهادة الدينية العالية الماليزية)": "الأدب والنصوص (للشهادة الدينية العالية الماليزية)",
-    "tauhid (stam)": "TAUHID (STAM)",
-    "TAUHID (STAM)": "TAUHID (STAM)",
-    "mpv automotif": "MPV AUTOMOTIF",
-    "MPV AUTOMOTIF": "MPV AUTOMOTIF",
-    "kvs operasi pengeluaran tanaman ppki": "KVS OPERASI PENGELUARAN TANAMAN PPKI",
-    "KVS OPERASI PENGELUARAN TANAMAN PPKI": "KVS OPERASI PENGELUARAN TANAMAN PPKI",
-    "katering dan penyajian": "KATERING DAN PENYAJIAN",
-    "KATERING DAN PENYAJIAN": "KATERING DAN PENYAJIAN",
-    "asas pembuatan perabot ppki": "ASAS PEMBUATAN PERABOT PPKI",
-    "ASAS PEMBUATAN PERABOT PPKI": "ASAS PEMBUATAN PERABOT PPKI",
-    "pendidikan kesihatan": "PENDIDIKAN KESIHATAN",
-    "PENDIDIKAN KESIHATAN": "PENDIDIKAN KESIHATAN",
+    "الأدب و البلاغة": "الأدب و البلاغة",
+    "tahfiz al-quran 932": "TAHFIZ AL-QURAN 932",
+    "TAHFIZ AL-QURAN 932": "TAHFIZ AL-QURAN 932",
     "mantiq (stam)": "MANTIQ (STAM)",
     "MANTIQ (STAM)": "MANTIQ (STAM)",
-    "grafik kom. teknikal": "GRAFIK KOM. TEKNIKAL",
-    "GRAFIK KOM. TEKNIKAL": "GRAFIK KOM. TEKNIKAL",
-    "asas jahitan ppki (low)": "ASAS JAHITAN PPKI (LOW)",
-    "ASAS JAHITAN PPKI (LOW)": "ASAS JAHITAN PPKI (LOW)",
-    "matematik tambahan": "MATEMATIK TAMBAHAN",
-    "MATEMATIK TAMBAHAN": "MATEMATIK TAMBAHAN",
-    "management mathematics 950": "MANAGEMENT MATHEMATICS 950",
-    "MANAGEMENT MATHEMATICS 950": "MANAGEMENT MATHEMATICS 950",
-    "fiqh (stam)": "FIQH (STAM)",
-    "FIQH (STAM)": "FIQH (STAM)",
-    "sejarah": "SEJARAH",
-    "SEJARAH": "SEJARAH",
-    "perniagaan": "PERNIAGAAN",
-    "PERNIAGAAN": "PERNIAGAAN",
-    "العروض والقافية": "العروض والقافية",
-    "النحو والصرف (للشهادة الدينية العالية الماليزية)": "النحو والصرف (للشهادة الدينية العالية الماليزية)",
-    "mpv produksi reka tanda": "MPV PRODUKSI REKA TANDA",
-    "MPV PRODUKSI REKA TANDA": "MPV PRODUKSI REKA TANDA",
+    "sains pertanian": "SAINS PERTANIAN",
+    "SAINS PERTANIAN": "SAINS PERTANIAN",
+    "القرءان": "القرءان",
+    "nilam": "NILAM",
+    "NILAM": "NILAM",
+    "insya' (stam)": "INSYA' (STAM)",
+    "INSYA' (STAM)": "INSYA' (STAM)",
     "matematik ppki": "MATEMATIK PPKI",
     "MATEMATIK PPKI": "MATEMATIK PPKI",
-    "additional mathematics dlp": "ADDITIONAL MATHEMATICS DLP",
-    "ADDITIONAL MATHEMATICS DLP": "ADDITIONAL MATHEMATICS DLP",
+    "pengemasan ppki (low)": "PENGEMASAN PPKI (LOW)",
+    "PENGEMASAN PPKI (LOW)": "PENGEMASAN PPKI (LOW)",
+    "kesusasteraan melayu komunikatif 922": "KESUSASTERAAN MELAYU KOMUNIKATIF 922",
+    "KESUSASTERAAN MELAYU KOMUNIKATIF 922": "KESUSASTERAAN MELAYU KOMUNIKATIF 922",
+    "pengajian keusahawanan": "PENGAJIAN KEUSAHAWANAN",
+    "PENGAJIAN KEUSAHAWANAN": "PENGAJIAN KEUSAHAWANAN",
+    "perakaunan 948": "PERAKAUNAN 948",
+    "PERAKAUNAN 948": "PERAKAUNAN 948",
+    "asas jahitan ppki (low)": "ASAS JAHITAN PPKI (LOW)",
+    "ASAS JAHITAN PPKI (LOW)": "ASAS JAHITAN PPKI (LOW)",
+    "الإنشاء الأزهري": "الإنشاء الأزهري",
+    "bahasa cina 911": "BAHASA CINA 911",
+    "BAHASA CINA 911": "BAHASA CINA 911",
+    "٢ التجويد": "٢ التجويد",
+    "mathematics dlp": "MATHEMATICS DLP",
+    "MATHEMATICS DLP": "MATHEMATICS DLP",
+    "pendidikan islam pvma": "PENDIDIKAN ISLAM PVMA",
+    "PENDIDIKAN ISLAM PVMA": "PENDIDIKAN ISLAM PVMA",
+    "firaq (stam)": "FIRAQ (STAM)",
+    "FIRAQ (STAM)": "FIRAQ (STAM)",
+    "العروض والقافية للشهادة الدينية العالية الماليزية": "العروض والقافية للشهادة الدينية العالية الماليزية",
+    "الحديث و المصطلح (الشهادة الدينية العالية الماليزية)": "الحديث و المصطلح (الشهادة الدينية العالية الماليزية)",
+    "مناهج العلوم الإسلامية": "مناهج العلوم الإسلامية",
+    "kvs asas jahitan pakaian cocu 4(children wear)": "KVS ASAS JAHITAN PAKAIAN COCU 4(CHILDREN WEAR)",
+    "KVS ASAS JAHITAN PAKAIAN COCU 4(CHILDREN WEAR)": "KVS ASAS JAHITAN PAKAIAN COCU 4(CHILDREN WEAR)",
+    "sejarah": "SEJARAH",
+    "SEJARAH": "SEJARAH",
+    "biology dlp": "BIOLOGY DLP",
+    "BIOLOGY DLP": "BIOLOGY DLP",
+    "ekonomi": "EKONOMI",
+    "EKONOMI": "EKONOMI",
+    "kraf-seni kraf manik ppki (low)": "KRAF-SENI KRAF MANIK PPKI (LOW)",
+    "KRAF-SENI KRAF MANIK PPKI (LOW)": "KRAF-SENI KRAF MANIK PPKI (LOW)",
+    "mpv produksi multimedia": "MPV PRODUKSI MULTIMEDIA",
+    "MPV PRODUKSI MULTIMEDIA": "MPV PRODUKSI MULTIMEDIA",
+    "pendidikan seni dan kesejahteraan ppki (low)": "PENDIDIKAN SENI DAN KESEJAHTERAAN PPKI (LOW)",
+    "PENDIDIKAN SENI DAN KESEJAHTERAAN PPKI (LOW)": "PENDIDIKAN SENI DAN KESEJAHTERAAN PPKI (LOW)",
     "mpv apak": "MPV APAK",
     "MPV APAK": "MPV APAK",
+    "التوحيد والمنطق": "التوحيد والمنطق",
+    "information and communications technology 958": "INFORMATION AND COMMUNICATIONS TECHNOLOGY 958",
+    "INFORMATION AND COMMUNICATIONS TECHNOLOGY 958": "INFORMATION AND COMMUNICATIONS TECHNOLOGY 958",
+    "mpv kimpalan arka dan gas": "MPV KIMPALAN ARKA DAN GAS",
+    "MPV KIMPALAN ARKA DAN GAS": "MPV KIMPALAN ARKA DAN GAS",
+    "pengurusan data": "PENGURUSAN DATA",
+    "PENGURUSAN DATA": "PENGURUSAN DATA",
+    "النحو والصرف": "النحو والصرف",
+    "تراث الدراسات الاسلامية (ulya)": "تراث الدراسات الاسلامية (ULYA)",
+    "تراث الدراسات الاسلامية (ULYA)": "تراث الدراسات الاسلامية (ULYA)",
+    "tajwid (stam)": "TAJWID (STAM)",
+    "TAJWID (STAM)": "TAJWID (STAM)",
+    "matematik": "MATEMATIK",
+    "MATEMATIK": "MATEMATIK",
+    "sejarah 940": "SEJARAH 940",
+    "SEJARAH 940": "SEJARAH 940",
+    "pendidikan seni visual ppki": "PENDIDIKAN SENI VISUAL PPKI",
+    "PENDIDIKAN SENI VISUAL PPKI": "PENDIDIKAN SENI VISUAL PPKI",
+    "الأدب والنصوص": "الأدب والنصوص",
+    "mencuci kenderaan": "MENCUCI KENDERAAN",
+    "MENCUCI KENDERAAN": "MENCUCI KENDERAAN",
+    "asas tanaman ppki": "ASAS TANAMAN PPKI",
+    "ASAS TANAMAN PPKI": "ASAS TANAMAN PPKI",
+    "الأدب والنصوص (للشهادة الدينية العالية الماليزية)": "الأدب والنصوص (للشهادة الدينية العالية الماليزية)",
+    "grafik kom. teknikal": "GRAFIK KOM. TEKNIKAL",
+    "GRAFIK KOM. TEKNIKAL": "GRAFIK KOM. TEKNIKAL",
+    "mpv reka bentuk grafik digital": "MPV REKA BENTUK GRAFIK DIGITAL",
+    "MPV REKA BENTUK GRAFIK DIGITAL": "MPV REKA BENTUK GRAFIK DIGITAL",
+    "bahasa tamil 912": "BAHASA TAMIL 912",
+    "BAHASA TAMIL 912": "BAHASA TAMIL 912",
+    "bahasa cina komunikasi": "BAHASA CINA KOMUNIKASI",
+    "BAHASA CINA KOMUNIKASI": "BAHASA CINA KOMUNIKASI",
+    "bahasa tamil": "BAHASA TAMIL",
+    "BAHASA TAMIL": "BAHASA TAMIL",
+    "mpv landskap & nurseri": "MPV LANDSKAP & NURSERI",
+    "MPV LANDSKAP & NURSERI": "MPV LANDSKAP & NURSERI",
+    "pengajian kejuruteraan elektrik dan elektronik": "PENGAJIAN KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK",
+    "PENGAJIAN KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK": "PENGAJIAN KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK",
+    "pendidikan jasmani ppki": "PENDIDIKAN JASMANI PPKI",
+    "PENDIDIKAN JASMANI PPKI": "PENDIDIKAN JASMANI PPKI",
+    "pengajian syariah kontemporari 930": "PENGAJIAN SYARIAH KONTEMPORARI 930",
+    "PENGAJIAN SYARIAH KONTEMPORARI 930": "PENGAJIAN SYARIAH KONTEMPORARI 930",
+    "الفقه (للشهادة الدينية العالية الماليزية)": "الفقه (للشهادة الدينية العالية الماليزية)",
+    "asas multimedia ppki": "ASAS MULTIMEDIA PPKI",
+    "ASAS MULTIMEDIA PPKI": "ASAS MULTIMEDIA PPKI",
+    "mpv gerontologi asas & geriatrik": "MPV GERONTOLOGI ASAS & GERIATRIK",
+    "MPV GERONTOLOGI ASAS & GERIATRIK": "MPV GERONTOLOGI ASAS & GERIATRIK",
+    "mpv rekaan dan jahitan pakaian": "MPV REKAAN DAN JAHITAN PAKAIAN",
+    "MPV REKAAN DAN JAHITAN PAKAIAN": "MPV REKAAN DAN JAHITAN PAKAIAN",
     "prinsip perakaunan": "PRINSIP PERAKAUNAN",
     "PRINSIP PERAKAUNAN": "PRINSIP PERAKAUNAN",
-    "asas kelestarian": "ASAS KELESTARIAN",
-    "ASAS KELESTARIAN": "ASAS KELESTARIAN",
+    "lukisan kejuruteraan": "LUKISAN KEJURUTERAAN",
+    "LUKISAN KEJURUTERAAN": "LUKISAN KEJURUTERAAN",
+    "sains sukan": "SAINS SUKAN",
+    "SAINS SUKAN": "SAINS SUKAN",
+    "ulum tafsir (stam)": "ULUM TAFSIR (STAM)",
+    "ULUM TAFSIR (STAM)": "ULUM TAFSIR (STAM)",
+    "bahasa korea": "BAHASA KOREA",
+    "BAHASA KOREA": "BAHASA KOREA",
+    "kesusasteraan cina 华文文学": "KESUSASTERAAN CINA 华文文学",
+    "KESUSASTERAAN CINA 华文文学": "KESUSASTERAAN CINA 华文文学",
+    "mpv (penjagaan muka dan penggayaan rambut)": "MPV (PENJAGAAN MUKA DAN PENGGAYAAN RAMBUT)",
+    "MPV (PENJAGAAN MUKA DAN PENGGAYAAN RAMBUT)": "MPV (PENJAGAAN MUKA DAN PENGGAYAAN RAMBUT)",
+    "pendidikan islam mpak": "PENDIDIKAN ISLAM MPAK",
+    "PENDIDIKAN ISLAM MPAK": "PENDIDIKAN ISLAM MPAK",
     "sains komputer": "SAINS KOMPUTER",
     "SAINS KOMPUTER": "SAINS KOMPUTER",
     "mpv menservis peralatan elektrik domestik": "MPV MENSERVIS PERALATAN ELEKTRIK DOMESTIK",
     "MPV MENSERVIS PERALATAN ELEKTRIK DOMESTIK": "MPV MENSERVIS PERALATAN ELEKTRIK DOMESTIK",
-    "mpv pendawaian domestik": "MPV PENDAWAIAN DOMESTIK",
-    "MPV PENDAWAIAN DOMESTIK": "MPV PENDAWAIAN DOMESTIK",
-    "pengurusan kehidupan ppki (low)": "PENGURUSAN KEHIDUPAN PPKI (LOW)",
-    "PENGURUSAN KEHIDUPAN PPKI (LOW)": "PENGURUSAN KEHIDUPAN PPKI (LOW)",
-    "pendidikan seni dan kesejahteraan ppki (low)": "PENDIDIKAN SENI DAN KESEJAHTERAAN PPKI (LOW)",
-    "PENDIDIKAN SENI DAN KESEJAHTERAAN PPKI (LOW)": "PENDIDIKAN SENI DAN KESEJAHTERAAN PPKI (LOW)",
-    "tafsir (stam)": "TAFSIR (STAM)",
-    "TAFSIR (STAM)": "TAFSIR (STAM)",
-    "ulum tafsir (stam)": "ULUM TAFSIR (STAM)",
-    "ULUM TAFSIR (STAM)": "ULUM TAFSIR (STAM)",
-    "sivik": "SIVIK",
-    "SIVIK": "SIVIK",
-    "pendidikan moral ppki": "PENDIDIKAN MORAL PPKI",
-    "PENDIDIKAN MORAL PPKI": "PENDIDIKAN MORAL PPKI",
-    "hiasan dalaman": "HIASAN DALAMAN",
-    "HIASAN DALAMAN": "HIASAN DALAMAN",
-    "matematik aliran kemahiran": "MATEMATIK ALIRAN KEMAHIRAN",
-    "MATEMATIK ALIRAN KEMAHIRAN": "MATEMATIK ALIRAN KEMAHIRAN",
-    "asas akuakultur": "ASAS AKUAKULTUR",
-    "ASAS AKUAKULTUR": "ASAS AKUAKULTUR",
-    "kvs asas tanaman": "KVS ASAS TANAMAN",
-    "KVS ASAS TANAMAN": "KVS ASAS TANAMAN",
-    "mpv reka bentuk grafik digital": "MPV REKA BENTUK GRAFIK DIGITAL",
-    "MPV REKA BENTUK GRAFIK DIGITAL": "MPV REKA BENTUK GRAFIK DIGITAL",
-    "pengajian usuluddin 931": "PENGAJIAN USULUDDIN 931",
-    "PENGAJIAN USULUDDIN 931": "PENGAJIAN USULUDDIN 931",
-    "mpv (penjagaan muka & dandanan rambut)": "MPV (PENJAGAAN MUKA & DANDANAN RAMBUT)",
-    "MPV (PENJAGAAN MUKA & DANDANAN RAMBUT)": "MPV (PENJAGAAN MUKA & DANDANAN RAMBUT)",
-    "pengajian perniagaan 946": "PENGAJIAN PERNIAGAAN 946",
-    "PENGAJIAN PERNIAGAAN 946": "PENGAJIAN PERNIAGAAN 946",
-    "pengajian kejuruteraan mekanikal": "PENGAJIAN KEJURUTERAAN MEKANIKAL",
-    "PENGAJIAN KEJURUTERAAN MEKANIKAL": "PENGAJIAN KEJURUTERAAN MEKANIKAL",
-    "tajwid (stam)": "TAJWID (STAM)",
-    "TAJWID (STAM)": "TAJWID (STAM)",
-    "kesusasteraan cina 华文文学": "KESUSASTERAAN CINA 华文文学",
-    "KESUSASTERAAN CINA 华文文学": "KESUSASTERAAN CINA 华文文学",
-    "kvs asas urutan c01 (refleksologi kaki)": "KVS ASAS URUTAN C01 (REFLEKSOLOGI KAKI)",
-    "KVS ASAS URUTAN C01 (REFLEKSOLOGI KAKI)": "KVS ASAS URUTAN C01 (REFLEKSOLOGI KAKI)",
-    "biology dlp": "BIOLOGY DLP",
-    "BIOLOGY DLP": "BIOLOGY DLP",
-    "mpv (menservis motosikal)": "MPV (MENSERVIS MOTOSIKAL)",
-    "MPV (MENSERVIS MOTOSIKAL)": "MPV (MENSERVIS MOTOSIKAL)",
-    "pendidikan moral": "PENDIDIKAN MORAL",
-    "PENDIDIKAN MORAL": "PENDIDIKAN MORAL",
-    "tahfiz al-quran 932": "TAHFIZ AL-QURAN 932",
-    "TAHFIZ AL-QURAN 932": "TAHFIZ AL-QURAN 932",
-    "teknologi vokasional": "TEKNOLOGI VOKASIONAL",
-    "TEKNOLOGI VOKASIONAL": "TEKNOLOGI VOKASIONAL",
-    "seni visual": "SENI VISUAL",
-    "SENI VISUAL": "SENI VISUAL",
-    "mpv gerontologi asas & geriatrik": "MPV GERONTOLOGI ASAS & GERIATRIK",
-    "MPV GERONTOLOGI ASAS & GERIATRIK": "MPV GERONTOLOGI ASAS & GERIATRIK",
-    "nilam": "NILAM",
-    "NILAM": "NILAM",
-    "kraf - seni kraf anyaman": "KRAF - SENI KRAF ANYAMAN",
-    "KRAF - SENI KRAF ANYAMAN": "KRAF - SENI KRAF ANYAMAN",
-    "matematik kssmpk": "MATEMATIK KSSMPK",
-    "MATEMATIK KSSMPK": "MATEMATIK KSSMPK",
-    "matematik pima": "MATEMATIK PIMA",
-    "MATEMATIK PIMA": "MATEMATIK PIMA",
-    "bahasa kadazan": "BAHASA KADAZAN",
-    "BAHASA KADAZAN": "BAHASA KADAZAN",
-    "mpv (penjagaan muka dan penggayaan rambut)": "MPV (PENJAGAAN MUKA DAN PENGGAYAAN RAMBUT)",
-    "MPV (PENJAGAAN MUKA DAN PENGGAYAAN RAMBUT)": "MPV (PENJAGAAN MUKA DAN PENGGAYAAN RAMBUT)",
-    "bahasa korea": "BAHASA KOREA",
-    "BAHASA KOREA": "BAHASA KOREA",
-    "bahasa tamil": "BAHASA TAMIL",
-    "BAHASA TAMIL": "BAHASA TAMIL",
-    "kesusasteraan melayu komunikatif": "KESUSASTERAAN MELAYU KOMUNIKATIF",
-    "KESUSASTERAAN MELAYU KOMUNIKATIF": "KESUSASTERAAN MELAYU KOMUNIKATIF",
-    "biology 964": "BIOLOGY 964",
-    "BIOLOGY 964": "BIOLOGY 964",
-    "النحو والصرف": "النحو والصرف",
-    "mpv kerja paip domestik": "MPV KERJA PAIP DOMESTIK",
-    "MPV KERJA PAIP DOMESTIK": "MPV KERJA PAIP DOMESTIK",
-    "القرءان": "القرءان",
-    "حفظ القرأن": "حفظ القرأن",
-    "english (bite)": "ENGLISH (BITE)",
-    "ENGLISH (BITE)": "ENGLISH (BITE)",
-    "kvs pembuatan roti ppki": "KVS PEMBUATAN ROTI PPKI",
-    "KVS PEMBUATAN ROTI PPKI": "KVS PEMBUATAN ROTI PPKI",
-    "asas masakan ppki": "ASAS MASAKAN PPKI",
-    "ASAS MASAKAN PPKI": "ASAS MASAKAN PPKI",
-    "menservis peralatan penyejukan dan penyaman udara": "MENSERVIS PERALATAN PENYEJUKAN DAN PENYAMAN UDARA",
-    "MENSERVIS PERALATAN PENYEJUKAN DAN PENYAMAN UDARA": "MENSERVIS PERALATAN PENYEJUKAN DAN PENYAMAN UDARA",
-    "kvs asas urutan (refleksologi tangan)": "KVS ASAS URUTAN (REFLEKSOLOGI TANGAN)",
-    "KVS ASAS URUTAN (REFLEKSOLOGI TANGAN)": "KVS ASAS URUTAN (REFLEKSOLOGI TANGAN)",
-    "penyediaan makanan pvma": "PENYEDIAAN MAKANAN PVMA",
-    "PENYEDIAAN MAKANAN PVMA": "PENYEDIAAN MAKANAN PVMA",
-    "literature in english 920": "LITERATURE IN ENGLISH 920",
-    "LITERATURE IN ENGLISH 920": "LITERATURE IN ENGLISH 920",
-    "pendidikan islam ppki": "PENDIDIKAN ISLAM PPKI",
-    "PENDIDIKAN ISLAM PPKI": "PENDIDIKAN ISLAM PPKI",
-    "حفظ القرآن والتجويد": "حفظ القرآن والتجويد",
-    "mpv kimpalan arka dan gas": "MPV KIMPALAN ARKA DAN GAS",
-    "MPV KIMPALAN ARKA DAN GAS": "MPV KIMPALAN ARKA DAN GAS",
-    "مهارات القرءان": "مهارات القرءان",
-    "ڤنديديقن القرءان دان السنه(pqs)": "ڤنديديقن القرءان دان السنه(PQS)",
-    "ڤنديديقن القرءان دان السنه(PQS)": "ڤنديديقن القرءان دان السنه(PQS)",
-    "mpv landskap & nurseri": "MPV LANDSKAP & NURSERI",
-    "MPV LANDSKAP & NURSERI": "MPV LANDSKAP & NURSERI",
-    "asas refleksologi ppki": "ASAS REFLEKSOLOGI PPKI",
-    "ASAS REFLEKSOLOGI PPKI": "ASAS REFLEKSOLOGI PPKI",
-    "mathematics t": "MATHEMATICS T",
-    "MATHEMATICS T": "MATHEMATICS T",
-    "pendidikan moral pvma": "PENDIDIKAN MORAL PVMA",
-    "PENDIDIKAN MORAL PVMA": "PENDIDIKAN MORAL PVMA",
-    "bahasa perancis": "BAHASA PERANCIS",
-    "BAHASA PERANCIS": "BAHASA PERANCIS",
-    "الحديث و المصطلح (الشهادة الدينية العالية الماليزية)": "الحديث و المصطلح (الشهادة الدينية العالية الماليزية)",
-    "kesusasteraan melayu": "KESUSASTERAAN MELAYU",
-    "KESUSASTERAAN MELAYU": "KESUSASTERAAN MELAYU",
-    "تراث القرأن والسنة (ulya)": "تراث القرأن والسنة (ULYA)",
-    "تراث القرأن والسنة (ULYA)": "تراث القرأن والسنة (ULYA)",
-    "sains sukan 966": "SAINS SUKAN 966",
-    "SAINS SUKAN 966": "SAINS SUKAN 966",
-    "komunikasi ppki (low)": "KOMUNIKASI PPKI (LOW)",
-    "KOMUNIKASI PPKI (LOW)": "KOMUNIKASI PPKI (LOW)",
-    "bahasa cina 华 文": "BAHASA CINA 华 文",
-    "BAHASA CINA 华 文": "BAHASA CINA 华 文",
-    "تراث الدراسات الاسلامية (ulya)": "تراث الدراسات الاسلامية (ULYA)",
-    "تراث الدراسات الاسلامية (ULYA)": "تراث الدراسات الاسلامية (ULYA)",
-    "asas tanaman ppki": "ASAS TANAMAN PPKI",
-    "ASAS TANAMAN PPKI": "ASAS TANAMAN PPKI",
-    "bahasa cina 911": "BAHASA CINA 911",
-    "BAHASA CINA 911": "BAHASA CINA 911",
-    "menservis automobil": "MENSERVIS AUTOMOBIL",
-    "MENSERVIS AUTOMOBIL": "MENSERVIS AUTOMOBIL",
-    "sains sukan": "SAINS SUKAN",
-    "SAINS SUKAN": "SAINS SUKAN",
-    "كماهيرن ممباچ دان مڠحفظ القرءان(kkq)": "كماهيرن ممباچ دان مڠحفظ القرءان(KKQ)",
-    "كماهيرن ممباچ دان مڠحفظ القرءان(KKQ)": "كماهيرن ممباچ دان مڠحفظ القرءان(KKQ)",
-    "mathematics 954": "MATHEMATICS 954",
-    "MATHEMATICS 954": "MATHEMATICS 954",
-    "reka cipta": "REKA CIPTA",
-    "REKA CIPTA": "REKA CIPTA",
-    "pvma": "PVMA",
-    "PVMA": "PVMA",
-    "asas pertanian ppki (low)": "ASAS PERTANIAN PPKI (LOW)",
-    "ASAS PERTANIAN PPKI (LOW)": "ASAS PERTANIAN PPKI (LOW)",
-    "chemistry 962": "CHEMISTRY 962",
-    "CHEMISTRY 962": "CHEMISTRY 962",
-    "kvs asas urutan e01 (reflexology promotion and client service)": "KVS Asas Urutan E01 (Reflexology Promotion And Client Service)",
-    "KVS ASAS URUTAN E01 (REFLEXOLOGY PROMOTION AND CLIENT SERVICE)": "KVS Asas Urutan E01 (Reflexology Promotion And Client Service)",
-    "ڤنديديقن شريعة اسلامية(psi)": "ڤنديديقن شريعة اسلامية(PSI)",
-    "ڤنديديقن شريعة اسلامية(PSI)": "ڤنديديقن شريعة اسلامية(PSI)",
-    "qafiyah (stam)": "QAFIYAH (STAM)",
-    "QAFIYAH (STAM)": "QAFIYAH (STAM)",
-    "rbt": "RBT",
-    "RBT": "RBT",
-    "mpv rekaan dan jahitan pakaian": "MPV REKAAN DAN JAHITAN PAKAIAN",
-    "MPV REKAAN DAN JAHITAN PAKAIAN": "MPV REKAAN DAN JAHITAN PAKAIAN",
-    "asas masakan ppki (low)": "ASAS MASAKAN PPKI (LOW)",
-    "ASAS MASAKAN PPKI (LOW)": "ASAS MASAKAN PPKI (LOW)",
-    "mathematics dlp": "MATHEMATICS DLP",
-    "MATHEMATICS DLP": "MATHEMATICS DLP",
-    "mpv akuakultur dan haiwan rekreasi": "MPV AKUAKULTUR DAN HAIWAN REKREASI",
-    "MPV AKUAKULTUR DAN HAIWAN REKREASI": "MPV AKUAKULTUR DAN HAIWAN REKREASI",
-    "sains pertanian": "SAINS PERTANIAN",
-    "SAINS PERTANIAN": "SAINS PERTANIAN",
-    "pengajian keusahawanan": "PENGAJIAN KEUSAHAWANAN",
-    "PENGAJIAN KEUSAHAWANAN": "PENGAJIAN KEUSAHAWANAN",
-    "الأدب و البلاغة": "الأدب و البلاغة",
-    "penyejukan dan penyamanan udara pvma": "PENYEJUKAN DAN PENYAMANAN UDARA PVMA",
-    "PENYEJUKAN DAN PENYAMANAN UDARA PVMA": "PENYEJUKAN DAN PENYAMANAN UDARA PVMA",
-    "kraf-seni kraf manik ppki (low)": "KRAF-SENI KRAF MANIK PPKI (LOW)",
-    "KRAF-SENI KRAF MANIK PPKI (LOW)": "KRAF-SENI KRAF MANIK PPKI (LOW)",
-    "hadis (stam)": "HADIS (STAM)",
-    "HADIS (STAM)": "HADIS (STAM)",
-    "kimia": "KIMIA",
-    "KIMIA": "KIMIA",
-    "chemistry dlp": "CHEMISTRY DLP",
-    "CHEMISTRY DLP": "CHEMISTRY DLP",
-    "pengajian syariah kontemporari 930": "PENGAJIAN SYARIAH KONTEMPORARI 930",
-    "PENGAJIAN SYARIAH KONTEMPORARI 930": "PENGAJIAN SYARIAH KONTEMPORARI 930",
-    "ask": "ASK",
-    "ASK": "ASK",
-    "pnp pembungkusan ppki (low)": "PnP PEMBUNGKUSAN PPKI (LOW)",
-    "PNP PEMBUNGKUSAN PPKI (LOW)": "PnP PEMBUNGKUSAN PPKI (LOW)",
+    "syariah": "SYARIAH",
+    "SYARIAH": "SYARIAH",
+    "pendidikan jasmani dan pendidikan kesihatan": "PENDIDIKAN JASMANI DAN PENDIDIKAN KESIHATAN",
+    "PENDIDIKAN JASMANI DAN PENDIDIKAN KESIHATAN": "PENDIDIKAN JASMANI DAN PENDIDIKAN KESIHATAN",
     "sains": "SAINS",
     "SAINS": "SAINS",
-    "pengajian kejuruteraan awam": "PENGAJIAN KEJURUTERAAN AWAM",
-    "PENGAJIAN KEJURUTERAAN AWAM": "PENGAJIAN KEJURUTERAAN AWAM",
-    "matematik": "MATEMATIK",
-    "MATEMATIK": "MATEMATIK",
-    "arudh (stam)": "ARUDH (STAM)",
-    "ARUDH (STAM)": "ARUDH (STAM)",
-    "pendidikan jasmani": "PENDIDIKAN JASMANI",
-    "PENDIDIKAN JASMANI": "PENDIDIKAN JASMANI",
-    "kesusasteraan tamil": "KESUSASTERAAN TAMIL",
-    "KESUSASTERAAN TAMIL": "KESUSASTERAAN TAMIL",
-    "fizik": "FIZIK",
-    "FIZIK": "FIZIK",
-    "amalan bahasa melayu": "AMALAN BAHASA MELAYU",
-    "AMALAN BAHASA MELAYU": "AMALAN BAHASA MELAYU",
-    "pendidikan muzik": "PENDIDIKAN MUZIK",
-    "PENDIDIKAN MUZIK": "PENDIDIKAN MUZIK",
-    "tiada": "TIADA",
-    "TIADA": "TIADA",
-    "pvma membuat pakaian": "PVMA MEMBUAT PAKAIAN",
-    "PVMA MEMBUAT PAKAIAN": "PVMA MEMBUAT PAKAIAN",
-    "pvma tanaman": "PVMA TANAMAN",
-    "PVMA TANAMAN": "PVMA TANAMAN",
-    "additional mathematics": "ADDITIONAL MATHEMATICS",
-    "ADDITIONAL MATHEMATICS": "ADDITIONAL MATHEMATICS",
-    "gpm": "GPM",
-    "GPM": "GPM",
-    "sains tambahan": "SAINS TAMBAHAN",
-    "SAINS TAMBAHAN": "SAINS TAMBAHAN",
-    "tasawwur": "TASAWWUR",
-    "TASAWWUR": "TASAWWUR",
-    "firaq (stam)": "FIRAQ (STAM)",
-    "FIRAQ (STAM)": "FIRAQ (STAM)",
-    "hifz al-quran (stam)": "HIFZ AL-QURAN (STAM)",
-    "HIFZ AL-QURAN (STAM)": "HIFZ AL-QURAN (STAM)",
-    "information and communications technology 958": "INFORMATION AND COMMUNICATIONS TECHNOLOGY 958",
-    "INFORMATION AND COMMUNICATIONS TECHNOLOGY 958": "INFORMATION AND COMMUNICATIONS TECHNOLOGY 958",
-    "operasi servis makanan & minuman ppki": "OPERASI SERVIS MAKANAN & MINUMAN PPKI",
-    "OPERASI SERVIS MAKANAN & MINUMAN PPKI": "OPERASI SERVIS MAKANAN & MINUMAN PPKI",
-    "الأدب والنصوص": "الأدب والنصوص",
-    "reka tanda jahitan pakaian": "REKA TANDA JAHITAN PAKAIAN",
-    "REKA TANDA JAHITAN PAKAIAN": "REKA TANDA JAHITAN PAKAIAN",
-    "physics 960": "PHYSICS 960",
-    "PHYSICS 960": "PHYSICS 960",
-    "geografi": "GEOGRAFI",
-    "GEOGRAFI": "GEOGRAFI",
+    "kraf - seni kraf anyaman": "KRAF - SENI KRAF ANYAMAN",
+    "KRAF - SENI KRAF ANYAMAN": "KRAF - SENI KRAF ANYAMAN",
+    "adab dan nusus (stam)": "ADAB DAN NUSUS (STAM)",
+    "ADAB DAN NUSUS (STAM)": "ADAB DAN NUSUS (STAM)",
+    "matematik tambahan": "MATEMATIK TAMBAHAN",
+    "MATEMATIK TAMBAHAN": "MATEMATIK TAMBAHAN",
+    "pssas ppki": "PSSAS PPKI",
+    "PSSAS PPKI": "PSSAS PPKI",
+    "مهارات القرءان": "مهارات القرءان",
+    "pengurusan diri ppki": "PENGURUSAN DIRI PPKI",
+    "PENGURUSAN DIRI PPKI": "PENGURUSAN DIRI PPKI",
+    "deutsch": "DEUTSCH",
+    "DEUTSCH": "DEUTSCH",
+    "pengajian usuluddin 931": "PENGAJIAN USULUDDIN 931",
+    "PENGAJIAN USULUDDIN 931": "PENGAJIAN USULUDDIN 931",
+    "bahasa melayu 910": "BAHASA MELAYU 910",
+    "BAHASA MELAYU 910": "BAHASA MELAYU 910",
     "kvs pembuatan roti – cocu 3 (penyediaan donut)": "KVS PEMBUATAN ROTI – COCU 3 (PENYEDIAAN DONUT)",
     "KVS PEMBUATAN ROTI – COCU 3 (PENYEDIAAN DONUT)": "KVS PEMBUATAN ROTI – COCU 3 (PENYEDIAAN DONUT)",
-    "biologi": "BIOLOGI",
-    "BIOLOGI": "BIOLOGI",
-    "اللغة العربية": "اللغة العربية",
-    "اللغة العربية المعاصرة": "اللغة العربية المعاصرة",
-    "bahasa tamil 912": "BAHASA TAMIL 912",
-    "BAHASA TAMIL 912": "BAHASA TAMIL 912",
-    "pertanian": "PERTANIAN",
-    "PERTANIAN": "PERTANIAN",
-    "usuluddin": "USULUDDIN",
-    "USULUDDIN": "USULUDDIN",
-    "penyediaan dan pembuatan makanan (kssmpk kvs)": "PENYEDIAAN DAN PEMBUATAN MAKANAN (KSSMPK KVS)",
-    "PENYEDIAAN DAN PEMBUATAN MAKANAN (KSSMPK KVS)": "PENYEDIAAN DAN PEMBUATAN MAKANAN (KSSMPK KVS)",
-    "kvs pembuatan roti – cocu 5 (penyediaan pizza)": "KVS PEMBUATAN ROTI – COCU 5 (PENYEDIAAN PIZZA)",
-    "KVS PEMBUATAN ROTI – COCU 5 (PENYEDIAAN PIZZA)": "KVS PEMBUATAN ROTI – COCU 5 (PENYEDIAAN PIZZA)",
-    "mencuci kenderaan": "MENCUCI KENDERAAN",
-    "MENCUCI KENDERAAN": "MENCUCI KENDERAAN",
-    "program asasi ulul albab": "PROGRAM ASASI ULUL ALBAB",
-    "PROGRAM ASASI ULUL ALBAB": "PROGRAM ASASI ULUL ALBAB",
-    "المواد الدينية (الإعدادية)": "المواد الدينية (الإعدادية)",
-    "matematik pvma": "MATEMATIK PVMA",
-    "MATEMATIK PVMA": "MATEMATIK PVMA",
-    "nahu (stam)": "NAHU (STAM)",
-    "NAHU (STAM)": "NAHU (STAM)",
-    "mustholah hadis (stam)": "MUSTHOLAH HADIS (STAM)",
-    "MUSTHOLAH HADIS (STAM)": "MUSTHOLAH HADIS (STAM)",
-    "pendidikan jasmani ppki": "PENDIDIKAN JASMANI PPKI",
-    "PENDIDIKAN JASMANI PPKI": "PENDIDIKAN JASMANI PPKI",
-    "الإنشاء الأزهري": "الإنشاء الأزهري",
-    "mpv produksi multimedia": "MPV PRODUKSI MULTIMEDIA",
-    "MPV PRODUKSI MULTIMEDIA": "MPV PRODUKSI MULTIMEDIA",
+    "english ppki": "ENGLISH PPKI",
+    "ENGLISH PPKI": "ENGLISH PPKI",
+    "kvs pembuatan roti – cocu 4 (penyediaan bun)": "KVS PEMBUATAN ROTI – COCU 4 (PENYEDIAAN BUN)",
+    "KVS PEMBUATAN ROTI – COCU 4 (PENYEDIAAN BUN)": "KVS PEMBUATAN ROTI – COCU 4 (PENYEDIAAN BUN)",
+    "sorf (stam)": "SORF (STAM)",
+    "SORF (STAM)": "SORF (STAM)",
+    "المطالعة الأزهرية": "المطالعة الأزهرية",
     "science dlp": "SCIENCE DLP",
     "SCIENCE DLP": "SCIENCE DLP",
+    "kvs asas urutan c01 (refleksologi kaki)": "KVS ASAS URUTAN C01 (REFLEKSOLOGI KAKI)",
+    "KVS ASAS URUTAN C01 (REFLEKSOLOGI KAKI)": "KVS ASAS URUTAN C01 (REFLEKSOLOGI KAKI)",
+    "additional mathematics dlp": "ADDITIONAL MATHEMATICS DLP",
+    "ADDITIONAL MATHEMATICS DLP": "ADDITIONAL MATHEMATICS DLP",
+    "program asasi ulul albab": "PROGRAM ASASI ULUL ALBAB",
+    "PROGRAM ASASI ULUL ALBAB": "PROGRAM ASASI ULUL ALBAB",
+    "penyediaan dan pembuatan makanan (kssmpk kvs)": "PENYEDIAAN DAN PEMBUATAN MAKANAN (KSSMPK KVS)",
+    "PENYEDIAAN DAN PEMBUATAN MAKANAN (KSSMPK KVS)": "PENYEDIAAN DAN PEMBUATAN MAKANAN (KSSMPK KVS)",
+    "matematik teknikal": "MATEMATIK TEKNIKAL",
+    "MATEMATIK TEKNIKAL": "MATEMATIK TEKNIKAL",
+    "management mathematics 950": "MANAGEMENT MATHEMATICS 950",
+    "MANAGEMENT MATHEMATICS 950": "MANAGEMENT MATHEMATICS 950",
+    "kvs asas tanaman": "KVS ASAS TANAMAN",
+    "KVS ASAS TANAMAN": "KVS ASAS TANAMAN",
+    "mpv (penjagaan muka & dandanan rambut)": "MPV (PENJAGAAN MUKA & DANDANAN RAMBUT)",
+    "MPV (PENJAGAAN MUKA & DANDANAN RAMBUT)": "MPV (PENJAGAAN MUKA & DANDANAN RAMBUT)",
+    "kvs asas urutan e01 (reflexology promotion and client service)": "KVS Asas Urutan E01 (Reflexology Promotion And Client Service)",
+    "KVS ASAS URUTAN E01 (REFLEXOLOGY PROMOTION AND CLIENT SERVICE)": "KVS Asas Urutan E01 (Reflexology Promotion And Client Service)",
+    "asas kelestarian": "ASAS KELESTARIAN",
+    "ASAS KELESTARIAN": "ASAS KELESTARIAN",
+    "sains tambahan": "SAINS TAMBAHAN",
+    "SAINS TAMBAHAN": "SAINS TAMBAHAN",
+    "kvs asas jahitan pakaian cocu 5(maternity wear)": "KVS ASAS JAHITAN PAKAIAN COCU 5(MATERNITY WEAR)",
+    "KVS ASAS JAHITAN PAKAIAN COCU 5(MATERNITY WEAR)": "KVS ASAS JAHITAN PAKAIAN COCU 5(MATERNITY WEAR)",
+    "teknologi vokasional": "TEKNOLOGI VOKASIONAL",
+    "TEKNOLOGI VOKASIONAL": "TEKNOLOGI VOKASIONAL",
+    "الحديث": "الحديث",
+    "biologi": "BIOLOGI",
+    "BIOLOGI": "BIOLOGI",
+    "additional mathematics": "ADDITIONAL MATHEMATICS",
+    "ADDITIONAL MATHEMATICS": "ADDITIONAL MATHEMATICS",
+    "asas pertanian ppki (low)": "ASAS PERTANIAN PPKI (LOW)",
+    "ASAS PERTANIAN PPKI (LOW)": "ASAS PERTANIAN PPKI (LOW)",
+    "اللغة العربية": "اللغة العربية",
+    "أصول الدين": "أصول الدين",
+    "kesusasteraan melayu": "KESUSASTERAAN MELAYU",
+    "KESUSASTERAAN MELAYU": "KESUSASTERAAN MELAYU",
+    "تسميع": "تسميع",
+    "pengajian am 900": "PENGAJIAN AM 900",
+    "PENGAJIAN AM 900": "PENGAJIAN AM 900",
+    "seni kraf batik": "SENI KRAF BATIK",
+    "SENI KRAF BATIK": "SENI KRAF BATIK",
+    "balaghah (stam)": "BALAGHAH (STAM)",
+    "BALAGHAH (STAM)": "BALAGHAH (STAM)",
+    "ڤنديديقن شريعة اسلامية(psi)": "ڤنديديقن شريعة اسلامية(PSI)",
+    "ڤنديديقن شريعة اسلامية(PSI)": "ڤنديديقن شريعة اسلامية(PSI)",
+    "penyejukan dan penyamanan udara pvma": "PENYEJUKAN DAN PENYAMANAN UDARA PVMA",
+    "PENYEJUKAN DAN PENYAMANAN UDARA PVMA": "PENYEJUKAN DAN PENYAMANAN UDARA PVMA",
+    "kvs pembuatan roti – cocu 5 (penyediaan pizza)": "KVS PEMBUATAN ROTI – COCU 5 (PENYEDIAAN PIZZA)",
+    "KVS PEMBUATAN ROTI – COCU 5 (PENYEDIAAN PIZZA)": "KVS PEMBUATAN ROTI – COCU 5 (PENYEDIAAN PIZZA)",
+    "pertanian & asas tani": "PERTANIAN & ASAS TANI",
+    "PERTANIAN & ASAS TANI": "PERTANIAN & ASAS TANI",
+    "تراث القرأن والسنة (ulya)": "تراث القرأن والسنة (ULYA)",
+    "تراث القرأن والسنة (ULYA)": "تراث القرأن والسنة (ULYA)",
+    "kimia": "KIMIA",
+    "KIMIA": "KIMIA",
+    "bahasa melayu": "BAHASA MELAYU",
+    "BAHASA MELAYU": "BAHASA MELAYU",
+    "biology 964": "BIOLOGY 964",
+    "BIOLOGY 964": "BIOLOGY 964",
+    "matematik aliran kemahiran": "MATEMATIK ALIRAN KEMAHIRAN",
+    "MATEMATIK ALIRAN KEMAHIRAN": "MATEMATIK ALIRAN KEMAHIRAN",
+    "pengurusan kehidupan ppki (low)": "PENGURUSAN KEHIDUPAN PPKI (LOW)",
+    "PENGURUSAN KEHIDUPAN PPKI (LOW)": "PENGURUSAN KEHIDUPAN PPKI (LOW)",
+    "matematik pvma": "MATEMATIK PVMA",
+    "MATEMATIK PVMA": "MATEMATIK PVMA",
+    "mpv pembuatan perabot": "MPV PEMBUATAN PERABOT",
+    "MPV PEMBUATAN PERABOT": "MPV PEMBUATAN PERABOT",
+    "amalan bahasa melayu": "AMALAN BAHASA MELAYU",
+    "AMALAN BAHASA MELAYU": "AMALAN BAHASA MELAYU",
+    "asas masakan ppki (low)": "ASAS MASAKAN PPKI (LOW)",
+    "ASAS MASAKAN PPKI (LOW)": "ASAS MASAKAN PPKI (LOW)",
+    "katering dan penyajian": "KATERING DAN PENYAJIAN",
+    "KATERING DAN PENYAJIAN": "KATERING DAN PENYAJIAN",
+    "pendidikan moral": "PENDIDIKAN MORAL",
+    "PENDIDIKAN MORAL": "PENDIDIKAN MORAL",
+    "seni visual": "SENI VISUAL",
+    "SENI VISUAL": "SENI VISUAL",
+    "النحو والصرف (للشهادة الدينية العالية الماليزية)": "النحو والصرف (للشهادة الدينية العالية الماليزية)",
+    "pendidikan kesihatan ppki": "PENDIDIKAN KESIHATAN PPKI",
+    "PENDIDIKAN KESIHATAN PPKI": "PENDIDIKAN KESIHATAN PPKI",
+    "chemistry 962": "CHEMISTRY 962",
+    "CHEMISTRY 962": "CHEMISTRY 962",
+    "kesusasteraan inggeris": "KESUSASTERAAN INGGERIS",
+    "KESUSASTERAAN INGGERIS": "KESUSASTERAAN INGGERIS",
+    "mpv akuakultur dan haiwan rekreasi": "MPV AKUAKULTUR DAN HAIWAN REKREASI",
+    "MPV AKUAKULTUR DAN HAIWAN REKREASI": "MPV AKUAKULTUR DAN HAIWAN REKREASI",
+    "ladies garment fashion design illustration": "LADIES GARMENT FASHION DESIGN ILLUSTRATION",
+    "LADIES GARMENT FASHION DESIGN ILLUSTRATION": "LADIES GARMENT FASHION DESIGN ILLUSTRATION",
+    "geografi": "GEOGRAFI",
+    "GEOGRAFI": "GEOGRAFI",
+    "المواد الدينية (الإعدادية)": "المواد الدينية (الإعدادية)",
+    "fizik dlp": "FIZIK DLP",
+    "FIZIK DLP": "FIZIK DLP",
+    "pvma tanaman": "PVMA TANAMAN",
+    "PVMA TANAMAN": "PVMA TANAMAN",
+    "اللغة العربية 913": "اللغة العربية 913",
+    "english": "ENGLISH",
+    "ENGLISH": "ENGLISH",
+    "mpv automotif": "MPV AUTOMOTIF",
+    "MPV AUTOMOTIF": "MPV AUTOMOTIF",
+    "arudh (stam)": "ARUDH (STAM)",
+    "ARUDH (STAM)": "ARUDH (STAM)",
+    "pendidikan islam ppki": "PENDIDIKAN ISLAM PPKI",
+    "PENDIDIKAN ISLAM PPKI": "PENDIDIKAN ISLAM PPKI",
+    "qafiyah (stam)": "QAFIYAH (STAM)",
+    "QAFIYAH (STAM)": "QAFIYAH (STAM)",
+    "reka tanda jahitan pakaian": "REKA TANDA JAHITAN PAKAIAN",
+    "REKA TANDA JAHITAN PAKAIAN": "REKA TANDA JAHITAN PAKAIAN",
+    "mpv (menservis motosikal)": "MPV (MENSERVIS MOTOSIKAL)",
+    "MPV (MENSERVIS MOTOSIKAL)": "MPV (MENSERVIS MOTOSIKAL)",
+    "fiqh (stam)": "FIQH (STAM)",
+    "FIQH (STAM)": "FIQH (STAM)",
+    "pengajian perniagaan 946": "PENGAJIAN PERNIAGAAN 946",
+    "PENGAJIAN PERNIAGAAN 946": "PENGAJIAN PERNIAGAAN 946",
+    "operasi servis makanan & minuman ppki": "OPERASI SERVIS MAKANAN & MINUMAN PPKI",
+    "OPERASI SERVIS MAKANAN & MINUMAN PPKI": "OPERASI SERVIS MAKANAN & MINUMAN PPKI",
+    "pvma membuat pakaian": "PVMA MEMBUAT PAKAIAN",
+    "PVMA MEMBUAT PAKAIAN": "PVMA MEMBUAT PAKAIAN",
+    "menservis automobil": "MENSERVIS AUTOMOBIL",
+    "MENSERVIS AUTOMOBIL": "MENSERVIS AUTOMOBIL",
+    "حفظ القرآن والتجويد": "حفظ القرآن والتجويد",
+    "tauhid (stam)": "TAUHID (STAM)",
+    "TAUHID (STAM)": "TAUHID (STAM)",
+    "sivik": "SIVIK",
+    "SIVIK": "SIVIK",
+    "pendidikan jasmani": "PENDIDIKAN JASMANI",
+    "PENDIDIKAN JASMANI": "PENDIDIKAN JASMANI",
+    "kvs operasi pengeluaran tanaman ppki": "KVS OPERASI PENGELUARAN TANAMAN PPKI",
+    "KVS OPERASI PENGELUARAN TANAMAN PPKI": "KVS OPERASI PENGELUARAN TANAMAN PPKI",
+    "pengajian kejuruteraan awam": "PENGAJIAN KEJURUTERAAN AWAM",
+    "PENGAJIAN KEJURUTERAAN AWAM": "PENGAJIAN KEJURUTERAAN AWAM",
+    "pendidikan muzik": "PENDIDIKAN MUZIK",
+    "PENDIDIKAN MUZIK": "PENDIDIKAN MUZIK",
+    "kvs asas jahitan pakaian cocu 1(casual wear)": "KVS ASAS JAHITAN PAKAIAN COCU 1(CASUAL WEAR)",
+    "KVS ASAS JAHITAN PAKAIAN COCU 1(CASUAL WEAR)": "KVS ASAS JAHITAN PAKAIAN COCU 1(CASUAL WEAR)",
+    "tasawwur": "TASAWWUR",
+    "TASAWWUR": "TASAWWUR",
+    "matematik kssmpk": "MATEMATIK KSSMPK",
+    "MATEMATIK KSSMPK": "MATEMATIK KSSMPK",
+    "pendidikan seni visual": "PENDIDIKAN SENI VISUAL",
+    "PENDIDIKAN SENI VISUAL": "PENDIDIKAN SENI VISUAL",
+    "asas pembuatan perabot ppki": "ASAS PEMBUATAN PERABOT PPKI",
+    "ASAS PEMBUATAN PERABOT PPKI": "ASAS PEMBUATAN PERABOT PPKI",
+    "mpv kerja paip domestik": "MPV KERJA PAIP DOMESTIK",
+    "MPV KERJA PAIP DOMESTIK": "MPV KERJA PAIP DOMESTIK",
+    "bahasa iban": "BAHASA IBAN",
+    "BAHASA IBAN": "BAHASA IBAN",
+    "كماهيرن ممباچ دان مڠحفظ القرءان(kkq)": "كماهيرن ممباچ دان مڠحفظ القرءان(KKQ)",
+    "كماهيرن ممباچ دان مڠحفظ القرءان(KKQ)": "كماهيرن ممباچ دان مڠحفظ القرءان(KKQ)",
+    "asas jahitan ppki": "ASAS JAHITAN PPKI",
+    "ASAS JAHITAN PPKI": "ASAS JAHITAN PPKI",
+    "pvma": "PVMA",
+    "PVMA": "PVMA",
+    "pnp pembungkusan ppki (low)": "PnP PEMBUNGKUSAN PPKI (LOW)",
+    "PNP PEMBUNGKUSAN PPKI (LOW)": "PnP PEMBUNGKUSAN PPKI (LOW)",
+    "mathematics t": "MATHEMATICS T",
+    "MATHEMATICS T": "MATHEMATICS T",
+    "english (bite)": "ENGLISH (BITE)",
+    "ENGLISH (BITE)": "ENGLISH (BITE)",
+    "fizik": "FIZIK",
+    "FIZIK": "FIZIK",
+    "teknologi dan digital": "TEKNOLOGI DAN DIGITAL",
+    "TEKNOLOGI DAN DIGITAL": "TEKNOLOGI DAN DIGITAL",
+    "bahasa cina 华 文": "BAHASA CINA 华 文",
+    "BAHASA CINA 华 文": "BAHASA CINA 华 文",
+    "rbt": "RBT",
+    "RBT": "RBT",
+    "pendidikan kesihatan": "PENDIDIKAN KESIHATAN",
+    "PENDIDIKAN KESIHATAN": "PENDIDIKAN KESIHATAN",
+    "mpv pembinaan domestik": "MPV PEMBINAAN DOMESTIK",
+    "MPV PEMBINAAN DOMESTIK": "MPV PEMBINAAN DOMESTIK",
+    "ڤنديديقن القرءان دان السنه(pqs)": "ڤنديديقن القرءان دان السنه(PQS)",
+    "ڤنديديقن القرءان دان السنه(PQS)": "ڤنديديقن القرءان دان السنه(PQS)",
+    "literature in english 920": "LITERATURE IN ENGLISH 920",
+    "LITERATURE IN ENGLISH 920": "LITERATURE IN ENGLISH 920",
+    "pendidikan muzik ppki": "PENDIDIKAN MUZIK PPKI",
+    "PENDIDIKAN MUZIK PPKI": "PENDIDIKAN MUZIK PPKI",
+    "asas akuakultur": "ASAS AKUAKULTUR",
+    "ASAS AKUAKULTUR": "ASAS AKUAKULTUR",
+    "pendidikan sahsiah ppki (low)": "PENDIDIKAN SAHSIAH PPKI (LOW)",
+    "PENDIDIKAN SAHSIAH PPKI (LOW)": "PENDIDIKAN SAHSIAH PPKI (LOW)",
+    "sains rumahtangga": "SAINS RUMAHTANGGA",
+    "SAINS RUMAHTANGGA": "SAINS RUMAHTANGGA",
     "muthalaah (stam)": "MUTHALAAH (STAM)",
     "MUTHALAAH (STAM)": "MUTHALAAH (STAM)",
+    "الشريعة اسلامية": "الشريعة اسلامية",
+    "asas masakan ppki": "ASAS MASAKAN PPKI",
+    "ASAS MASAKAN PPKI": "ASAS MASAKAN PPKI",
+    "bahasa jepun": "BAHASA JEPUN",
+    "BAHASA JEPUN": "BAHASA JEPUN",
+    "reka cipta": "REKA CIPTA",
+    "REKA CIPTA": "REKA CIPTA",
+    "pendidikan moral pvma": "PENDIDIKAN MORAL PVMA",
+    "PENDIDIKAN MORAL PVMA": "PENDIDIKAN MORAL PVMA",
+    "tafsir (stam)": "TAFSIR (STAM)",
+    "TAFSIR (STAM)": "TAFSIR (STAM)",
+    "physics 960": "PHYSICS 960",
+    "PHYSICS 960": "PHYSICS 960",
+    "mathematics 954": "MATHEMATICS 954",
+    "MATHEMATICS 954": "MATHEMATICS 954",
+    "perniagaan": "PERNIAGAAN",
+    "PERNIAGAAN": "PERNIAGAAN",
     "seni visual 970": "SENI VISUAL 970",
     "SENI VISUAL 970": "SENI VISUAL 970",
     "mirath (stam)": "MIRATH (STAM)",
     "MIRATH (STAM)": "MIRATH (STAM)",
-    "balaghah (stam)": "BALAGHAH (STAM)",
-    "BALAGHAH (STAM)": "BALAGHAH (STAM)",
-    "bahasa iban": "BAHASA IBAN",
-    "BAHASA IBAN": "BAHASA IBAN",
-    "٢ التجويد": "٢ التجويد",
-    "التفسير وعلومه": "التفسير وعلومه",
-    "english ppki": "ENGLISH PPKI",
-    "ENGLISH PPKI": "ENGLISH PPKI",
-    "lukisan kejuruteraan": "LUKISAN KEJURUTERAAN",
-    "LUKISAN KEJURUTERAAN": "LUKISAN KEJURUTERAAN",
-    "bahasa melayu 910": "BAHASA MELAYU 910",
-    "BAHASA MELAYU 910": "BAHASA MELAYU 910",
-    "asas multimedia ppki": "ASAS MULTIMEDIA PPKI",
-    "ASAS MULTIMEDIA PPKI": "ASAS MULTIMEDIA PPKI",
-    "ڤنديديقن اسلام": "ڤنديديقن اسلام",
-    "الشريعة اسلامية": "الشريعة اسلامية",
-    "mendobi ppki (low)": "MENDOBI PPKI (LOW)",
-    "MENDOBI PPKI (LOW)": "MENDOBI PPKI (LOW)",
-    "insya' (stam)": "INSYA' (STAM)",
-    "INSYA' (STAM)": "INSYA' (STAM)",
-    "english": "ENGLISH",
-    "ENGLISH": "ENGLISH",
-    "fizik dlp": "FIZIK DLP",
-    "FIZIK DLP": "FIZIK DLP",
-    "pendidikan muzik ppki": "PENDIDIKAN MUZIK PPKI",
-    "PENDIDIKAN MUZIK PPKI": "PENDIDIKAN MUZIK PPKI",
-    "تراث اللغة العربية (ulya)": "تراث اللغة العربية (ULYA)",
-    "تراث اللغة العربية (ULYA)": "تراث اللغة العربية (ULYA)",
-    "pengajian kejuruteraan elektrik dan elektronik": "PENGAJIAN KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK",
-    "PENGAJIAN KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK": "PENGAJIAN KEJURUTERAAN ELEKTRIK DAN ELEKTRONIK",
-    "اللغة العربية 913": "اللغة العربية 913",
-    "bahasa melayu ppki": "BAHASA MELAYU PPKI",
-    "BAHASA MELAYU PPKI": "BAHASA MELAYU PPKI",
-    "pengurusan data": "PENGURUSAN DATA",
-    "PENGURUSAN DATA": "PENGURUSAN DATA",
-    "ekonomi 944": "EKONOMI 944",
-    "EKONOMI 944": "EKONOMI 944",
-    "adab dan nusus (stam)": "ADAB DAN NUSUS (STAM)",
-    "ADAB DAN NUSUS (STAM)": "ADAB DAN NUSUS (STAM)",
-    "kesusasteraan inggeris": "KESUSASTERAAN INGGERIS",
-    "KESUSASTERAAN INGGERIS": "KESUSASTERAAN INGGERIS",
-    "المطالعة الأزهرية": "المطالعة الأزهرية",
+    "حفظ القرأن": "حفظ القرأن",
+    "mustholah hadis (stam)": "MUSTHOLAH HADIS (STAM)",
+    "MUSTHOLAH HADIS (STAM)": "MUSTHOLAH HADIS (STAM)",
+    "penyediaan makanan pvma": "PENYEDIAAN MAKANAN PVMA",
+    "PENYEDIAAN MAKANAN PVMA": "PENYEDIAAN MAKANAN PVMA",
+    "kvs pembuatan roti ppki": "KVS PEMBUATAN ROTI PPKI",
+    "KVS PEMBUATAN ROTI PPKI": "KVS PEMBUATAN ROTI PPKI",
+    "mpv produksi reka tanda": "MPV PRODUKSI REKA TANDA",
+    "MPV PRODUKSI REKA TANDA": "MPV PRODUKSI REKA TANDA",
     "mpv tanaman makanan": "MPV TANAMAN MAKANAN",
     "MPV TANAMAN MAKANAN": "MPV TANAMAN MAKANAN",
-    "pendidikan kesihatan ppki": "PENDIDIKAN KESIHATAN PPKI",
-    "PENDIDIKAN KESIHATAN PPKI": "PENDIDIKAN KESIHATAN PPKI",
-    "syariah": "SYARIAH",
-    "SYARIAH": "SYARIAH",
-    "التوحيد والمنطق": "التوحيد والمنطق",
-    "pendidikan seni visual ppki": "PENDIDIKAN SENI VISUAL PPKI",
-    "PENDIDIKAN SENI VISUAL PPKI": "PENDIDIKAN SENI VISUAL PPKI",
-    "matematik mpak": "MATEMATIK MPAK",
-    "MATEMATIK MPAK": "MATEMATIK MPAK",
-    "الفقه (للشهادة الدينية العالية الماليزية)": "الفقه (للشهادة الدينية العالية الماليزية)",
-    "kvs asas jahitan pakaian cocu 1(casual wear)": "KVS ASAS JAHITAN PAKAIAN COCU 1(CASUAL WEAR)",
-    "KVS ASAS JAHITAN PAKAIAN COCU 1(CASUAL WEAR)": "KVS ASAS JAHITAN PAKAIAN COCU 1(CASUAL WEAR)",
+    "البلاغة (الشهادة الدينية العالية الماليزية)": "البلاغة (الشهادة الدينية العالية الماليزية)",
+    "tiada": "TIADA",
+    "TIADA": "TIADA",
+    "menservis peralatan penyejukan dan penyaman udara": "MENSERVIS PERALATAN PENYEJUKAN DAN PENYAMAN UDARA",
+    "MENSERVIS PERALATAN PENYEJUKAN DAN PENYAMAN UDARA": "MENSERVIS PERALATAN PENYEJUKAN DAN PENYAMAN UDARA",
+    "bahasa melayu ppki": "BAHASA MELAYU PPKI",
+    "BAHASA MELAYU PPKI": "BAHASA MELAYU PPKI",
+    "pendidikan moral ppki": "PENDIDIKAN MORAL PPKI",
+    "PENDIDIKAN MORAL PPKI": "PENDIDIKAN MORAL PPKI",
+    "gpm": "GPM",
+    "GPM": "GPM",
     "kvs pembuatan pastri": "KVS PEMBUATAN PASTRI",
     "KVS PEMBUATAN PASTRI": "KVS PEMBUATAN PASTRI",
-    "pendidikan moral mpak": "PENDIDIKAN MORAL MPAK",
-    "PENDIDIKAN MORAL MPAK": "PENDIDIKAN MORAL MPAK",
-    "deutsch": "DEUTSCH",
-    "DEUTSCH": "DEUTSCH",
-    "ekonomi": "EKONOMI",
-    "EKONOMI": "EKONOMI",
+    "usuluddin": "USULUDDIN",
+    "USULUDDIN": "USULUDDIN",
+    "اللغة العربية المعاصرة": "اللغة العربية المعاصرة",
+    "تراث اللغة العربية (ulya)": "تراث اللغة العربية (ULYA)",
+    "تراث اللغة العربية (ULYA)": "تراث اللغة العربية (ULYA)",
+    "hiasan dalaman": "HIASAN DALAMAN",
+    "HIASAN DALAMAN": "HIASAN DALAMAN",
+    "ekonomi 944": "EKONOMI 944",
+    "EKONOMI 944": "EKONOMI 944",
+    "komunikasi ppki (low)": "KOMUNIKASI PPKI (LOW)",
+    "KOMUNIKASI PPKI (LOW)": "KOMUNIKASI PPKI (LOW)",
+    "matematik pima": "MATEMATIK PIMA",
+    "MATEMATIK PIMA": "MATEMATIK PIMA",
     "mpv pemprosesan makanan": "MPV PEMPROSESAN MAKANAN",
     "MPV PEMPROSESAN MAKANAN": "MPV PEMPROSESAN MAKANAN",
-    "pendidikan islam mpak": "PENDIDIKAN ISLAM MPAK",
-    "PENDIDIKAN ISLAM MPAK": "PENDIDIKAN ISLAM MPAK",
-    "sains rumahtangga": "SAINS RUMAHTANGGA",
-    "SAINS RUMAHTANGGA": "SAINS RUMAHTANGGA",
-    "bahasa jepun": "BAHASA JEPUN",
-    "BAHASA JEPUN": "BAHASA JEPUN",
-    "pssas ppki": "PSSAS PPKI",
-    "PSSAS PPKI": "PSSAS PPKI",
-    "bahasa cina komunikasi": "BAHASA CINA KOMUNIKASI",
-    "BAHASA CINA KOMUNIKASI": "BAHASA CINA KOMUNIKASI",
+    "kesusasteraan tamil": "KESUSASTERAAN TAMIL",
+    "KESUSASTERAAN TAMIL": "KESUSASTERAAN TAMIL",
+    "pertanian": "PERTANIAN",
+    "PERTANIAN": "PERTANIAN",
+    "العروض والقافية": "العروض والقافية",
+    "asas refleksologi ppki": "ASAS REFLEKSOLOGI PPKI",
+    "ASAS REFLEKSOLOGI PPKI": "ASAS REFLEKSOLOGI PPKI",
+    "chemistry dlp": "CHEMISTRY DLP",
+    "CHEMISTRY DLP": "CHEMISTRY DLP",
+    "bahasa perancis": "BAHASA PERANCIS",
+    "BAHASA PERANCIS": "BAHASA PERANCIS",
+    "pendidikan moral mpak": "PENDIDIKAN MORAL MPAK",
+    "PENDIDIKAN MORAL MPAK": "PENDIDIKAN MORAL MPAK",
+    "ask": "ASK",
+    "ASK": "ASK",
+    "matematik mpak": "MATEMATIK MPAK",
+    "MATEMATIK MPAK": "MATEMATIK MPAK",
+    "mathematics m": "MATHEMATICS M",
+    "MATHEMATICS M": "MATHEMATICS M",
+    "pengajian kejuruteraan mekanikal": "PENGAJIAN KEJURUTERAAN MEKANIKAL",
+    "PENGAJIAN KEJURUTERAAN MEKANIKAL": "PENGAJIAN KEJURUTERAAN MEKANIKAL",
+    "bahasa kadazan": "BAHASA KADAZAN",
+    "BAHASA KADAZAN": "BAHASA KADAZAN",
+    "kesusasteraan melayu komunikatif": "KESUSASTERAAN MELAYU KOMUNIKATIF",
+    "KESUSASTERAAN MELAYU KOMUNIKATIF": "KESUSASTERAAN MELAYU KOMUNIKATIF",
+    "mpv pendawaian domestik": "MPV PENDAWAIAN DOMESTIK",
+    "MPV PENDAWAIAN DOMESTIK": "MPV PENDAWAIAN DOMESTIK",
+    "التفسير وعلومه": "التفسير وعلومه",
+    "kvs asas urutan (refleksologi tangan)": "KVS ASAS URUTAN (REFLEKSOLOGI TANGAN)",
+    "KVS ASAS URUTAN (REFLEKSOLOGI TANGAN)": "KVS ASAS URUTAN (REFLEKSOLOGI TANGAN)",
     "penyediaan dan pembuatan makanan": "PENYEDIAAN DAN PEMBUATAN MAKANAN",
     "PENYEDIAAN DAN PEMBUATAN MAKANAN": "PENYEDIAAN DAN PEMBUATAN MAKANAN",
+    "mendobi ppki (low)": "MENDOBI PPKI (LOW)",
+    "MENDOBI PPKI (LOW)": "MENDOBI PPKI (LOW)",
+    "ڤنديديقن اسلام": "ڤنديديقن اسلام",
+    "hifz al-quran (stam)": "HIFZ AL-QURAN (STAM)",
+    "HIFZ AL-QURAN (STAM)": "HIFZ AL-QURAN (STAM)",
+    "hadis (stam)": "HADIS (STAM)",
+    "HADIS (STAM)": "HADIS (STAM)",
+    "geografi 942": "GEOGRAFI 942",
+    "GEOGRAFI 942": "GEOGRAFI 942",
+    "nahu (stam)": "NAHU (STAM)",
+    "NAHU (STAM)": "NAHU (STAM)",
+    "sains sukan 966": "SAINS SUKAN 966",
+    "SAINS SUKAN 966": "SAINS SUKAN 966",
     "bm": "BAHASA MELAYU",
     "bahasa inggeris": "ENGLISH",
     "bi": "ENGLISH",
@@ -465,10 +469,10 @@
     "sej": "SEJARAH",
     "geo": "GEOGRAFI",
     "psv": "PENDIDIKAN SENI VISUAL",
-    "pendidikan jasmani dan pendidikan kesihatan": "PENDIDIKAN JASMANI",
     "pjpk": "PENDIDIKAN JASMANI",
     "pj": "PENDIDIKAN JASMANI",
     "pk": "PENDIDIKAN KESIHATAN",
+    "teknologi & digital": "TEKNOLOGI DAN DIGITAL",
     "akaun": "PRINSIP PERAKAUNAN",
     "physics": "FIZIK",
     "chemistry": "KIMIA",
@@ -3465,222 +3469,6 @@
         "PERALIHAN"
       ],
       "data": {
-        "1": {
-          "temas": [
-            "NOVEL",
-            "KOMSAS : Puisi Tradisional",
-            "KOMSAS : Puisi Moden",
-            "KOMSAS : Prosa Tradisional",
-            "KOMSAS : Cerpen",
-            "KOMSAS : Drama",
-            "TEMA 9 : EKONOMI DAN PENGURUSN KEWANGAN",
-            "TEMA 10: PELANCONGAN",
-            "TEMA 11 : SEJARAH DAN WARISAN",
-            "TEMA 12 : SUKAN DAN REKREASI",
-            "TEMA 1 : AMALAN GAYA HIDUP SIHAT",
-            "TEMA 2 : BERINGAT SUPAYA SELAMAT",
-            "TEMA 3 : CAHAYA PERPADUAN",
-            "TEMA 4 : SENI BERSENDIKAN BUDAYA",
-            "TEMA 5 : JATI DIRI DAN KEWARGANEGARAAN",
-            "TEMA 6 : SAINS, TEKNOLOGI DAN INOVASI",
-            "TEMA 7 : TEKNOLOGI AMALAN HIJAU",
-            "TEMA 8 : SEKTOR PERTANIAN PESAT MEMBANGUN",
-            "TEMA 13 : PENGANTARABANGSAAN INDUSTRI NEGARA",
-            "TEMA 14 : WADAH ILMU",
-            "TEMA 15 : BAHASA DAN KESUSASTERAAN",
-            "TEMA 16 : KERJAYA",
-            "TEMA 17 : INTEGRITI",
-            "TEMA 18 PENTADBIRAN DAN POLITIK"
-          ],
-          "tajuks": [
-            "(PKJR) 1. Penggunaan Jalan Raya",
-            "(PKJR) 2. Faktor Manusia dalam Perlanggaran",
-            "(PKJR) 3. Alat Perlindungan",
-            "(PKJR) 4. Pejalan Kaki",
-            "(PKJR) 5. Penunggang Basikal dan Motosikal",
-            "(PKJR) 6. Pemandu dan Penumpang",
-            "Aspek Seni Bahasa / Aspek Tatabahasa",
-            "FORMULA TERMODINAMIK",
-            "Pelari Muda",
-            "Destinasi Impian",
-            "Sejambak Bakti",
-            "Pantun Dua kerat",
-            "Syair - PohonBuluh",
-            "Sajak - Kita Umpama Sehelai Daun",
-            "Sajak - Kuingin Berterima Kasih",
-            "Sajak - Aku",
-            "Sajak - Kunci Bahasa",
-            "Asal Padi",
-            "Oren",
-            "Hadiah",
-            "Kuih Bakul Limau Mandarin",
-            "Membaca",
-            "UNIT 18 : Urus Tadbir Kewangan",
-            "UNIT 19 : Pesona Malaysia",
-            "UNIT 20 : Indahnya Bumi Bertuah",
-            "UNIT 21 : Sejarah Mengejar Erti Kehidupan",
-            "UNIT 22 : Seni Warisan Anak Bangsa",
-            "UNIT 23 : Jasmani Cergas",
-            "UNIT 24 : Cergas Aktif",
-            "Mendengar dan Bertutur",
-            "UNIT 1 : Sihat Membawa Kejayaan",
-            "UNIT 2 : Amalan Kesejahteraan Hidup",
-            "UNIT 3 : Sayangi Nyawa Anda",
-            "UNIT 4 : Keselamatan di Mana-mana",
-            "UNIT 5 : Serasi Bersama",
-            "UNIT 6 : Perpaduan",
-            "UNIT 7 : Citra Bangsa",
-            "UNIT 8 : Tautan Seni Subur Harmoni",
-            "UNIT 9 : Rakyat Berjasa Negara Terbilang",
-            "UNIT 10 : Jasamu Pemimpin",
-            "UNIT 11 : Sinar Masa Depan",
-            "UNIT 12 : Sains Merentas Kehidupan",
-            "UNIT 13 : Lestarikan Kehijauan Bumi",
-            "UNIT 14 : Selamatkan Bumi Kita",
-            "UNIT 15 : Pertanian Satu Perniagaan",
-            "UNIT 16 : Dunia Baru Tani",
-            "UNIT 17 : Pengurusan Kewangan Berhemat",
-            "Menulis",
-            "UNIT 25 : Malaysia Hab Industri Makanan",
-            "UNIT 26 : Usahawan Berwibawa",
-            "UNIT 27 : Menuju Puncak Jaya",
-            "UNIT 28 : Pendidikan Bestari Negara Lestari",
-            "UNIT 29 : Bahasa Disulam Sastera Dianyam",
-            "UNIT 30 : Merekayasa Bahasa",
-            "UNIT 31 : Kerjaya Impian",
-            "UNIT 32 : Rentak Kejayaan",
-            "UNIT 33 : Sempurnakan Diri",
-            "UNIT 34 : Tonggak Sejahtera",
-            "UNIT 35 : Dataran Merdeka",
-            "UNIT 36 : Nilai Demokrasi"
-          ],
-          "tema_to_tajuk": {
-            "NOVEL": [
-              "Aspek Seni Bahasa / Aspek Tatabahasa",
-              "FORMULA TERMODINAMIK",
-              "Pelari Muda",
-              "Destinasi Impian",
-              "Sejambak Bakti"
-            ],
-            "KOMSAS : Puisi Tradisional": [
-              "Aspek Seni Bahasa / Aspek Tatabahasa",
-              "Pantun Dua kerat",
-              "Syair - PohonBuluh"
-            ],
-            "KOMSAS : Puisi Moden": [
-              "Aspek Seni Bahasa / Aspek Tatabahasa",
-              "Sajak - Kita Umpama Sehelai Daun",
-              "Sajak - Kuingin Berterima Kasih",
-              "Sajak - Aku",
-              "Sajak - Kunci Bahasa"
-            ],
-            "KOMSAS : Prosa Tradisional": [
-              "Aspek Seni Bahasa / Aspek Tatabahasa",
-              "Asal Padi"
-            ],
-            "KOMSAS : Cerpen": [
-              "Aspek Seni Bahasa / Aspek Tatabahasa",
-              "Oren",
-              "Hadiah",
-              "Kuih Bakul Limau Mandarin"
-            ],
-            "KOMSAS : Drama": [
-              "Aspek Seni Bahasa / Aspek Tatabahasa",
-              "Hadiah"
-            ],
-            "TEMA 9 : EKONOMI DAN PENGURUSN KEWANGAN": [
-              "Membaca",
-              "UNIT 18 : Urus Tadbir Kewangan",
-              "Mendengar dan Bertutur",
-              "UNIT 17 : Pengurusan Kewangan Berhemat"
-            ],
-            "TEMA 10: PELANCONGAN": [
-              "Membaca",
-              "UNIT 19 : Pesona Malaysia",
-              "UNIT 20 : Indahnya Bumi Bertuah"
-            ],
-            "TEMA 11 : SEJARAH DAN WARISAN": [
-              "Membaca",
-              "UNIT 21 : Sejarah Mengejar Erti Kehidupan",
-              "UNIT 22 : Seni Warisan Anak Bangsa"
-            ],
-            "TEMA 12 : SUKAN DAN REKREASI": [
-              "Membaca",
-              "UNIT 23 : Jasmani Cergas",
-              "UNIT 24 : Cergas Aktif"
-            ],
-            "TEMA 1 : AMALAN GAYA HIDUP SIHAT": [
-              "Mendengar dan Bertutur",
-              "UNIT 1 : Sihat Membawa Kejayaan",
-              "UNIT 2 : Amalan Kesejahteraan Hidup"
-            ],
-            "TEMA 2 : BERINGAT SUPAYA SELAMAT": [
-              "Mendengar dan Bertutur",
-              "UNIT 3 : Sayangi Nyawa Anda",
-              "UNIT 4 : Keselamatan di Mana-mana"
-            ],
-            "TEMA 3 : CAHAYA PERPADUAN": [
-              "Mendengar dan Bertutur",
-              "UNIT 5 : Serasi Bersama",
-              "UNIT 6 : Perpaduan"
-            ],
-            "TEMA 4 : SENI BERSENDIKAN BUDAYA": [
-              "Mendengar dan Bertutur",
-              "UNIT 7 : Citra Bangsa",
-              "UNIT 8 : Tautan Seni Subur Harmoni"
-            ],
-            "TEMA 5 : JATI DIRI DAN KEWARGANEGARAAN": [
-              "Mendengar dan Bertutur",
-              "UNIT 9 : Rakyat Berjasa Negara Terbilang",
-              "UNIT 10 : Jasamu Pemimpin"
-            ],
-            "TEMA 6 : SAINS, TEKNOLOGI DAN INOVASI": [
-              "Mendengar dan Bertutur",
-              "UNIT 11 : Sinar Masa Depan",
-              "UNIT 12 : Sains Merentas Kehidupan"
-            ],
-            "TEMA 7 : TEKNOLOGI AMALAN HIJAU": [
-              "Mendengar dan Bertutur",
-              "UNIT 13 : Lestarikan Kehijauan Bumi",
-              "UNIT 14 : Selamatkan Bumi Kita"
-            ],
-            "TEMA 8 : SEKTOR PERTANIAN PESAT MEMBANGUN": [
-              "Mendengar dan Bertutur",
-              "UNIT 15 : Pertanian Satu Perniagaan",
-              "UNIT 16 : Dunia Baru Tani"
-            ],
-            "TEMA 13 : PENGANTARABANGSAAN INDUSTRI NEGARA": [
-              "Menulis",
-              "UNIT 25 : Malaysia Hab Industri Makanan",
-              "UNIT 26 : Usahawan Berwibawa"
-            ],
-            "TEMA 14 : WADAH ILMU": [
-              "Menulis",
-              "UNIT 27 : Menuju Puncak Jaya",
-              "UNIT 28 : Pendidikan Bestari Negara Lestari"
-            ],
-            "TEMA 15 : BAHASA DAN KESUSASTERAAN": [
-              "Menulis",
-              "UNIT 29 : Bahasa Disulam Sastera Dianyam",
-              "UNIT 30 : Merekayasa Bahasa"
-            ],
-            "TEMA 16 : KERJAYA": [
-              "Menulis",
-              "UNIT 31 : Kerjaya Impian",
-              "UNIT 32 : Rentak Kejayaan"
-            ],
-            "TEMA 17 : INTEGRITI": [
-              "Menulis",
-              "UNIT 33 : Sempurnakan Diri",
-              "UNIT 34 : Tonggak Sejahtera"
-            ],
-            "TEMA 18 PENTADBIRAN DAN POLITIK": [
-              "Menulis",
-              "UNIT 35 : Dataran Merdeka",
-              "UNIT 36 : Nilai Demokrasi"
-            ]
-          }
-        },
         "2": {
           "temas": [
             "KOMSAS : Puisi Tradisional",
@@ -5236,6 +5024,34 @@
               "UNIT 3: CINTAI KEBERSIHAN - Negeri indah permai"
             ]
           }
+        },
+        "1": {
+          "temas": [
+            "1.0 MENDENGAR",
+            "2.0 BERTUTUR",
+            "3.0 MEMBACA",
+            "4.0 MENULIS"
+          ],
+          "tajuks": [
+            "1.0 MENDENGAR",
+            "2.0 BERTUTUR",
+            "3.0 MEMBACA",
+            "4.0 MENULIS"
+          ],
+          "tema_to_tajuk": {
+            "1.0 MENDENGAR": [
+              "1.0 MENDENGAR"
+            ],
+            "2.0 BERTUTUR": [
+              "2.0 BERTUTUR"
+            ],
+            "3.0 MEMBACA": [
+              "3.0 MEMBACA"
+            ],
+            "4.0 MENULIS": [
+              "4.0 MENULIS"
+            ]
+          }
         }
       }
     },
@@ -6277,52 +6093,6 @@
         "PERALIHAN/REMOVE"
       ],
       "data": {
-        "1": {
-          "temas": [
-            "People and Culture",
-            "Health and Environment",
-            "Science and Technology",
-            "Consumerism and Financial Awareness"
-          ],
-          "tajuks": [
-            "Language Awareness",
-            "1.0 Listening",
-            "1. What Do You Like?",
-            "2. Fact or Fiction?",
-            "3. Wild Weather",
-            "4. Life on Earth",
-            "5. Let's Experiment",
-            "[teacher to select]",
-            "2.0 Speaking",
-            "3.0 Reading",
-            "4.0 Writing",
-            "5.0 Literature in Action"
-          ],
-          "tema_to_tajuk": {
-            "People and Culture": [
-              "1.0 Listening",
-              "1. What Do You Like?",
-              "2. Fact or Fiction?",
-              "[teacher to select]"
-            ],
-            "Health and Environment": [
-              "1.0 Listening",
-              "3. Wild Weather",
-              "4. Life on Earth",
-              "[teacher to select]"
-            ],
-            "Science and Technology": [
-              "1.0 Listening",
-              "5. Let's Experiment",
-              "2.0 Speaking",
-              "[teacher to select]"
-            ],
-            "Consumerism and Financial Awareness": [
-              "2.0 Speaking",
-              "[teacher to select]"
-            ]
-          }
-        },
         "2": {
           "temas": [
             "Consumerism and Financial Awareness",
@@ -6638,6 +6408,39 @@
               "Topic 12: Going Cashless"
             ]
           }
+        },
+        "1": {
+          "temas": [
+            "1.0 LISTENING",
+            "2.0 SPEAKING",
+            "3.0 READING",
+            "4.0 WRITING",
+            "LITERATURE IN ACTION"
+          ],
+          "tajuks": [
+            "1.0 LISTENING",
+            "2.0 SPEAKING",
+            "3.0 READING",
+            "4.0 WRITING",
+            "LITERATURE IN ACTION"
+          ],
+          "tema_to_tajuk": {
+            "1.0 LISTENING": [
+              "1.0 LISTENING"
+            ],
+            "2.0 SPEAKING": [
+              "2.0 SPEAKING"
+            ],
+            "3.0 READING": [
+              "3.0 READING"
+            ],
+            "4.0 WRITING": [
+              "4.0 WRITING"
+            ],
+            "LITERATURE IN ACTION": [
+              "LITERATURE IN ACTION"
+            ]
+          }
         }
       }
     },
@@ -6927,39 +6730,6 @@
         "5"
       ],
       "data": {
-        "1": {
-          "temas": [
-            "1.0 KEMAHIRAN GEOGRAFI",
-            "2.0 GEOGRAFI FIZIKAL",
-            "3.0 GEOGRAFI MANUSIA",
-            "4.0 GEOGRAFI KAWASAN",
-            "5.0 ISU DAN PENGURUSAN ALAM SEKITAR"
-          ],
-          "tajuks": [
-            "KEMAHIRAN GEOGRAFI",
-            "BENTUK MUKA BUMI DAN SALIRAN",
-            "PENDUDUK DAN PETEMPATAN",
-            "ASIA TENGGARA",
-            "ISU DAN PENGURUSAN ALAM SEKITAR"
-          ],
-          "tema_to_tajuk": {
-            "1.0 KEMAHIRAN GEOGRAFI": [
-              "KEMAHIRAN GEOGRAFI"
-            ],
-            "2.0 GEOGRAFI FIZIKAL": [
-              "BENTUK MUKA BUMI DAN SALIRAN"
-            ],
-            "3.0 GEOGRAFI MANUSIA": [
-              "PENDUDUK DAN PETEMPATAN"
-            ],
-            "4.0 GEOGRAFI KAWASAN": [
-              "ASIA TENGGARA"
-            ],
-            "5.0 ISU DAN PENGURUSAN ALAM SEKITAR": [
-              "ISU DAN PENGURUSAN ALAM SEKITAR"
-            ]
-          }
-        },
         "2": {
           "temas": [
             "1.0 KEMAHIRAN GEOGRAFI",
@@ -7093,6 +6863,47 @@
             ],
             "GEOGRAFI MANUSIA": [
               "3.0 SUMBER TENAGA DAN KEGIATAN EKONOMI"
+            ]
+          }
+        },
+        "1": {
+          "temas": [
+            "1.0 KEMAHIRAN GEOGRAFI",
+            "2.0 GEOGRAFI FIZIKAL",
+            "3.0 GEOGRAFI MANUSIA"
+          ],
+          "tajuks": [
+            "1.1 Arah",
+            "1.2 Kedudukan",
+            "1.3 Peta Lakar",
+            "1.4 Lakaran Peta Malaysia",
+            "1.5 Jadual dan Graf",
+            "2.1 Bumi",
+            "2.2 Pergerakan Plat Bumi",
+            "2.3 Benua, Lautan, Laut dan Selat",
+            "2.4 Kepelbagaian Bentuk Muka Bumi",
+            "3.1 Penduduk",
+            "3.2 Pertumbuhan Penduduk",
+            "3.3 Petempatan"
+          ],
+          "tema_to_tajuk": {
+            "1.0 KEMAHIRAN GEOGRAFI": [
+              "1.1 Arah",
+              "1.2 Kedudukan",
+              "1.3 Peta Lakar",
+              "1.4 Lakaran Peta Malaysia",
+              "1.5 Jadual dan Graf"
+            ],
+            "2.0 GEOGRAFI FIZIKAL": [
+              "2.1 Bumi",
+              "2.2 Pergerakan Plat Bumi",
+              "2.3 Benua, Lautan, Laut dan Selat",
+              "2.4 Kepelbagaian Bentuk Muka Bumi"
+            ],
+            "3.0 GEOGRAFI MANUSIA": [
+              "3.1 Penduduk",
+              "3.2 Pertumbuhan Penduduk",
+              "3.3 Petempatan"
             ]
           }
         }
@@ -9010,55 +8821,6 @@
         "5"
       ],
       "data": {
-        "1": {
-          "temas": [
-            "NOMBOR DAN OPERASI",
-            "SUKATAN DAN GEOMETRI",
-            "MATEMATIK DISKRET",
-            "STATISTIK DAN KEBARANGKALIAN",
-            "PERKAITAN DAN ALGEBRA"
-          ],
-          "tajuks": [
-            "BAB 1 NOMBOR NISBAH",
-            "BAB 10 PERIMETER DAN LUAS",
-            "BAB 11 PENGENALAN SET",
-            "BAB 12 PENGENDALIAN DATA",
-            "BAB 13 TEOREM PYTHAGORAS",
-            "BAB 2 FAKTOR DAN GANDAAN",
-            "BAB 3 KUASA DUA PUNCA KUASA DUA KUASA TIGA DAN PUNCA KUASA TIGA",
-            "BAB 4 NISBAH KADAR DAN KADARAN",
-            "BAB 5 UNGKAPAN ALGEBRA",
-            "BAB 6 PERSAMAAN LINEAR",
-            "BAB 7 KETAKSAMAAN LINEAR",
-            "BAB 8 GARIS DAN SUDUT",
-            "BAB 9 POLIGON ASAS"
-          ],
-          "tema_to_tajuk": {
-            "NOMBOR DAN OPERASI": [
-              "BAB 1 NOMBOR NISBAH",
-              "BAB 2 FAKTOR DAN GANDAAN",
-              "BAB 3 KUASA DUA PUNCA KUASA DUA KUASA TIGA DAN PUNCA KUASA TIGA"
-            ],
-            "SUKATAN DAN GEOMETRI": [
-              "BAB 10 PERIMETER DAN LUAS",
-              "BAB 13 TEOREM PYTHAGORAS",
-              "BAB 8 GARIS DAN SUDUT",
-              "BAB 9 POLIGON ASAS"
-            ],
-            "MATEMATIK DISKRET": [
-              "BAB 11 PENGENALAN SET"
-            ],
-            "STATISTIK DAN KEBARANGKALIAN": [
-              "BAB 12 PENGENDALIAN DATA"
-            ],
-            "PERKAITAN DAN ALGEBRA": [
-              "BAB 4 NISBAH KADAR DAN KADARAN",
-              "BAB 5 UNGKAPAN ALGEBRA",
-              "BAB 6 PERSAMAAN LINEAR",
-              "BAB 7 KETAKSAMAAN LINEAR"
-            ]
-          }
-        },
         "2": {
           "temas": [
             "NOMBOR DAN OPERASI",
@@ -9213,6 +8975,42 @@
             ],
             "STATISTIK DAN KEBARANGKALIAN": [
               "7.0 SUKATAN SERAKAN DATA TERKUMPUL"
+            ]
+          }
+        },
+        "1": {
+          "temas": [
+            "NOMBOR DAN OPERASI",
+            "PERKAITAN DAN ALGEBRA",
+            "SUKATAN DAN GEOMETRI",
+            "STATISTIK DAN KEBARANGKALIAN"
+          ],
+          "tajuks": [
+            "1.0 NOMBOR NYATA",
+            "2.0 FAKTOR DAN GANDAAN",
+            "3.0 NISBAH, KADAR DAN PERKADARAN",
+            "4.0 UNGKAPAN ALGEBRA",
+            "5.0 PERSAMAAN DAN KETAKSAMAAN LINEAR DALAM SATU PEMBOLEH UBAH",
+            "6.0 GARIS DAN SUDUT",
+            "7.0 SEGI TIGA DAN SISI EMPAT",
+            "8.0 PENGENDALIAN DATA"
+          ],
+          "tema_to_tajuk": {
+            "NOMBOR DAN OPERASI": [
+              "1.0 NOMBOR NYATA",
+              "2.0 FAKTOR DAN GANDAAN"
+            ],
+            "PERKAITAN DAN ALGEBRA": [
+              "3.0 NISBAH, KADAR DAN PERKADARAN",
+              "4.0 UNGKAPAN ALGEBRA",
+              "5.0 PERSAMAAN DAN KETAKSAMAAN LINEAR DALAM SATU PEMBOLEH UBAH"
+            ],
+            "SUKATAN DAN GEOMETRI": [
+              "6.0 GARIS DAN SUDUT",
+              "7.0 SEGI TIGA DAN SISI EMPAT"
+            ],
+            "STATISTIK DAN KEBARANGKALIAN": [
+              "8.0 PENGENDALIAN DATA"
             ]
           }
         }
@@ -11501,146 +11299,6 @@
         "PERALIHAN"
       ],
       "data": {
-        "1": {
-          "temas": [
-            "GIMNASTIK ASAS",
-            "PERGERAKAN BERIRAMA",
-            "KATEGORI SERANGAN : BOLA SEPAK",
-            "KATEGORI SERANGAN : BOLA JARING",
-            "KATEGORI JARING : BOLA TAMPAR",
-            "KATEGORI JARING : BADMINTON",
-            "OLAHRAGA ASAS",
-            "REKREASI DAN KESENGGANGAN",
-            "KOMPONEN KECERGASAN",
-            "KOMPONEN KECERGASAN BERASASKAN KESIHATAN"
-          ],
-          "tajuks": [
-            "Dinamika Kumpulan",
-            "Etika dalam Sukan",
-            "Interaksi Sosial",
-            "Kemahiran Asas Badminton",
-            "Kemahiran Asas Bola Jaring",
-            "Kemahiran Asas Bola Sepak",
-            "Kemahiran Asas Bola Tampar",
-            "Kemahiran Lantunan dan Layangan",
-            "Kemahiran Olahraga Asas",
-            "Kemahiran Rekreasi dan Kesenggangan",
-            "Komposisi badan",
-            "Pengetahuan Dalam Aktiviti Rekreasi dan Kesenggangan",
-            "Pengetahuan Konsep Pergerakan Dalam Pergerakan Berirama",
-            "Pengetahuan Konsep Pergerakan dan Prinsip Mekanik Dalam Gimnastik Asas",
-            "Pengetahuan Konsep Pergerakan dan Prinsip Mekanik Dalam Kemahiran Asas Badminton",
-            "Pengetahuan Konsep Pergerakan dan Prinsip Mekanik Dalam Kemahiran Asas Bola Jaring",
-            "Pengetahuan Konsep Pergerakan dan Prinsip Mekanik Dalam Kemahiran Asas Bola Sepak",
-            "Pengetahuan Konsep Pergerakan dan Prinsip Mekanik Dalam Kemahiran Asas Bola Tampar",
-            "Pengetahuan Konsep Pergerakan dan Prinsip Mekanik Dalam Kemahiran Olahraga Asas",
-            "Pengetahuan Konsep, Prinsip, dan Strategi Dalam Daya Tahan dan Kekuatan Otot",
-            "Pengetahuan Konsep, Prinsip, dan Strategi Dalam Kapasiti Aerobik",
-            "Pengetahuan Konsep, Prinsip, dan Strategi Dalam Kecergasan Fizikal",
-            "Pengetahuan Konsep, Prinsip, dan Strategi Dalam Kelenturan",
-            "Pengetahuan Konsep, Prinsip, dan Strategi Dalam Komposisi Badan",
-            "Pengurusan dan Keselamatan",
-            "Pentaksiran Kecergasan Fizikal",
-            "Pergerakan Berirama",
-            "Senaman Daya Tahan dan Kekuatan Otot",
-            "Senaman Kapasiti Aerobik",
-            "Senaman Kelenturan",
-            "Tanggungjawab Kendiri"
-          ],
-          "tema_to_tajuk": {
-            "GIMNASTIK ASAS": [
-              "Dinamika Kumpulan",
-              "Etika dalam Sukan",
-              "Interaksi Sosial",
-              "Kemahiran Lantunan dan Layangan",
-              "Pengetahuan Konsep Pergerakan dan Prinsip Mekanik Dalam Gimnastik Asas",
-              "Pengurusan dan Keselamatan",
-              "Tanggungjawab Kendiri"
-            ],
-            "PERGERAKAN BERIRAMA": [
-              "Dinamika Kumpulan",
-              "Etika dalam Sukan",
-              "Interaksi Sosial",
-              "Pengetahuan Konsep Pergerakan Dalam Pergerakan Berirama",
-              "Pengurusan dan Keselamatan",
-              "Pergerakan Berirama",
-              "Tanggungjawab Kendiri"
-            ],
-            "KATEGORI SERANGAN : BOLA SEPAK": [
-              "Dinamika Kumpulan",
-              "Etika dalam Sukan",
-              "Interaksi Sosial",
-              "Kemahiran Asas Bola Sepak",
-              "Pengetahuan Konsep Pergerakan dan Prinsip Mekanik Dalam Kemahiran Asas Bola Sepak",
-              "Pengurusan dan Keselamatan",
-              "Tanggungjawab Kendiri"
-            ],
-            "KATEGORI SERANGAN : BOLA JARING": [
-              "Dinamika Kumpulan",
-              "Etika dalam Sukan",
-              "Interaksi Sosial",
-              "Kemahiran Asas Bola Jaring",
-              "Pengetahuan Konsep Pergerakan dan Prinsip Mekanik Dalam Kemahiran Asas Bola Jaring",
-              "Pengurusan dan Keselamatan",
-              "Tanggungjawab Kendiri"
-            ],
-            "KATEGORI JARING : BOLA TAMPAR": [
-              "Dinamika Kumpulan",
-              "Etika dalam Sukan",
-              "Interaksi Sosial",
-              "Kemahiran Asas Bola Tampar",
-              "Pengetahuan Konsep Pergerakan dan Prinsip Mekanik Dalam Kemahiran Asas Bola Tampar",
-              "Pengurusan dan Keselamatan",
-              "Tanggungjawab Kendiri"
-            ],
-            "KATEGORI JARING : BADMINTON": [
-              "Dinamika Kumpulan",
-              "Etika dalam Sukan",
-              "Interaksi Sosial",
-              "Kemahiran Asas Badminton",
-              "Pengetahuan Konsep Pergerakan dan Prinsip Mekanik Dalam Kemahiran Asas Badminton",
-              "Pengurusan dan Keselamatan",
-              "Tanggungjawab Kendiri"
-            ],
-            "OLAHRAGA ASAS": [
-              "Dinamika Kumpulan",
-              "Etika dalam Sukan",
-              "Interaksi Sosial",
-              "Kemahiran Olahraga Asas",
-              "Pengetahuan Konsep Pergerakan dan Prinsip Mekanik Dalam Kemahiran Olahraga Asas",
-              "Pengurusan dan Keselamatan",
-              "Tanggungjawab Kendiri"
-            ],
-            "REKREASI DAN KESENGGANGAN": [
-              "Dinamika Kumpulan",
-              "Etika dalam Sukan",
-              "Interaksi Sosial",
-              "Kemahiran Rekreasi dan Kesenggangan",
-              "Pengetahuan Dalam Aktiviti Rekreasi dan Kesenggangan",
-              "Pengurusan dan Keselamatan",
-              "Tanggungjawab Kendiri"
-            ],
-            "KOMPONEN KECERGASAN": [
-              "Dinamika Kumpulan",
-              "Etika dalam Sukan",
-              "Interaksi Sosial",
-              "Pengetahuan Konsep, Prinsip, dan Strategi Dalam Daya Tahan dan Kekuatan Otot",
-              "Pengetahuan Konsep, Prinsip, dan Strategi Dalam Kapasiti Aerobik",
-              "Pengetahuan Konsep, Prinsip, dan Strategi Dalam Kecergasan Fizikal",
-              "Pengetahuan Konsep, Prinsip, dan Strategi Dalam Kelenturan",
-              "Pengetahuan Konsep, Prinsip, dan Strategi Dalam Komposisi Badan",
-              "Pengurusan dan Keselamatan",
-              "Tanggungjawab Kendiri"
-            ],
-            "KOMPONEN KECERGASAN BERASASKAN KESIHATAN": [
-              "Komposisi badan",
-              "Pentaksiran Kecergasan Fizikal",
-              "Senaman Daya Tahan dan Kekuatan Otot",
-              "Senaman Kapasiti Aerobik",
-              "Senaman Kelenturan"
-            ]
-          }
-        },
         "2": {
           "temas": [
             "PERGERAKAN BERIRAMA",
@@ -12139,6 +11797,11 @@
             "ASPEK 5.0: KESUKANAN (DOMAIN AFEKTIF)"
           ],
           "tema_to_tajuk": {}
+        },
+        "1": {
+          "temas": [],
+          "tajuks": [],
+          "tema_to_tajuk": {}
         }
       }
     },
@@ -12465,7 +12128,6 @@
     },
     "PENDIDIKAN KESIHATAN": {
       "forms": [
-        "1",
         "2",
         "3",
         "4",
@@ -12473,43 +12135,6 @@
         "PERALIHAN"
       ],
       "data": {
-        "1": {
-          "temas": [
-            "REPRODUKTIF DAN SOSIAL (PEERS)",
-            "PERTOLONGAN CEMAS",
-            "PEMAKANAN"
-          ],
-          "tajuks": [
-            "1.0 KESIHATAN DIRI DAN REPRODUKTIF",
-            "10.0 PERTOLONGAN CEMAS",
-            "2.0 KESIHATAN DIRI DAN REPRODUKTIF",
-            "3.0 PENYALAHGUNAAN BAHAN",
-            "4.0 PENGURUSAN MENTAL DAN EMOSI",
-            "5.0 KEKELUARGAAN",
-            "6.0 PERHUBUNGAN",
-            "7.0 PENYAKIT",
-            "8.0 KESELAMATAN",
-            "9.0 PEMAKANAN"
-          ],
-          "tema_to_tajuk": {
-            "REPRODUKTIF DAN SOSIAL (PEERS)": [
-              "1.0 KESIHATAN DIRI DAN REPRODUKTIF",
-              "2.0 KESIHATAN DIRI DAN REPRODUKTIF",
-              "3.0 PENYALAHGUNAAN BAHAN",
-              "4.0 PENGURUSAN MENTAL DAN EMOSI",
-              "5.0 KEKELUARGAAN",
-              "6.0 PERHUBUNGAN",
-              "7.0 PENYAKIT",
-              "8.0 KESELAMATAN"
-            ],
-            "PERTOLONGAN CEMAS": [
-              "10.0 PERTOLONGAN CEMAS"
-            ],
-            "PEMAKANAN": [
-              "9.0 PEMAKANAN"
-            ]
-          }
-        },
         "2": {
           "temas": [
             "REPRODUKTIF DAN SOSIAL (PEERS)",
@@ -13444,57 +13069,6 @@
         "PERALIHAN"
       ],
       "data": {
-        "1": {
-          "temas": [
-            "Sejarah dan Apresiasi Seni Visual",
-            "Bahasa Seni Visual",
-            "Pemikiran Seni Visual"
-          ],
-          "tajuks": [
-            "Perkembangan Seni Visual di Malaysia",
-            "Garisan",
-            "Rupa",
-            "Bentuk",
-            "Jalinan",
-            "Ruang",
-            "Warna",
-            "Harmoni",
-            "Kontra",
-            "Penegasan",
-            "Kepelbagaian",
-            "Imbangan",
-            "Kesatuan",
-            "Irama dan Pergerakan",
-            "Tajuk dan Mesej",
-            "Motif, Idea dan Konsep",
-            "Designomic"
-          ],
-          "tema_to_tajuk": {
-            "Sejarah dan Apresiasi Seni Visual": [
-              "Perkembangan Seni Visual di Malaysia"
-            ],
-            "Bahasa Seni Visual": [
-              "Garisan",
-              "Rupa",
-              "Bentuk",
-              "Jalinan",
-              "Ruang",
-              "Warna",
-              "Harmoni",
-              "Kontra",
-              "Penegasan",
-              "Kepelbagaian",
-              "Imbangan",
-              "Kesatuan",
-              "Irama dan Pergerakan",
-              "Tajuk dan Mesej",
-              "Motif, Idea dan Konsep"
-            ],
-            "Pemikiran Seni Visual": [
-              "Designomic"
-            ]
-          }
-        },
         "2": {
           "temas": [
             "Sejarah dan Apresiasi Seni Visual",
@@ -13696,6 +13270,35 @@
             ],
             "KOMUNIKASI VISUAL": [
               "7.0 SENI REKA GRAFIK"
+            ]
+          }
+        },
+        "1": {
+          "temas": [
+            "1.0 SENI HALUS",
+            "2.0 SENI KRAF",
+            "3.0 SENI REKA"
+          ],
+          "tajuks": [
+            "1.1 LUKISAN",
+            "1.2 CATAN CAT AIR",
+            "1.3 CETAKAN TIMBULAN",
+            "2.1 PERHIASAN DIRI TRADISIONAL",
+            "2.2 ANYAMAN",
+            "3.1 IDENTITI JENAMA"
+          ],
+          "tema_to_tajuk": {
+            "1.0 SENI HALUS": [
+              "1.1 LUKISAN",
+              "1.2 CATAN CAT AIR",
+              "1.3 CETAKAN TIMBULAN"
+            ],
+            "2.0 SENI KRAF": [
+              "2.1 PERHIASAN DIRI TRADISIONAL",
+              "2.2 ANYAMAN"
+            ],
+            "3.0 SENI REKA": [
+              "3.1 IDENTITI JENAMA"
             ]
           }
         }
@@ -16068,49 +15671,6 @@
         "5"
       ],
       "data": {
-        "1": {
-          "temas": [
-            "Kaedah Saintifik",
-            "Penyenggaraan dan Kesinambungan Hidup",
-            "Penerokaan Unsur Dalam Alam",
-            "Tenaga dan Kelestarian Hidup",
-            "Penerokaan Bumi dan Angkasa Lepas"
-          ],
-          "tajuks": [
-            "1. Pengenalan kepada penyiasatan saintifik",
-            "2. Sel Sebagai Unit Asas Hidupan",
-            "3. Koordinasi dan Gerakbalas",
-            "4. Pembiakan",
-            "5. Jirim",
-            "6. Jadual Berkala",
-            "7. Udara",
-            "8. Cahaya dan Optik",
-            "9. Bumi",
-            "Kaedah Saintifik"
-          ],
-          "tema_to_tajuk": {
-            "Kaedah Saintifik": [
-              "1. Pengenalan kepada penyiasatan saintifik",
-              "Kaedah Saintifik"
-            ],
-            "Penyenggaraan dan Kesinambungan Hidup": [
-              "2. Sel Sebagai Unit Asas Hidupan",
-              "3. Koordinasi dan Gerakbalas",
-              "4. Pembiakan"
-            ],
-            "Penerokaan Unsur Dalam Alam": [
-              "5. Jirim",
-              "6. Jadual Berkala",
-              "7. Udara"
-            ],
-            "Tenaga dan Kelestarian Hidup": [
-              "8. Cahaya dan Optik"
-            ],
-            "Penerokaan Bumi dan Angkasa Lepas": [
-              "9. Bumi"
-            ]
-          }
-        },
         "2": {
           "temas": [
             "PENYELENGGARAAN DAN KESINAMBUNGAN HIDUP",
@@ -16276,6 +15836,97 @@
             ],
             "PENEROKAAN BUMI DAN ANGKASA LEPAS": [
               "9.0 TEKNOLOGI ANGKASA LEPAS"
+            ]
+          }
+        },
+        "1": {
+          "temas": [
+            "KEMAHIRAN SAINTIFIK",
+            "SAINS HAYAT",
+            "SAINS BAHAN",
+            "SAINS FIZIKAL",
+            "SAINS BUMI DAN ANGKASA"
+          ],
+          "tajuks": [
+            "1.1 Sains dan Kehidupan",
+            "1.2 Makmal Sains dan Langkah Keselamatan",
+            "1.3 Kuantiti Fizik dan Unitnya",
+            "1.4 Penggunaan Alat Pengukur dan Ralat",
+            "1.5 Langkah dalam Penyiasatan Saintifik",
+            "2.1 Sel dan Pembahagian Sel",
+            "2.2 Organisma Unisel dan Multisel",
+            "2.3 Pembentukan Organisma dan Sistem dalam Badan Manusia",
+            "3.1 Pembiakan Seks",
+            "3.2 Sistem Pembiakan Manusia",
+            "3.3 Kitar Haid",
+            "4.1 Biodiversiti dan Kepelbagaian Organisma",
+            "4.2 Keseimbangan Ekosistem",
+            "5.1 Jirim dalam Alam",
+            "5.2 Keadaan Jirim",
+            "6.1 Sifat Fizik Air",
+            "6.2 Larutan dan Kadar Keterlarutan",
+            "6.3 Pencemaran Air",
+            "6.4 Pembersihan dan Pembekalan Air",
+            "7.1 Komposisi Udara",
+            "7.2 Pencemaran Udara",
+            "8.1 Ciri Cahaya",
+            "8.2 Pantulan Cahaya",
+            "8.3 Penggunaan Cermin",
+            "8.4 Pembiasan Cahaya",
+            "8.5 Penyebaran Cahaya",
+            "8.6 Penyerakan Cahaya",
+            "8.7 Penambahan dan Penolakan Cahaya",
+            "9.1 Sifat Asas Gelombang Bunyi",
+            "9.2 Kenyaringan dan Kelangsingan Bunyi",
+            "9.3 Pantulan Gelombang Bunyi",
+            "10.1 Batuan, Fosil, dan Usia Bumi",
+            "10.2 Sumber Bumi, Kegunaan, dan Pemeliharaan",
+            "10.3 Fenomena Geobencana"
+          ],
+          "tema_to_tajuk": {
+            "KEMAHIRAN SAINTIFIK": [
+              "1.1 Sains dan Kehidupan",
+              "1.2 Makmal Sains dan Langkah Keselamatan",
+              "1.3 Kuantiti Fizik dan Unitnya",
+              "1.4 Penggunaan Alat Pengukur dan Ralat",
+              "1.5 Langkah dalam Penyiasatan Saintifik"
+            ],
+            "SAINS HAYAT": [
+              "2.1 Sel dan Pembahagian Sel",
+              "2.2 Organisma Unisel dan Multisel",
+              "2.3 Pembentukan Organisma dan Sistem dalam Badan Manusia",
+              "3.1 Pembiakan Seks",
+              "3.2 Sistem Pembiakan Manusia",
+              "3.3 Kitar Haid",
+              "4.1 Biodiversiti dan Kepelbagaian Organisma",
+              "4.2 Keseimbangan Ekosistem"
+            ],
+            "SAINS BAHAN": [
+              "5.1 Jirim dalam Alam",
+              "5.2 Keadaan Jirim",
+              "6.1 Sifat Fizik Air",
+              "6.2 Larutan dan Kadar Keterlarutan",
+              "6.3 Pencemaran Air",
+              "6.4 Pembersihan dan Pembekalan Air",
+              "7.1 Komposisi Udara",
+              "7.2 Pencemaran Udara"
+            ],
+            "SAINS FIZIKAL": [
+              "8.1 Ciri Cahaya",
+              "8.2 Pantulan Cahaya",
+              "8.3 Penggunaan Cermin",
+              "8.4 Pembiasan Cahaya",
+              "8.5 Penyebaran Cahaya",
+              "8.6 Penyerakan Cahaya",
+              "8.7 Penambahan dan Penolakan Cahaya",
+              "9.1 Sifat Asas Gelombang Bunyi",
+              "9.2 Kenyaringan dan Kelangsingan Bunyi",
+              "9.3 Pantulan Gelombang Bunyi"
+            ],
+            "SAINS BUMI DAN ANGKASA": [
+              "10.1 Batuan, Fosil, dan Usia Bumi",
+              "10.2 Sumber Bumi, Kegunaan, dan Pemeliharaan",
+              "10.3 Fenomena Geobencana"
             ]
           }
         }
@@ -16859,29 +16510,6 @@
         "5"
       ],
       "data": {
-        "1": {
-          "temas": [
-            "Sejarah Kita Dan Dunia"
-          ],
-          "tajuks": [
-            "1. Pengenalan Ilmu Sejarah",
-            "2. Zaman Air Batu",
-            "3. Zaman Prasejarah",
-            "4. Tamadun Dunia Dan Sumbangannya",
-            "4. Tamadun Dunia Dan Sumbangannya : Peningkatan tamadun dan sumbangannya",
-            "4. Tamadun Dunia Dan Sumbangannya : Tamadun Islam dan sumbangannya"
-          ],
-          "tema_to_tajuk": {
-            "Sejarah Kita Dan Dunia": [
-              "1. Pengenalan Ilmu Sejarah",
-              "2. Zaman Air Batu",
-              "3. Zaman Prasejarah",
-              "4. Tamadun Dunia Dan Sumbangannya",
-              "4. Tamadun Dunia Dan Sumbangannya : Peningkatan tamadun dan sumbangannya",
-              "4. Tamadun Dunia Dan Sumbangannya : Tamadun Islam dan sumbangannya"
-            ]
-          }
-        },
         "2": {
           "temas": [
             "Warisan Negara"
@@ -16965,6 +16593,35 @@
               "13.0 PEMBENTUKAN MALAYSIA",
               "14.0 KEMAKMURAN NEGARA",
               "15.0 MALAYSIA DI PERSADA DUNIA"
+            ]
+          }
+        },
+        "1": {
+          "temas": [
+            "1.0 SEJARAH DAN KITA",
+            "2.0 EVOLUSI DUNIA",
+            "3.0 TAMADUN DUNIA"
+          ],
+          "tajuks": [
+            "1.1 DISIPLIN ILMU SEJARAH",
+            "2.1 ZAMAN AIR BATU",
+            "2.2 ZAMAN PRASEJARAH",
+            "3.1 TAMADUN AWAL DUNIA DAN SUMBANGANNYA",
+            "3.2 PENINGKATAN TAMADUN DAN SUMBANGANNYA",
+            "3.3 TAMADUN ISLAM DAN SUMBANGANNYA"
+          ],
+          "tema_to_tajuk": {
+            "1.0 SEJARAH DAN KITA": [
+              "1.1 DISIPLIN ILMU SEJARAH"
+            ],
+            "2.0 EVOLUSI DUNIA": [
+              "2.1 ZAMAN AIR BATU",
+              "2.2 ZAMAN PRASEJARAH"
+            ],
+            "3.0 TAMADUN DUNIA": [
+              "3.1 TAMADUN AWAL DUNIA DAN SUMBANGANNYA",
+              "3.2 PENINGKATAN TAMADUN DAN SUMBANGANNYA",
+              "3.3 TAMADUN ISLAM DAN SUMBANGANNYA"
             ]
           }
         }
@@ -17679,75 +17336,6 @@
         "5"
       ],
       "data": {
-        "1": {
-          "temas": [
-            "التفسير",
-            "الحديث",
-            "التوحيد"
-          ],
-          "tajuks": [
-            "آداب السلام",
-            "أجر الصدقة وآدبها",
-            "أركان الإسلام",
-            "أساس العقيدة",
-            "الأمانة والعدل",
-            "الإيمان والعقيدة والعمل",
-            "التعبّد الحقيقي",
-            "التغلب على الشدائد",
-            "التيمم",
-            "الحث على حفظ القرآن",
-            "الحكم العقلي",
-            "الدعوة إلى الاتّحاد",
-            "الدلائل على وجود الله ووحدانيته وقدرته",
-            "النية في العبادة",
-            "برّ الوالدين",
-            "جزاء الحسنة والسيئة",
-            "حقيقة الإحسان",
-            "حقيقة الإسلام",
-            "حقيقة الإيمان",
-            "حلاوة الإيمان",
-            "رحمة الرسول صلى الله عليه وسلم لأمته",
-            "علامات النفاق",
-            "علم التوحيد",
-            "فضل المحبّة في الإسلام",
-            "فضل الوضوء",
-            "مفهوم الإسلام والإيمان والإحسان"
-          ],
-          "tema_to_tajuk": {
-            "التفسير": [
-              "آداب السلام",
-              "أجر الصدقة وآدبها",
-              "الأمانة والعدل",
-              "الإيمان والعقيدة والعمل",
-              "التعبّد الحقيقي",
-              "التغلب على الشدائد",
-              "الدعوة إلى الاتّحاد",
-              "الدلائل على وجود الله ووحدانيته وقدرته",
-              "جزاء الحسنة والسيئة",
-              "رحمة الرسول صلى الله عليه وسلم لأمته"
-            ],
-            "الحديث": [
-              "أركان الإسلام",
-              "التيمم",
-              "الحث على حفظ القرآن",
-              "النية في العبادة",
-              "برّ الوالدين",
-              "حلاوة الإيمان",
-              "علامات النفاق",
-              "فضل المحبّة في الإسلام",
-              "فضل الوضوء",
-              "مفهوم الإسلام والإيمان والإحسان"
-            ],
-            "التوحيد": [
-              "أساس العقيدة",
-              "الحكم العقلي",
-              "حقيقة الإحسان",
-              "حقيقة الإسلام",
-              "حقيقة الإيمان",
-              "علم التوحيد"
-            ]
-          }
-        },
         "2": {
           "temas": [
             "الأخلاق والتصوف",
@@ -17987,6 +17575,34 @@
           ],
           "tajuks": [],
           "tema_to_tajuk": {}
+        },
+        "1": {
+          "temas": [
+            "1.0 التوحيد",
+            "2.0 الحديث",
+            "3.0 التاريخ الإسلامي",
+            "4.0 الأخلاق والتصوف"
+          ],
+          "tajuks": [
+            "1.1 الإلهيّات",
+            "2.1 الأحاديث المختارة",
+            "3.1 السيرة النبوية",
+            "4.1 الآداب الإسلامية"
+          ],
+          "tema_to_tajuk": {
+            "1.0 التوحيد": [
+              "1.1 الإلهيّات"
+            ],
+            "2.0 الحديث": [
+              "2.1 الأحاديث المختارة"
+            ],
+            "3.0 التاريخ الإسلامي": [
+              "3.1 السيرة النبوية"
+            ],
+            "4.0 الأخلاق والتصوف": [
+              "4.1 الآداب الإسلامية"
+            ]
+          }
         }
       }
     },
@@ -18378,48 +17994,6 @@
         "5"
       ],
       "data": {
-        "1": {
-          "temas": [
-            "القرآن والحفظ",
-            "فقه العبادات"
-          ],
-          "tajuks": [
-            "1. الوحدة الثانية : سورة الناس والفلق والاخلاص والمسد والنصر والكافرون.",
-            "1. الوحدة الأولى : مخارج الحروف الهجائية",
-            "1. الوحدة الثالثة : الكوثر، الماعون، قريش، الفيل، الهمزة، العصر",
-            "1. الوحدة الخامسة : البينة والقدر والعلق والتين)",
-            "1. الوحدة الرابعة : التكاثر والقارعات والعاديات والزلزلة",
-            "1. الوحدة السادسة : الشرح، الضحى ، الليل، الشمس",
-            "2. الوحدة الأولى : الطهارة",
-            "2. الوحدة الثالثة : الاستنجاء",
-            "2. الوحدة الثامنة : الصلاة",
-            "2. الوحدة الثانية : النجاسة",
-            "2. الوحدة الخامسة : الغسل",
-            "2. الوحدة الرابعة : الوضوء",
-            "2. الوحدة السابعة : الحيض والنفاس والاستحاضة",
-            "2. الوحدة السادسة : التيمم"
-          ],
-          "tema_to_tajuk": {
-            "القرآن والحفظ": [
-              "1. الوحدة الثانية : سورة الناس والفلق والاخلاص والمسد والنصر والكافرون.",
-              "1. الوحدة الأولى : مخارج الحروف الهجائية",
-              "1. الوحدة الثالثة : الكوثر، الماعون، قريش، الفيل، الهمزة، العصر",
-              "1. الوحدة الخامسة : البينة والقدر والعلق والتين)",
-              "1. الوحدة الرابعة : التكاثر والقارعات والعاديات والزلزلة",
-              "1. الوحدة السادسة : الشرح، الضحى ، الليل، الشمس"
-            ],
-            "فقه العبادات": [
-              "2. الوحدة الأولى : الطهارة",
-              "2. الوحدة الثالثة : الاستنجاء",
-              "2. الوحدة الثامنة : الصلاة",
-              "2. الوحدة الثانية : النجاسة",
-              "2. الوحدة الخامسة : الغسل",
-              "2. الوحدة الرابعة : الوضوء",
-              "2. الوحدة السابعة : الحيض والنفاس والاستحاضة",
-              "2. الوحدة السادسة : التيمم"
-            ]
-          }
-        },
         "2": {
           "temas": [
             "القرآن والحفظ",
@@ -18639,6 +18213,29 @@
               "فصل في محرمات النكاح ومثبتات الخيار فيه",
               "فصل ّ في الصداق",
               "فصل في القسم والنشوز"
+            ]
+          }
+        },
+        "1": {
+          "temas": [
+            "1.0 الطهارة",
+            "2.0 الصلاة",
+            "3.0 الزكاة"
+          ],
+          "tajuks": [
+            "1.1 الطهارة وما يتعلق بها",
+            "2.1 الصلاة وما يتعلق بها",
+            "3.1 الزكاة وما يتعلق بها"
+          ],
+          "tema_to_tajuk": {
+            "1.0 الطهارة": [
+              "1.1 الطهارة وما يتعلق بها"
+            ],
+            "2.0 الصلاة": [
+              "2.1 الصلاة وما يتعلق بها"
+            ],
+            "3.0 الزكاة": [
+              "3.1 الزكاة وما يتعلق بها"
             ]
           }
         }
@@ -22329,6 +21926,104 @@
               "2. Produce figure sketches.",
               "3. Produce figure drawing.",
               "4. Produce fashion design illustration."
+            ]
+          }
+        }
+      }
+    },
+    "TEKNOLOGI DAN DIGITAL": {
+      "forms": [
+        "1"
+      ],
+      "data": {
+        "1": {
+          "temas": [
+            "TEKNOLOGI KELESTARIAN",
+            "TEKNOLOGI MAKANAN",
+            "PENGATURCARAAN"
+          ],
+          "tajuks": [
+            "1.0: PENYIASAT MUDA",
+            "2.0: PROMO SAJI",
+            "3.0: ADIWIRA DIGITAL"
+          ],
+          "tema_to_tajuk": {
+            "TEKNOLOGI KELESTARIAN": [
+              "1.0: PENYIASAT MUDA"
+            ],
+            "TEKNOLOGI MAKANAN": [
+              "2.0: PROMO SAJI"
+            ],
+            "PENGATURCARAAN": [
+              "3.0: ADIWIRA DIGITAL"
+            ]
+          }
+        }
+      }
+    },
+    "PENDIDIKAN JASMANI DAN PENDIDIKAN KESIHATAN": {
+      "forms": [
+        "1"
+      ],
+      "data": {
+        "1": {
+          "temas": [
+            "1.0 ASAS PERGERAKAN",
+            "2.0 SUKAN DAN PERMAINAN",
+            "3.0 REKREASI DAN PENDIDIKAN LUAR",
+            "5.0 PENDIDIKAN KESIHATAN REPRODUKTIF DAN SOSIAL (PEERS)",
+            "6.0 PEMAKANAN",
+            "7.0 RESPONS DAN BANTU MULA",
+            "4.0 KECERGASAN FIZIKAL"
+          ],
+          "tajuks": [
+            "1.1 PERGERAKAN BERIRAMA",
+            "1.2 GIMNASTIK ASAS",
+            "2.1 PERMAINAN KATEGORI SERANGAN – BOLA SEPAK",
+            "2.2 PERMAINAN KATEGORI SERANGAN – BOLA JARING",
+            "2.3 PERMAINAN KATEGORI JARING – BOLA TAMPAR",
+            "2.4 PERMAINAN KATEGORI JARING – BADMINTON",
+            "2.5 OLAHRAGA ASAS",
+            "3.0 REKREASI DAN PENDIDIKAN LUAR",
+            "5.1 KESIHATAN DIRI, REPRODUKTIF DAN SEKSUALITI",
+            "5.2 KESIHATAN MENTAL, EMOSI DAN SOSIAL",
+            "5.3 PERHUBUNGAN KEKELUARGAAN DAN PERSAHABATAN",
+            "5.4 PENYALAHGUNAAN BAHAN",
+            "5.5 PENYAKIT",
+            "6.0 PEMAKANAN",
+            "7.0 RESPONS DAN BANTU MULA",
+            "4.2 PENTAKSIRAN KECERGASAN FIZIKAL"
+          ],
+          "tema_to_tajuk": {
+            "1.0 ASAS PERGERAKAN": [
+              "1.1 PERGERAKAN BERIRAMA",
+              "1.2 GIMNASTIK ASAS"
+            ],
+            "2.0 SUKAN DAN PERMAINAN": [
+              "2.1 PERMAINAN KATEGORI SERANGAN – BOLA SEPAK",
+              "2.2 PERMAINAN KATEGORI SERANGAN – BOLA JARING",
+              "2.3 PERMAINAN KATEGORI JARING – BOLA TAMPAR",
+              "2.4 PERMAINAN KATEGORI JARING – BADMINTON",
+              "2.5 OLAHRAGA ASAS"
+            ],
+            "3.0 REKREASI DAN PENDIDIKAN LUAR": [
+              "3.0 REKREASI DAN PENDIDIKAN LUAR"
+            ],
+            "5.0 PENDIDIKAN KESIHATAN REPRODUKTIF DAN SOSIAL (PEERS)": [
+              "5.1 KESIHATAN DIRI, REPRODUKTIF DAN SEKSUALITI",
+              "5.2 KESIHATAN MENTAL, EMOSI DAN SOSIAL",
+              "5.3 PERHUBUNGAN KEKELUARGAAN DAN PERSAHABATAN",
+              "5.4 PENYALAHGUNAAN BAHAN",
+              "5.5 PENYAKIT"
+            ],
+            "6.0 PEMAKANAN": [
+              "6.0 PEMAKANAN"
+            ],
+            "7.0 RESPONS DAN BANTU MULA": [
+              "7.0 RESPONS DAN BANTU MULA"
+            ],
+            "4.0 KECERGASAN FIZIKAL": [
+              "4.2 PENTAKSIRAN KECERGASAN FIZIKAL"
             ]
           }
         }

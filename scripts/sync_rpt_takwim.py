@@ -114,8 +114,12 @@ def sync_takwim_and_rpt():
     all_rpt = []
     catalog = {}
 
+    has_sains_draft = os.path.exists('rpt/rpt_sains_dk2027_draf.csv')
     for filepath in rpt_files:
         fname = os.path.basename(filepath)
+        if has_sains_draft and fname == 'rpt_sains.csv':
+            continue
+        logical_fname = 'rpt_sains.csv' if fname == 'rpt_sains_dk2027_draf.csv' else fname
         with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
             reader = csv.reader(f)
             header = next(reader)
@@ -153,8 +157,8 @@ def sync_takwim_and_rpt():
                         catalog[subjek]["tingkatan_list"].append(ting_num)
 
                     all_rpt.append({
-                        "id": f"{fname.replace('.csv','')}_{ting_num}_{minggu_raw}".lower(),
-                        "fail_asal": fname,
+                        "id": f"{logical_fname.replace('.csv','')}_{ting_num}_{minggu_raw}".lower(),
+                        "fail_asal": logical_fname,
                         "subjek": subjek,
                         "tingkatan": ting_num,
                         "tingkatan_label": tingkatan_raw,

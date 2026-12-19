@@ -109,12 +109,12 @@
     "5"
   ],
   "BAHASA MELAYU": [
-    "1",
     "2",
     "3",
     "4",
     "5",
-    "PERALIHAN"
+    "PERALIHAN",
+    "1"
   ],
   "BAHASA MELAYU 910": [
     "6"
@@ -180,13 +180,13 @@
     "6"
   ],
   "ENGLISH": [
-    "1",
     "2",
     "3",
     "4",
     "5",
     "6",
-    "PERALIHAN/REMOVE"
+    "PERALIHAN/REMOVE",
+    "1"
   ],
   "ENGLISH (BITE)": [
     "6"
@@ -213,11 +213,11 @@
     "5"
   ],
   "GEOGRAFI": [
-    "1",
     "2",
     "3",
     "4",
-    "5"
+    "5",
+    "1"
   ],
   "GEOGRAFI 942": [
     "6"
@@ -359,11 +359,11 @@
     "6"
   ],
   "MATEMATIK": [
-    "1",
     "2",
     "3",
     "4",
-    "5"
+    "5",
+    "1"
   ],
   "MATEMATIK ALIRAN KEMAHIRAN": [
     "4",
@@ -542,7 +542,6 @@
     "5"
   ],
   "PENDIDIKAN JASMANI": [
-    "1",
     "2",
     "3",
     "4",
@@ -557,7 +556,6 @@
     "5"
   ],
   "PENDIDIKAN KESIHATAN": [
-    "1",
     "2",
     "3",
     "4",
@@ -614,12 +612,12 @@
     "KSSMKR"
   ],
   "PENDIDIKAN SENI VISUAL": [
-    "1",
     "2",
     "3",
     "4",
     "5",
-    "PERALIHAN"
+    "PERALIHAN",
+    "1"
   ],
   "PENDIDIKAN SENI VISUAL PPKI": [
     "1",
@@ -747,11 +745,11 @@
     "5"
   ],
   "SAINS": [
-    "1",
     "2",
     "3",
     "4",
-    "5"
+    "5",
+    "1"
   ],
   "SAINS KOMPUTER": [
     "4",
@@ -784,11 +782,11 @@
     "5"
   ],
   "SEJARAH": [
-    "1",
     "2",
     "3",
     "4",
-    "5"
+    "5",
+    "1"
   ],
   "SEJARAH 940": [
     "6"
@@ -841,11 +839,11 @@
     "6"
   ],
   "أصول الدين": [
-    "1",
     "2",
     "3",
     "4",
-    "5"
+    "5",
+    "1"
   ],
   "الأدب و البلاغة": [
     "4",
@@ -876,11 +874,11 @@
     "6"
   ],
   "الشريعة اسلامية": [
-    "1",
     "2",
     "3",
     "4",
-    "5"
+    "5",
+    "1"
   ],
   "العروض والقافية": [
     "6"
@@ -995,5 +993,11 @@
   ],
   "LADIES GARMENT FASHION DESIGN ILLUSTRATION": [
     "4"
+  ],
+  "TEKNOLOGI DAN DIGITAL": [
+    "1"
+  ],
+  "PENDIDIKAN JASMANI DAN PENDIDIKAN KESIHATAN": [
+    "1"
   ]
 }

@@ -189,6 +189,21 @@ export function normalizeSubjectName(inputName: string): string {
     return 'Perniagaan';
   }
 
+  // 19. Sejarah
+  if (lower.includes('sejarah') || lower === 'sej' || lower === 'rpt_sejarah') {
+    return 'Sejarah';
+  }
+
+  // 20. Teknologi dan Digital
+  if (lower.includes('teknologi dan digital') || lower.includes('teknologi & digital') || lower === 'rpt_teknologi_dan_digital') {
+    return 'Teknologi dan Digital';
+  }
+
+  // 21. Reka Bentuk dan Teknologi (RBT)
+  if (lower === 'rbt' || lower.includes('reka bentuk') || lower === 'rpt_rbt') {
+    return 'Reka Bentuk dan Teknologi';
+  }
+
   return cleaned;
 }
 
