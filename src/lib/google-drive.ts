@@ -138,7 +138,7 @@ export function generateKarakterCardHtml(
           <div style="display: flex; justify-content: space-between;"><span>Masa</span><span>:</span></div>
         </td>
         <td style="padding: 7px 14px; font-weight: 600; color: #1e293b;">
-          ${rph.masa_mula || '7.20 PAGI'} - ${rph.masa_tamat || '7.35 PAGI'} (15 minit)
+          ${rph.masa_mula || '7.30 PAGI'} - ${rph.masa_tamat || '7.45 PAGI'} (15 minit)
         </td>
       </tr>
 

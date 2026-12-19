@@ -93,8 +93,8 @@ export default function KarakterRPHSection({
   initialDate,
   initialForm = '1',
   initialClass,
-  initialTimeStart = '7.20 PAGI',
-  initialTimeEnd = '7.35 PAGI',
+  initialTimeStart = '7.30 PAGI',
+  initialTimeEnd = '7.45 PAGI',
   classList,
   teacherName,
   teacherEmail,
@@ -107,10 +107,14 @@ export default function KarakterRPHSection({
     savedRecord?.tarikh || initialDate || new Date().toISOString().split('T')[0]
   );
   const [masaMula, setMasaMula] = useState<string>(
-    savedRecord?.masa_mula || initialTimeStart
+    savedRecord?.jenis_rph === 'karakter' && savedRecord?.masa_mula
+      ? savedRecord.masa_mula
+      : initialTimeStart
   );
   const [masaTamat, setMasaTamat] = useState<string>(
-    savedRecord?.masa_tamat || initialTimeEnd
+    savedRecord?.jenis_rph === 'karakter' && savedRecord?.masa_tamat
+      ? savedRecord.masa_tamat
+      : initialTimeEnd
   );
   const [tingkatan, setTingkatan] = useState<string>(
     savedRecord?.tingkatan || initialForm
@@ -333,14 +337,14 @@ export default function KarakterRPHSection({
                 type="text"
                 value={masaMula}
                 onChange={(e) => setMasaMula(e.target.value)}
-                placeholder="7.20 PAGI"
+                placeholder="7.30 PAGI"
                 className="w-full text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[44px]"
               />
               <input
                 type="text"
                 value={masaTamat}
                 onChange={(e) => setMasaTamat(e.target.value)}
-                placeholder="7.35 PAGI"
+                placeholder="7.45 PAGI"
                 className="w-full text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[44px]"
               />
             </div>

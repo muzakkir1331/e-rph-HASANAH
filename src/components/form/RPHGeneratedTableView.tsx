@@ -185,7 +185,7 @@ export default function RPHGeneratedTableView({
                     <span>:</span>
                   </td>
                   <td className="p-2.5 sm:p-3 font-semibold text-slate-800">
-                    {rph.masa_mula || '7.20 PAGI'} - {rph.masa_tamat || '7.35 PAGI'} (15 minit)
+                    {rph.masa_mula || '7.30 PAGI'} - {rph.masa_tamat || '7.45 PAGI'} (15 minit)
                   </td>
                 </tr>
 
